@@ -20,7 +20,7 @@ async function fetchUnlessRedirected(
 ): Promise<{ text: string; raw: RawPayload } | undefined> {
   const response = await ctx.fetch(href, { redirect: "manual" });
   if (
-    response.type === "opaqueredirect" ||
+    (response.type as string) === "opaqueredirect" ||
     (response.status >= 300 && response.status < 400)
   ) {
     await response.body?.cancel();

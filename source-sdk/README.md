@@ -99,7 +99,9 @@ that doesn't match. The rules that matter most:
   namespaces them under the plugin ID (ADR 0006).
 - **Raw payloads** are the text responses the records came from (`raw` on both
   results). The host stores them so a fixed parser can re-run without fetching
-  again. Binary documents are artifacts, not raw payloads.
+  again. Binary documents are artifacts, not raw payloads. If the plugin acts on
+  a non-200 response (reading a redirect as "no minutes yet"), return it too
+  with its `status`, so a replay sees the same answer.
 
 ### Runtime rules
 

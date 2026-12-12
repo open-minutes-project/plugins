@@ -135,6 +135,13 @@ export function responsesFromRaw(
   raw: readonly RawPayload[],
 ): Map<string, SavedResponse> {
   return new Map(
-    raw.map((r) => [r.url, { mediaType: r.mediaType, body: r.body }]),
+    raw.map((r) => [
+      r.url,
+      {
+        mediaType: r.mediaType,
+        body: r.body,
+        ...(r.status === undefined ? {} : { status: r.status }),
+      },
+    ]),
   );
 }

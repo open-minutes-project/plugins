@@ -63,3 +63,22 @@ describe("createReplayFetch", () => {
     expect(again.raw).toEqual(raw);
   });
 });
+
+describe("responsesFromRaw", () => {
+  test("a raw payload's status replays too, so redirects survive", async () => {
+    const replay = createReplayFetch(
+      responsesFromRaw([
+        {
+          url: "https://example.gov/minutes",
+          mediaType: "text/html",
+          status: 302,
+          body: "",
+        },
+      ]),
+    );
+    const response = await replay.fetch("https://example.gov/minutes", {
+      redirect: "manual",
+    });
+    expect(response.status).toBe(302);
+  });
+});

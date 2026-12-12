@@ -254,6 +254,11 @@ export const rawPayload = z.strictObject({
   url: httpUrl,
   /** The response's `Content-Type`. */
   mediaType: z.string().min(1),
+  /**
+   * The HTTP status, when it isn't 200. Return redirects and other non-200
+   * responses the plugin acted on, so a replay sees what the plugin saw.
+   */
+  status: z.int().min(100).max(599).optional(),
   body: z.string(),
 });
 export type RawPayload = z.infer<typeof rawPayload>;
