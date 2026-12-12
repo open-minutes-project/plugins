@@ -1,0 +1,104 @@
+/**
+ * Parser for BoardBook's organization page, `/Public/Organization/{org}`:
+ * every meeting the organization has published, newest first.
+ */
+import { z } from "@pma/source-sdk";
+import { parse, type HTMLElement } from "node-html-parser";
+
+import { parseHeading, tidy, type MeetingHeading } from "./text.ts";
+
+/** One row of the organization's meeting listing. */
+export interface ListingRow extends MeetingHeading {
+  id: string;
+  cancelled: boolean;
+  /** The committee ("unit") the row belongs to, or null for the board. */
+  unit: string | null;
+  meetingType: string | null;
+  /** Link labels in the row's Details column, e.g. "Agenda", "Minutes". */
+  links: string[];
+}
+
+const listingRow = z.object({
+  id: z.string().regex(/^\d+$/u),
+  date: z.iso.date(),
+  time: z.string().regex(/^\d{2}:\d{2}$/u),
+  title: z.string().min(1),
+  cancelled: z.boolean(),
+  unit: z.string().regex(/^\d+$/u).nullable(),
+  meetingType: z.string().min(1).nullable(),
+  links: z.array(z.string()),
+});
+
+/**
+ * Reads the meeting ID from any link in an element.
+ *
+ * @param el The element.
+ * @returns The ID, or undefined when no link carries one.
+ */
+function meetingIdIn(el: HTMLElement): string | undefined {
+  for (const a of el.querySelectorAll("a[href]")) {
+    const id = /[?&]meeting=(\d+)/u.exec(a.getAttribute("href") ?? "")?.[1];
+    if (id !== undefined) {
+      return id;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Parses `/Public/Organization/{org}`: every meeting, newest first.
+ *
+ * @param html The page.
+ * @returns One entry per row, and the number of rows skipped for having no
+ *   meeting ID.
+ */
+export function parseListing(html: string): {
+  rows: ListingRow[];
+  skipped: number;
+} {
+  const table = parse(html).querySelector("#PublicMeetingsTable");
+  if (table === null) {
+    throw new Error("listing has no #PublicMeetingsTable");
+  }
+  const rows: ListingRow[] = [];
+  let skipped = 0;
+  for (const tr of table.querySelectorAll("tbody > tr")) {
+    const id = meetingIdIn(tr);
+    if (id === undefined) {
+      skipped += 1;
+      continue;
+    }
+    const cells = tr.querySelectorAll("td");
+    const headingCell = cells[0]?.querySelector("div");
+    if (headingCell === null || headingCell === undefined) {
+      throw new Error(`listing row for meeting ${id} has no heading`);
+    }
+    const cancelled =
+      headingCell.querySelector(".meeting-is-cancelled") !== null;
+    for (const flag of headingCell.querySelectorAll(".meeting-is-cancelled")) {
+      flag.remove();
+    }
+    const typeText = tidy(cells[0]?.querySelectorAll("div")[1]?.text ?? "");
+    const meetingType = typeText.replace(/^Meeting Type:\s*/u, "");
+    const classes = (tr.getAttribute("class") ?? "").split(/\s+/u);
+    const unit = classes.includes("row-for-board")
+      ? null
+      : (classes
+          .map((c) => /^row-for-unit-(\d+)$/u.exec(c)?.[1])
+          .find((u) => u !== undefined) ?? null);
+    const links = (cells[2]?.querySelectorAll("a") ?? []).map((a) =>
+      tidy(a.text),
+    );
+    rows.push(
+      listingRow.parse({
+        id,
+        ...parseHeading(tidy(headingCell.text)),
+        cancelled,
+        unit,
+        meetingType: meetingType === "" ? null : meetingType,
+        links,
+      }),
+    );
+  }
+  return { rows, skipped };
+}

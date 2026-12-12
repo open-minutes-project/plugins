@@ -1,0 +1,132 @@
+{
+  "description": "NCSD, mid-October to December 2026: regular meetings with and without minutes, two executive sessions, a budget committee meeting routed by title, and recordings matched from the YouTube feed by dated and undated titles",
+  "config": {
+    "organization": 1564,
+    "bodyRules": [
+      {
+        "titleIncludes": "Budget Committee",
+        "bodies": [
+          "budget-committee"
+        ]
+      }
+    ],
+    "youtube": {
+      "channelId": "UCzbqv6ZzSAwdI9zaydC1NuQ"
+    }
+  },
+  "invalidConfigs": [
+    {},
+    {
+      "organization": "1564"
+    },
+    {
+      "organization": 1564,
+      "baseUrl": "https://meetings.boardbook.org/"
+    },
+    {
+      "organization": 1564,
+      "youtube": {
+        "channelId": "not-a-channel"
+      }
+    }
+  ],
+  "now": "2026-12-12T20:00:00Z",
+  "range": {
+    "from": "2026-10-15",
+    "to": "2026-12-31"
+  },
+  "responses": {
+    "https://meetings.boardbook.org/Documents/CustomMinutesForMeeting/1564?meeting=771714": {
+      "file": "responses/custom-minutes-for-meeting-1564-meeting-771714.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Documents/CustomMinutesForMeeting/1564?meeting=772322": {
+      "file": "responses/custom-minutes-for-meeting-1564-meeting-772322.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Documents/CustomMinutesForMeeting/1564?meeting=774350": {
+      "file": "responses/custom-minutes-for-meeting-1564-meeting-774350.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Documents/CustomMinutesForMeeting/1564?meeting=776239": {
+      "file": "responses/custom-minutes-for-meeting-1564-meeting-776239.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Documents/CustomMinutesForMeeting/1564?meeting=776240": {
+      "file": "responses/custom-minutes-for-meeting-1564-meeting-776240.txt",
+      "mediaType": "text/plain",
+      "status": 302
+    },
+    "https://meetings.boardbook.org/Documents/CustomMinutesForMeeting/1564?meeting=779383": {
+      "file": "responses/custom-minutes-for-meeting-1564-meeting-779383.txt",
+      "mediaType": "text/plain",
+      "status": 302
+    },
+    "https://meetings.boardbook.org/Meeting/Supplementals/1564?meeting=771714": {
+      "file": "responses/supplementals-1564-meeting-771714.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Meeting/Supplementals/1564?meeting=772322": {
+      "file": "responses/supplementals-1564-meeting-772322.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Meeting/Supplementals/1564?meeting=774350": {
+      "file": "responses/supplementals-1564-meeting-774350.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Meeting/Supplementals/1564?meeting=776239": {
+      "file": "responses/supplementals-1564-meeting-776239.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Meeting/Supplementals/1564?meeting=776240": {
+      "file": "responses/supplementals-1564-meeting-776240.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Meeting/Supplementals/1564?meeting=779383": {
+      "file": "responses/supplementals-1564-meeting-779383.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Public/Agenda/1564?meeting=771714": {
+      "file": "responses/agenda-1564-meeting-771714.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Public/Agenda/1564?meeting=772322": {
+      "file": "responses/agenda-1564-meeting-772322.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Public/Agenda/1564?meeting=774350": {
+      "file": "responses/agenda-1564-meeting-774350.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Public/Agenda/1564?meeting=776239": {
+      "file": "responses/agenda-1564-meeting-776239.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Public/Agenda/1564?meeting=776240": {
+      "file": "responses/agenda-1564-meeting-776240.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Public/Agenda/1564?meeting=779383": {
+      "file": "responses/agenda-1564-meeting-779383.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Public/Minutes/1564?meeting=776240": {
+      "file": "responses/minutes-1564-meeting-776240.txt",
+      "mediaType": "text/plain",
+      "status": 302
+    },
+    "https://meetings.boardbook.org/Public/Minutes/1564?meeting=779383": {
+      "file": "responses/minutes-1564-meeting-779383.txt",
+      "mediaType": "text/plain",
+      "status": 302
+    },
+    "https://meetings.boardbook.org/Public/Organization/1564": {
+      "file": "responses/organization-1564.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.youtube.com/feeds/videos.xml?channel_id=UCzbqv6ZzSAwdI9zaydC1NuQ": {
+      "file": "responses/youtube-feed.xml",
+      "mediaType": "text/xml; charset=UTF-8"
+    }
+  }
+}

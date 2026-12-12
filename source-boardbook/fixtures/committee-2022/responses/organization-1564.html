@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang='en' >
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="copyright" content="2015-2026. Sparq Data Solutions Inc. - All Rights Reserved.">
+    <title>North Clackamas School District Public View - BoardBook Premier</title>
+<link href="/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.0.4/popper.js" type="text/javascript"></script>
+<style>
+    #DisplayHeader h1 {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        margin-bottom: 0;
+        font-size: 18px;
+    }
+
+    #DisplayHeader {
+        color: white;
+        text-shadow: 2px 2px rgba(51,51, 51, 0.5);
+        text-align: center;
+        font-weight: bold;
+    }
+
+    #DisplayHeader {
+        background-color: rgb(13,107,181);
+        background-image: linear-gradient(to top, rgb(27,81,143) 29%, rgb(13,107,181) 79%, rgb(25,120,208) 95%);
+        background-image: -o-linear-gradient(bottom, rgb(27,81,143) 29%, rgb(13,107,181) 79%, rgb(25,120,208) 95%);
+        background-image: -moz-linear-gradient(bottom, rgb(27,81,143) 29%, rgb(13,107,181) 79%, rgb(25,120,208) 95%);
+        background-image: -webkit-linear-gradient(bottom, rgb(27,81,143) 29%, rgb(13,107,181) 79%, rgb(25,120,208) 95%);
+        background-image: -ms-linear-gradient(bottom, rgb(27,81,143) 29%, rgb(13,107,181) 79%, rgb(25,120,208) 95%);
+    }
+</style>
+<script>
+    if (typeof window.useBackupCssUrl !== "function") {
+        window.useBackupCssUrl = function (backupUrl, anotherBackupUrl) {
+            var found = document.querySelectorAll('link[href="' + backupUrl + '"]');
+            if (found && found.length > 0) {
+                console.error('won\'t add duplicate backup css link for ' + backupUrl);
+                return;
+            }
+
+            try {
+                var linkElement = document.createElement('link');
+                linkElement.setAttribute('rel', 'stylesheet');
+                linkElement.setAttribute('type', 'text/css');
+                linkElement.setAttribute('href', backupUrl);
+
+                if (anotherBackupUrl)
+                    linkElement.setAttribute('onerror', "window.useBackupCssUrl('" + anotherBackupUrl + "')");
+
+                document.head.appendChild(linkElement)
+                console.error('added backup css link element to ' + backupUrl);
+            } catch (e) {
+                if (anotherBackupUrl)
+                    anotherBackupUrl = " onerror='window.useBackupCssUrl('" + anotherBackupUrl + "')'";
+                else
+                    anotherBackupUrl = "";
+
+                document.querySelector('head').innerHTML += '<link rel="stylesheet" href="' + backupUrl + '"' + anotherBackupUrl + ' type="text/css"/>';
+                console.error('added backup css link HTML to ' + backupUrl);
+            }
+        };
+    }
+</script>
+
+<script>
+    /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
+    /* This file is meant as a standalone workflow for
+    - testing support for link[rel=preload]
+    - enabling async CSS loading in browsers that do not support rel=preload
+    - applying rel preload css once loaded, whether supported or not.
+    */
+    (function (w) {
+        "use strict";
+        // rel=preload support test
+        if (!w.loadCSS) {
+            w.loadCSS = function () { };
+        }
+        // define on the loadCSS obj
+        var rp = loadCSS.relpreload = {};
+        // rel=preload feature support test
+        // runs once and returns a function for compat purposes
+        rp.support = (function () {
+            var ret;
+            try {
+                ret = w.document.createElement("link").relList.supports("preload");
+            } catch (e) {
+                ret = false;
+            }
+            return function () {
+                return ret;
+            };
+        })();
+
+        // if preload isn't supported, get an asynchronous load by using a non-matching media attribute
+        // then change that media back to its intended value on load
+        rp.bindMediaToggle = function (link) {
+            // remember existing media attr for ultimate state, or default to 'all'
+            var finalMedia = link.media || "all";
+
+            function enableStylesheet() {
+                link.media = finalMedia;
+            }
+
+            // bind load handlers to enable media
+            if (link.addEventListener) {
+                link.addEventListener("load", enableStylesheet);
+            } else if (link.attachEvent) {
+                link.attachEvent("onload", enableStylesheet);
+            }
+
+            // Set rel and non-applicable media type to start an async request
+            // note: timeout allows this to happen async to let rendering continue in IE
+            setTimeout(function () {
+                link.rel = "stylesheet";
+                link.media = "only x";
+            });
+            // also enable media after 3 seconds,
+            // which will catch very old browsers (android 2.x, old firefox) that don't support onload on link
+            setTimeout(enableStylesheet, 3000);
+        };
+
+        // loop through link elements in DOM
+        rp.poly = function () {
+            // double check this to prevent external calls from running
+            if (rp.support()) {
+                return;
+            }
+            var links = w.document.getElementsByTagName("link");
+            for (var i = 0; i < links.length; i++) {
+                var link = links[i];
+                // qualify links to those with rel=preload and as=style attrs
+                if (link.rel === "preload" && link.getAttribute("as") === "style" && !link.getAttribute("data-loadcss")) {
+                    // prevent rerunning on link
+                    link.setAttribute("data-loadcss", true);
+                    // bind listeners to toggle media back
+                    rp.bindMediaToggle(link);
+                }
+            }
+        };
+
+        // if unsupported, run the polyfill
+        if (!rp.support()) {
+            // run once at least
+            rp.poly();
+
+            // rerun poly on an interval until onload
+            var run = w.setInterval(rp.poly, 500);
+            if (w.addEventListener) {
+                w.addEventListener("load", function () {
+                    rp.poly();
+                    w.clearInterval(run);
+                });
+            } else if (w.attachEvent) {
+                w.attachEvent("onload", function () {
+                    rp.poly();
+                    w.clearInterval(run);
+                });
+            }
+        }
+
+
+        // commonjs
+        if (typeof exports !== "undefined") {
+            exports.loadCSS = loadCSS;
+        }
+        else {
+            w.loadCSS = loadCSS;
+        }
+    }(typeof global !== "undefined" ? global : this));
+</script>
+
+<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+      onerror="window.useBackupCssUrl('https://cdn1.sparqdata.com/SharedContent/styles/font-awesome.4.7.0.min.css','https://backuplogon.sparqdata.com/SharedContent/styles/font-awesome.4.7.0.min.css')"
+      rel="stylesheet" type="text/css" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css"
+      onerror="window.useBackupCssUrl('https://cdn1.sparqdata.com/SharedContent/styles/bootstrap.4.6.0.min.css','https://backuplogon.sparqdata.com/SharedContent/styles/bootstrap.4.6.0.min.css')"
+      rel="stylesheet" type="text/css" />
+
+<link href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.2/themes/smoothness/jquery-ui.css"
+      onerror="window.useBackupCssUrl('https://cdn1.sparqdata.com/SharedContent/styles/jquery-ui.1.13.2.css','https://backuplogon.sparqdata.com/SharedContent/styles/jquery-ui.1.13.2.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      rel="preload" type="text/css" />
+
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/KendoUI.2021.3.914/kendo.default-main.min.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/KendoUI.2021.3.914/kendo.default-main.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      rel="preload" type="text/css" />
+
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/jquery.timepicker.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/jquery.timepicker.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      rel="preload" type="text/css" />
+
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/bootstrap-social.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/bootstrap-social.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      media="all" rel="preload" type="text/css" />
+
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/Sidebar.2.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/Sidebar.2.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      rel="preload" type="text/css" />
+
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/All.27.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/All.27.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      media="all" rel="preload" type="text/css" />
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/Screen.1.1.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/Screen.1.1.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      media="screen" rel="preload" type="text/css" />
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/Print.1.1.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/Print.1.1.css')"
+      media="print" rel="stylesheet" type="text/css" />
+
+<style>
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.fa-2x {
+    font-size: 2em;
+}
+.fa-3x {
+    font-size: 3em;
+}
+.fa-5x {
+    font-size: 5em;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  background-color: transparent;
+}
+
+img {
+  border: 0;
+}
+
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+:after,
+:before {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+    font-family: sans-serif;
+    line-height: 1.15;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    text-align: left;
+    background-color: #fff;
+}
+
+.btn {
+    color: #fff;
+}
+a, .btn-link {
+  color: #0d6efd;
+  text-decoration: none;
+}
+a:focus, .btn-link:focus {
+  text-decoration: underline;
+}
+.btn-primary,.bg-primary {
+    background-color: #0d6efd;
+}
+.btn-success,.bg-success {
+    background-color: #198754;
+}
+.btn-secondary,.bg-secondary {
+    background-color: #6c757d;
+}
+.btn-danger,.bg-danger {
+    background-color: #dc3545;
+}
+.btn-warning, .bg-warning {
+    background-color: #ffc107;
+    color: #000;
+}
+.btn-info, .bg-info {
+    background-color: #0dcaf0;
+    color: #000;
+}
+.btn-light, .bg-light {
+    color: #000;
+    background-color: #f8f9fa;
+}
+.btn-dark, .bg-dark {
+    color: #fff;
+    background-color: #212529;
+}
+
+img {
+  vertical-align: middle;
+}
+
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.h1, h1 {
+    font-size: 2.5rem;
+}
+.h2, h2 {
+    font-size: 2rem;
+}
+.h3, h3 {
+    font-size: 1.75rem;
+}
+.h4, h4 {
+    font-size: 1.5rem;
+}
+.h5, h5 {
+    font-size: 1.25rem;
+}
+.h6, h6 {
+    font-size: 1rem;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+ul {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+ul ul,
+.sparqMenu {
+  margin-bottom: 0;
+}
+
+.list-unstyled {
+  padding-left: 0;
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (min-width:576px) {
+  .container {
+    max-width: 540px;
+  }
+}
+
+@media (min-width:768px) {
+  .container {
+    max-width: 720px;
+  }
+}
+
+@media (min-width:992px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+@media (min-width:1200px) {
+  .container {
+    max-width: 1140px;
+  }
+}
+
+.float-right {
+  float: right!important;
+}
+
+@-ms-viewport {
+  width: device-width;
+}
+
+.ui-state-highlight {
+  border: 1px solid #fcefa1;
+  background: #fbf9ee;
+  color: #363636;
+}
+
+.ui-state-error {
+  border: 1px solid #cd0a0a;
+  background: #fef1ec;
+  color: #cd0a0a;
+}
+
+.displaymessages .messagelist {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 800px;
+  min-width: 400px;
+  -webkit-box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 0 1em rgba(0, 0, 0, 0.3);
+  -moz-box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 0 1em rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 0 1em rgba(0, 0, 0, 0.3);
+}
+
+#sparqUserMenuBar .sparqMenu {
+    min-height: 50px;
+}
+
+#sparqUserMenuBar {
+  font-size: 13px;
+  text-align: right;
+}
+    #sparqUserMenuBar form:not(.displayNone) {
+        display: flex;
+        max-width: calc(100vw - var(--scrollbar-width, 0px));
+        flex-wrap: wrap;
+    }
+    
+    @media (max-width:800px) {
+        #sparqUserMenuBar {
+            display: flex;
+        }
+
+        #sparqUserMenuBar .sparqMenu {
+            min-height: initial;
+        }
+    }
+
+#sparqUserMenuBar .usersImage {
+  height: 50px;
+  margin-top: 0;
+}
+
+#sparqUserMenuBar .sparqMenu li {
+  font-size: 20px;
+}
+
+#sparqUserMenuBar .sparqMenu li .usersName
+{
+    margin-right: 4px;
+}
+
+#sparqUserMenuBar .sparqMenu li.sparq-menu-item:not(.disable) {
+  min-width: 50px;
+}
+
+#sparqUserMenuBar .sparqMenu {
+  text-align: center;
+}
+
+#sparqUserMenuBar .sparqMenu {
+  background-color: transparent;
+}
+
+.sparq-menu-item.sparq-menu-item-nopadding {
+  padding: 0 !important;
+}
+
+.sparqMenuBar,
+.sparqMenuBar .sparqMenu {
+  background-color: rgb(51, 51, 51);
+  color: white;
+}
+
+.sparqMenuBar .mainLogoLink {
+  float: left;
+}
+
+.sparqMenuBar .mainLogo,
+.sparq-menu-item-nopadding .mainLogo {
+  height: 42px;
+  padding: 5px;
+  padding-right: 10px;
+  margin: 0 !important;
+}
+
+.sparqMenu .sparq-menu-link {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+.sparqMenu .k-item.k-menu-item.k-state-hover:not(.k-state-disabled),
+.sparqMenu .k-item.k-menu-item.k-state-focused:not(.k-state-disabled) {
+    background-color: #DDD;
+}
+
+.sparqMenu > li.sparq-menu-item > ul, 
+.k-menu > .k-item.k-menu-item > ul {
+    display: none;
+}
+
+.table-striped tbody tr:nth-of-type(odd),
+ul.list-striped > li:nth-child(odd),
+ol.list-striped > li:nth-child(odd) {
+    background-color: #fff;
+    box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, 0.05);
+}
+
+ul.list-striped > li {
+  border-top: 1px solid #ddd;
+  padding: 8px;
+}
+
+body {
+  padding-bottom: 20px;
+}
+
+.body-content {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.messagelist {
+  margin-top: 1em;
+}
+
+#sparqUserMenuBar .sparqMenu select#sparqMenuOrganizationSelect
+{
+    padding-left: 4px;
+    margin-left: -4px;
+}
+#sparqUserMenuBar .sparqMenu select#sparqMenuOrganizationSelect
+,#sparqUserMenuBar .sparqMenu select.sparqMenuOrganizationSelect_partner
+{
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+    #sparqUserMenuBar .sparqMenu .usersName, #sparqUserMenuBar .sparqMenu li ul, #sparqUserMenuBar .sparqMenu li ul li, #sparqUserMenuBar .sparqMenu li .singleSchoolName, #sparqUserMenuBar .sparqMenu #sparqMenuOrganizationSelect, #sparqUserMenuBar .sparqMenu .sparqMenuOrganizationSelect_partner, #sparqUserMenuBar .sparqMenu #sparqMenuOrganizationSelect_width_tmp {
+        font-size: 16px;
+    }
+
+#sparqUserMenuBar .organizationSelectForm select, #sparqUserMenuBar .organizationSelectForm select:hover {
+    color: #DDD;
+}
+
+#sparqUserMenuBar .organizationSelectForm select {
+    border-radius: 3px;
+    background-color: transparent;
+    border-color: transparent;
+}
+
+#sparqUserMenuBar #sparqUser-Menu > li.no-padding > .k-link {
+    padding: 0;
+}
+
+.sparq-menu-item.sparq-menu-item-nopadding, .sparq-menu-item.sparq-menu-item-nopadding .k-link {
+    padding: 0 !important;
+}
+
+li.k-item, 
+.k-menu:not(.k-context-menu)>.k-item,
+li.k-item.k-state-hover, 
+li.k-item:hover, 
+.k-menu:not(.k-context-menu)>.k-item.k-state-hover, 
+.k-menu:not(.k-context-menu)>.k-item:hover,
+.k-menu.sparq-menu:not(.k-context-menu) > .k-item,
+.k-menu.sparq-menu:not(.k-context-menu) > .k-item.k-state-hover,
+.k-menu.sparq-menu:not(.k-context-menu) > .k-item:hover
+{
+    color: rgb(51, 51, 51);
+}
+li.k-item .fa, li.k-item.sparq-menu-item, li.k-item.sparq-menu-item .fa, li.k-item.sparq-menu-item .usersName {
+    color: #DDD;
+}
+
+.sidebar
+{
+    position: fixed;
+    overflow: auto;
+}
+.sidebar.sidebar-right {
+    right: -100%;
+}
+
+.k-menu-item {
+    border-width: 0;
+    outline: 0;
+    display: flex;
+    flex: 0 0 auto;
+    position: relative;
+}
+.k-menu-horizontal {
+    flex-direction: row;
+}
+.k-menu {
+    border-width: 0;
+    border-style: solid;
+    box-sizing: border-box;
+    outline: 0;
+    font-size: 14px;
+    line-height: 1.4285714286;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    position: relative;
+    cursor: default;
+}
+
+.displayNone {
+  display: none;
+}
+
+.k-menu-horizontal>.k-menu-item+.k-menu-item.margin-left-auto,
+.margin-left-auto {
+    margin-left: auto;
+}
+.margin-right-auto {
+    margin-right: auto;
+}
+</style>
+
+
+
+<style>
+    @media (prefers-reduced-motion: reduce) {
+        #skiptocontent a {
+            transition-duration: 0.001ms !important;
+        }
+    }
+
+    #skiptocontent a {
+        padding: 6px;
+        position: absolute;
+        top: -40px;
+        left: 0px;
+        color: white;
+        border-right: 1px solid white;
+        border-bottom: 1px solid white;
+        border-bottom-right-radius: 8px;
+        background: #BF1722;
+        -webkit-transition: top 1s ease-out;
+        transition: top 1s ease-out;
+        z-index: 100;
+    }
+
+        #skiptocontent a:focus {
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            outline-color: transparent;
+            -webkit-transition: top .1s ease-in;
+            transition: top .1s ease-in;
+        }
+</style>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" type="text/javascript"></script>
+<script>window.jQuery || document.write('<script src="https://cdn1.sparqdata.com/SharedContent/scripts/jquery.3.6.0.min.js">\x3C/script>')</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js" type="text/javascript"></script>
+<script>window.jQuery.fn.popover || document.write('<script src="https://cdn1.sparqdata.com/SharedContent/scripts/bootstrap.4.6.0.min.js">\x3C/script>')</script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/kendo.all.min.2021.3.914.js" type="text/javascript"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/jquery.timepicker.min.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/jquery.sidebar.min.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/jquery.sidebarFullscreen.1.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/shared.header.5.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/autosize.min.js" type="text/javascript" defer="defer"></script>
+
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/kendoResponsiveMenu.2.js" type="text/javascript"></script>
+<script>window.jQuery.fn.kendoResponsiveMenu || document.write('<script src="https://backuplogon.sparqdata.com/SharedContent/scripts/kendoResponsiveMenu.2.js">\x3C/script>')</script>
+<link href="https://cdn2.sparqdata.com/Site.60.css" rel="stylesheet" type="text/css" />
+    <link href="https://kontentsites-prod.azurewebsites.net/static/assets/boardbook/css/premier.css" rel="stylesheet" type="text/css" />
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/signalr@8.0.7.js" type='text/javascript'></script>
+
+    
+    <script src="https://cdn1.sparqdata.com/SharedContent/scripts/js.cookie.2.1.4.min.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/shared.footer.25.js" type="text/javascript" defer="defer"></script>
+
+    <script src="https://cdn2.sparqdata.com/Scripts/Site.3.js" type="text/javascript" defer="defer"></script>
+    
+</head>
+<body>
+    <div id="fullscreenContainer">
+        <header>
+            <div id="skiptocontent"><a href="#DisplayHeader" class="">skip to main content</a></div>
+            
+                
+            
+                
+
+<nav id="sparqUserMenuBar" class="sparqMenuBar">
+    <ul class="displayNone sparqMenu showAsFlexNotBlock" id="sparqUser-Menu" aria-label="Site features">
+
+            <li class="sparq-menu-item  margin-left-auto" id="sparq-menu-help-item" tabindex="-1">
+                <i class="fa fa-question-circle open-menu-onclick sparq-menu-link" aria-label="help" role="button"></i>
+
+
+                <ul aria-label="Help">
+                        <li>
+                            <a href="/Help/SectionPublicPage"  class="showHelpInDialog">
+                                <i class="fa fa-question-circle"></i>
+                                Public Page Help
+                            </a>
+                        </li>
+
+
+
+
+
+                    <li>
+                        <a href="/SparqMenu/HelpForMenuBar" class="showHelpInDialog">
+                            <i class="fa fa-question-circle"></i>
+                            BoardBook Menu Bar Help
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="/SparqMenu/SiteCompatibility">
+                            <i class="fa fa-question"></i>
+                            Check Your Device's Compatibility
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/SparqMenu/HelpForNightlyMaintenanceWindow" class="showHelpInDialog">
+                            <i class="fa fa-wrench"></i>
+                            Nightly Maintenance Window: Midnight to 5 AM Central Time
+                        </a>
+                    </li>
+
+
+                </ul>
+
+                <div class="displayNone" id="SparqMenu_HelpDialog" title="Help!">
+    <div id="SparqMenu_HelpDialog_Loading">
+        <i class="fa fa-spinner fa-pulse"></i>
+        Loading Help...
+    </div>
+    <div id="SparqMenu_HelpDialog_Section">
+    </div>
+</div>
+
+            </li>
+
+        <li class="sparq-menu-item sparq-menu-item-nopadding" tabindex="-1">
+                <a href="https://www.boardbook.org/home.aspx" target="_blank" class="mainLogoLink" tabindex="-1">
+                    <img src="https://cdn1.sparqdata.com/SharedContent/themes/boardbook/boardbooklogo.png" class="mainLogo" alt="BoardBook Logo" />
+                </a>
+        </li>
+    </ul>
+
+
+<input name="__RequestVerificationToken" type="hidden" value="CfDJ8Fdzrs7xxJRCuos7D8CY88zjE0Y_zUjJqVGnafVc6VDSRP3wMnHkhZjupFm6ApsgjNpNcfwqACYWULO0MowEFXAs8-Nh4PbkEeCBRC4b00Z-671aQuEmEqGjXRfWQSlIhJ35XL5FDOi60ipnqvQR9Y4" /></nav>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-173108447-3"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-173108447-3');
+</script>
+
+
+
+<script>
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`);
+    
+    var kmSparq = $("#sparqUser-Menu");
+    if (kmSparq && kmSparq.length > 0) {
+        kmSparq.kendoMenu({
+            openOnClick: true
+        });
+
+        kmSparq.bind("open", function () {
+            var found = kmSparq.find(".sparq-menu-item[id][aria-expanded=true]");
+            if (found)
+                kmSparq.close("#" + found.attr("id"));
+        });
+
+        var menu = kmSparq.data("kendoMenu");
+        menu.enable(".disable", false);
+
+        //kicks the spacer out of the keyboard navigation
+        kmSparq.find(".not-navigable").removeClass("k-item");
+
+        kmSparq.show().removeClass("displayNone");
+
+        var toActivate = kmSparq.find(".open-menu-onclick");
+        toActivate.keydown(function (event) {
+            if (event.key === " " || event.key === "Enter" || event.key === "Spacebar") {
+                // Prevent the default action to stop scrolling when space is pressed
+                event.preventDefault();
+
+                var menuItem = $(this).parents(".sparq-menu-item[id]");
+                if (menuItem.attr("aria-expanded") !== "true")
+                    menu.open("#" + menuItem.attr("id"));
+                else
+                    menu.close("#" + menuItem.attr("id"));
+            }
+            else if (event.keyCode === 27 || event.key === "Escape") {
+                var menuItem = $(this).parents(".sparq-menu-item[id]");
+                if (menuItem.attr("aria-expanded") === "true")
+                    menu.close("#" + menuItem.attr("id"));
+            }
+        });
+    }
+</script>
+
+
+
+
+
+                        <nav class="navbar-collapse" id="kendoMenu-Main">
+            <ul class="nav navbar-nav displayNone" id="kendoMenu-Inner" aria-label="North Clackamas School District information">
+                <li>
+                    <a href="/Public/Organization/1564" id="home-menu-link">
+                        <span class="fa fa-home"></span>
+                        Home
+                    </a>
+                </li>
+
+            </ul>
+            <script>
+                var km = $("#kendoMenu-Inner");
+                km.kendoResponsiveMenu({
+                    openOnClick: {
+                        rootMenuItems: true,
+                        subMenuItems: false
+                    }
+                });
+                km.show();
+            </script>
+        </nav>
+
+        </header>       
+
+
+        <div class="container body-content">
+            
+                    <div class="displaymessages ui-widget">
+        <div class="messagelist ui-state-error displayNone" id="messages-errors">
+        </div>
+        <div class="messagelist ui-state-highlight displayNone" id="messages-warns">
+        </div>
+        <div class="messagelist ui-state-highlight displayNone" id="messages-infos">
+        </div>
+    </div>
+
+
+        </div>
+
+        
+            <div id="DisplayHeader">
+                <div class="container body-content">
+                        <h1>North Clackamas School District Public View</h1>
+                </div>
+            </div>
+
+        
+        <div class=" body-content">
+            <main id="MainPage">
+                
+    <div>
+        <p><span style="font-family:Tahoma,Geneva,sans-serif"><u><strong>Meeting Schedule &amp; Location</strong></u></span></p>
+
+<p style="margin-left:40px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong>When: </strong>Typically scheduled at 6:00 p.m. on the second and fourth Thursday of every month.&nbsp;</span></p>
+
+<p style="margin-left:40px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong>Where: </strong>Meetings will be held in person in the district boardrooms at 12400 SE Freeman Way, Milwaukie, OR&nbsp;97222. Board Meetings are streamed live and recorded for later viewing. You can watch them directly on <a href="https://www.youtube.com/@northclackamasschools7101/streams">YouTube</a>.</span></p>
+
+<p style="margin-left:40px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong>Agendas: </strong>Published on the Friday afternoon preceding a meeting on the <a href="https://meetings.boardbook.org/Public/Organization/1564">meeting agendas page</a>.&nbsp;</span></p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif"><u><strong>Public Comment Guidelines</strong></u></span><br />
+<br />
+<span style="color:#0033cc"><span style="font-family:Tahoma,Geneva,sans-serif"><strong>December 10, 2026 Board Business Meeting</strong></span></span></p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif">Community members are welcome to present comments to the Board either in person or virtually via Zoom.&nbsp;</span><span style="font-family:Tahoma,Geneva,sans-serif">To participate, please note the following rules and requirements:</span></p>
+
+<p style="margin-left:40px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong>Sign-Up Deadline: </strong>You must complete the <a href="https://docs.google.com/forms/d/1u9CCqzL4j18HXkbrVIqKnRUzoE8ERA9zZpYRHKsbrqs/edit">Community Comments to the Board</a> form by 1:00 p.m. on the day of the meeting.&nbsp;</span></p>
+
+<p style="margin-left:40px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong>Zoom Access:</strong> If you register to present virtually, the meeting link will be shared with you via email.</span></p>
+
+<p style="margin-left:40px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong>Speaker Restrictions:</strong> Only individuals who have signed up in advance will be permitted to speak. Public comment is a time for the Board to listen; it is not a time for active discussion or debate.</span></p>
+
+<p style="margin-left:40px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong>Time Limit: </strong>Presentations are limited to three minutes. Speakers must state their name, city of residence, and any group or organization they represent.</span></p>
+
+<p style="margin-left:40px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong>Prioritization:</strong> If the number of speakers exceeds the allotted time, the Board Chair reserves the authority to reduce individual presentation times or institute a prioritization process. Students always have first priority.</span></p>
+
+<p style="margin-left:40px"><span style="font-family:Tahoma,Geneva,sans-serif"><strong>Policy Governance: </strong>All public comments are strictly subject to Board Policy <a href="https://acrobat.adobe.com/id/urn:aaid:sc:US:e32b99dd-86e2-4a8c-ac4a-447996aace79?x_api_client_id=chrome_extension_viewer&amp;x_api_client_location=share">BDDH: Public Comment at Board Meetings</a>.</span></p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif">Accommodations will be made for those with disabilities. If you require an interpreter or other assistance, please contact Board Secretary Donna Collingwood. Requests must be submitted at least 48 hours in advance of the meeting.</span></p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif"><em><strong>Note:</strong> Meeting formats, dates, and times are subject to change. Please verify current details on the district website prior to attending.</em></span></p>
+
+<p><span style="font-family:Tahoma,Geneva,sans-serif"><strong>For additional information, please contact the Board Secretary Donna Collingwood at 503-353-6002 or <a href="mailto:board@nclack.k12.or.us">board@nclack.k12.or.us</a>.</strong></span></p>
+
+    </div>
+
+<div class="row margin-top-10">
+        <div class="col-lg-7 col-md-12">
+                <h2>North Clackamas School District Meetings</h2>
+                    <div class="meetingTypeFilterSection width-auto">
+                        <span class="fa fa-filter fa-2x" aria-label="Filter"></span>
+<div class='form-group'>  <label class='sr-only' for='displayMeetingForRegularOrUnit'>Display Meetings for ...</label>  <select class='form-control meetingTypeFilter' name='displayMeetingForRegularOrUnit' id='displayMeetingForRegularOrUnit' >    <option value='' selected=selected>[All Meetings]</option>    <option value='False' >Meetings of the Regular Board</option>    <option value='True' >Committee Meetings</option>  </select></div>
+<div class='form-group'>  <label class='sr-only' for='displayMeetingForUnit'>Display Meetings for this Committee/Subsidiary:</label>  <select class='form-control meetingTypeFilter' name='displayMeetingForUnit' id='displayMeetingForUnit' >    <option value='' selected=selected>[All Committees]</option>    <option value='4986' >Ad Hoc Committee</option>    <option value='2529' >Staff Viewer</option>  </select></div>                    </div>
+                    <table class="table table-striped" id="PublicMeetingsTable">
+                        <thead>
+                            <tr class="header">
+                                <th>
+                                    Meeting
+                                </th>
+                                <th>
+                                    Meeting Location
+                                </th>
+                                <th>
+                                    Details
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            December 8, 2022 at 6:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location12670-559073-description'>Zoom/YouTube</span><br /><span id='location12670-559073-line1'>12400 SE Freeman Way</span><br /><span id='location12670-559073-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location12670-559073-description location12670-559073-line1 location12670-559073-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/83355429928?pwd=d2I4ZkxnRWUvS3BHbmdBMDFSVHIzQT09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=559073">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=559073">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=559073">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            November 17, 2022 at 5:00 PM - North Clackamas School Board Executive/Work/Regular Session
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location22284-556560-description'>Zoom</span><br /></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/86902212078?pwd=WXhtMGdYeDQ3dXVoRndJU3VHTTByZz09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=556560">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=556560">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=556560">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            November 3, 2022 at 6:00 PM - North Clackamas School Board Special Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-555025-description'>Board Room</span><br /><span id='location11048-555025-line1'>12400 SE Freeman Way</span><br /><span id='location11048-555025-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-555025-description location11048-555025-line1 location11048-555025-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/83779740962?pwd=dHI1L3BFOXZ6bE1LZmlHV2pkaVEydz09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=555025">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=555025">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-unit-4986 row-for-unit-4986 row-for-unit">
+                                    <td>
+                                        <div>
+                                            November 1, 2022 at 5:00 PM - North Clackamas School Board Ad Hoc Committee
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Committee (Ad Hoc Committee)                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location22284-554346-description'>Zoom</span><br /></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/83345543719?pwd=bVo3TFQwYU9jODFmdG1sVEpxMlpBdz09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=554346">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=554346">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=554346">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            October 27, 2022 at 6:30 PM - North Clackamas School Board Work Session
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-553655-description'>Board Room</span><br /><span id='location11048-553655-line1'>12400 SE Freeman Way</span><br /><span id='location11048-553655-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-553655-description location11048-553655-line1 location11048-553655-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/84970135293?pwd=YnJUUnRCbklGZ25LNXR3U1ZpMkgzZz09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=553655">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=553655">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=553655">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            October 22, 2022 at 9:00 AM - North Clackamas School Board Executive/Special Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location22284-553781-description'>Zoom</span><br /></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/87653464143?pwd=bWFKUjlQdmx0Q0FEVWlXVndkejFGZz09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=553781">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=553781">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=553781">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-unit-4986 row-for-unit-4986 row-for-unit">
+                                    <td>
+                                        <div>
+                                            October 18, 2022 at 5:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Committee (Ad Hoc Committee)                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location22284-550854-description'>Zoom</span><br /></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/83828570483?pwd=T1dra0VQL0gvT0s2UkV2Yi8xMjcydz09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=550854">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=550854">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            October 13, 2022 at 6:00 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-550809-description'>Board Room</span><br /><span id='location11048-550809-line1'>12400 SE Freeman Way</span><br /><span id='location11048-550809-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-550809-description location11048-550809-line1 location11048-550809-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/82290513809?pwd=VWlXMC8wbjltZzFiRlM0MVFhREtEUT09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=550809">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=550809">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=550809">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            September 22, 2022 at 6:30 PM - North Clackamas School Board Work Session
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location16222-548426-description'>Board Room/Zoom</span><br /><span id='location16222-548426-line1'>12400 SE Freeman Way</span><br /><span id='location16222-548426-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location16222-548426-description location16222-548426-line1 location16222-548426-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/88562784846?pwd=NlJBdzdXWHVpZ2E4WlBhdVlkT21lQT09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=548426">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=548426">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=548426">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            September 8, 2022 at 5:15 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-546464-description'>Board Room</span><br /><span id='location11048-546464-line1'>12400 SE Freeman Way</span><br /><span id='location11048-546464-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-546464-description location11048-546464-line1 location11048-546464-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/81842317681?pwd=NHQrbmFXL09zaWZSaXBVbVdlZEtDQT09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=546464">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=546464">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=546464">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-unit-4986 row-for-unit-4986 row-for-unit">
+                                    <td>
+                                        <div>
+                                                <span class="meeting-is-cancelled">Cancelled</span>
+                                            August 29, 2022 at 5:00 PM - North Clackamas School Board
+                                                <span class="meeting-is-cancelled">Cancelled</span>
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Committee (Ad Hoc Committee)                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location22287-544133-description'>Zoom</span><br /></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/87001789797?pwd=MWJQaytTTDVXZkRkSEh3bVZHUEhYZz09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=544133">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=544133">Agenda</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            August 25, 2022 at 5:45 PM - North Clackamas School Board Governance
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location16222-544145-description'>Board Room/Zoom</span><br /><span id='location16222-544145-line1'>12400 SE Freeman Way</span><br /><span id='location16222-544145-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location16222-544145-description location16222-544145-line1 location16222-544145-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/89711028231?pwd=STdkKzZ3L3orUGdFMXo3a2FkbFROZz09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=544145">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=544145">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=544145">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            August 11, 2022 at 6:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-542165-description'>Board Room</span><br /><span id='location11048-542165-line1'>12400 SE Freeman Way</span><br /><span id='location11048-542165-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-542165-description location11048-542165-line1 location11048-542165-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/88231636705?pwd=dDZVN2dndVJXNVF3K2RRZTFEWjF4Zz09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=542165">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=542165">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=542165">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-unit-4986 row-for-unit-4986 row-for-unit">
+                                    <td>
+                                        <div>
+                                            July 27, 2022 at 5:00 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Committee (Ad Hoc Committee)                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location22284-538761-description'>Zoom</span><br /></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/81891147257?pwd=R3BMZTFLVFFBTmlhZmk5NVRiQSttUT09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=538761">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=538761">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            July 7, 2022 at 6:00 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-537365-description'>Board Room</span><br /><span id='location11048-537365-line1'>12400 SE Freeman Way</span><br /><span id='location11048-537365-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-537365-description location11048-537365-line1 location11048-537365-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/87629783611?pwd=SFB3TExWc2lma2VlYkFoSFNjTXlFZz09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=537365">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=537365">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=537365">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            June 23, 2022 at 6:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-535056-description'>Board Room</span><br /><span id='location11048-535056-line1'>12400 SE Freeman Way</span><br /><span id='location11048-535056-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-535056-description location11048-535056-line1 location11048-535056-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/86110460760?pwd=VmRQQlAwelBXMXk5cTZyZEE3RW0rUT09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=535056">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=535056">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=535056">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            June 9, 2022 at 5:15 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-533422-description'>Board Room</span><br /><span id='location11048-533422-line1'>12400 SE Freeman Way</span><br /><span id='location11048-533422-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-533422-description location11048-533422-line1 location11048-533422-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/85832413061?pwd=aWtCSFcxVndJWnB4Qm5OTlhKcXBZUT09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=533422">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=533422">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=533422">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            May 26, 2022 at 6:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-531453-description'>Board Room</span><br /><span id='location11048-531453-line1'>12400 SE Freeman Way</span><br /><span id='location11048-531453-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-531453-description location11048-531453-line1 location11048-531453-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/81014296740?pwd=VW5meDd6M0dRNWZheUFzYkNTTkJHZz09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=531453">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=531453">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=531453">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            May 12, 2022 at 5:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-529049-description'>Board Room</span><br /><span id='location11048-529049-line1'>12400 SE Freeman Way</span><br /><span id='location11048-529049-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-529049-description location11048-529049-line1 location11048-529049-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/82018462408?pwd=Q0t1bUdXZTdKRTRaMzU5c2QrOGRvQT09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=529049">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=529049">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=529049">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            April 28, 2022 at 6:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-526813-description'>Board Room</span><br /><span id='location11048-526813-line1'>12400 SE Freeman Way</span><br /><span id='location11048-526813-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-526813-description location11048-526813-line1 location11048-526813-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/87578615294?pwd=UC8zSmVudE9YSnQ5YzJUZzBiL1ExUT09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=526813">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=526813">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=526813">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            April 14, 2022 at 6:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-523874-description'>Board Room</span><br /><span id='location11048-523874-line1'>12400 SE Freeman Way</span><br /><span id='location11048-523874-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-523874-description location11048-523874-line1 location11048-523874-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.google.com/url?q=https://us06web.zoom.us/j/83698292874?pwd%3DeFVDc2w2eUw0TzNlWjFrVzZRUEc1UT09&amp;sa=D&amp;source=calendar&amp;ust=1648919369698900&amp;usg=AOvVaw2PxLRl9D-jDRYXffsNCeKR">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=523874">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=523874">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=523874">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            March 10, 2022 at 6:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-519802-description'>Board Room</span><br /><span id='location11048-519802-line1'>12400 SE Freeman Way</span><br /><span id='location11048-519802-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-519802-description location11048-519802-line1 location11048-519802-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/83668808032?pwd=TmdNY3RhSm9QU1NWLzYvSFVJQldxUT09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=519802">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=519802">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=519802">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            March 5, 2022 at 1:00 PM - North Clackamas School Board Hearing
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Hearing                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location12670-519189-description'>Zoom/YouTube</span><br /><span id='location12670-519189-line1'>12400 SE Freeman Way</span><br /><span id='location12670-519189-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location12670-519189-description location12670-519189-line1 location12670-519189-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=519189">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=519189">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            February 24, 2022 at 6:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location12670-517663-description'>Zoom/YouTube</span><br /><span id='location12670-517663-line1'>12400 SE Freeman Way</span><br /><span id='location12670-517663-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location12670-517663-description location12670-517663-line1 location12670-517663-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://zoom.us/j/93362236168">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=517663">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=517663">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            February 10, 2022 at 5:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location12670-515273-description'>Zoom/YouTube</span><br /><span id='location12670-515273-line1'>12400 SE Freeman Way</span><br /><span id='location12670-515273-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location12670-515273-description location12670-515273-line1 location12670-515273-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://zoom.us/j/98992125945">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=515273">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=515273">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=515273">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            January 27, 2022 at 6:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location12670-513265-description'>Zoom/YouTube</span><br /><span id='location12670-513265-line1'>12400 SE Freeman Way</span><br /><span id='location12670-513265-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location12670-513265-description location12670-513265-line1 location12670-513265-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=513265">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=513265">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=513265">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            January 13, 2022 at 6:30 PM - North Clackamas School Board
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location11048-509378-description'>Board Room</span><br /><span id='location11048-509378-line1'>12400 SE Freeman Way</span><br /><span id='location11048-509378-csz'>Milwaukie, OR 97222</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=12400+SE+Freeman+Way%2c+Milwaukie%2c+OR+97222' target='_blank' class='nowrap' aria-describedby='location11048-509378-description location11048-509378-line1 location11048-509378-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                            <div class="margin-top-10">
+                                                <a href="https://us06web.zoom.us/j/82014258955?pwd=MUI5R0o5dUoxa0c2bWFaMXh2VFdZUT09">
+                                                    Virtual Meeting URL
+                                                </a>
+                                            </div>
+                                            <div class="margin-top-10">
+                                                <a href="https://www.youtube.com/channel/UCzbqv6ZzSAwdI9zaydC1NuQ">
+                                                    Streaming Meeting URL
+                                                </a>
+                                            </div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/1564?meeting=509378">Extras</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/PublicNotice/1564?meeting=509378">Public Notice</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/1564?meeting=509378">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/1564?meeting=509378">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                        </tbody>
+                    </table>
+
+                <div class="margin-top-10">
+                    <h3>
+                        Subscribe
+                    </h3>
+
+
+                    <p>
+                        Keep up-to-date with meetings, agendas, and minutes!
+                    </p>
+
+                    <button class="btn btn-primary subscribeButton_Show" type="button">
+                        <i class="fa fa-envelope"></i>
+                        Subscribe to North Clackamas School District?
+                    </button>
+
+                </div>
+                <input type="hidden" id="organizationName" value="North Clackamas School District" />
+                <div class="pre-indent">
+                    <div class="displayNone indent" id="subscribeSection">
+                        <input name="__RequestVerificationToken" type="hidden" value="CfDJ8Fdzrs7xxJRCuos7D8CY88zjE0Y_zUjJqVGnafVc6VDSRP3wMnHkhZjupFm6ApsgjNpNcfwqACYWULO0MowEFXAs8-Nh4PbkEeCBRC4b00Z-671aQuEmEqGjXRfWQSlIhJ35XL5FDOi60ipnqvQR9Y4" />
+
+                        <div class='form-group '>  <label class='control-label' for='SubscribeEmail'>Please enter your Email Address here:</label>  <div class='input-group'>    <div class='input-group-text input-group-prepend'>@</div>    <input type='email' class='form-control ' id='SubscribeEmail' name='SubscribeEmail' placeholder='Please enter your Email Address here' value=''  />  </div></div>
+                        <div class='form-group '>  <label class='control-label' for='ConfirmSubscribeEmail'>Confirm your Email Address:</label>  <div class='input-group'>    <div class='input-group-text input-group-prepend'>@</div>    <input type='email' class='form-control ' id='ConfirmSubscribeEmail' name='ConfirmSubscribeEmail' placeholder='Confirm your Email Address' value=''  />  </div></div>
+
+                        <button class="btn btn-success" id="subscribeButton_Action" type="button" data-subscribeurl="/Public/Subscribe/1564">
+                            <i class="fa fa-envelope"></i>
+                            Subscribe to North Clackamas School District!
+                        </button>
+                    </div>
+                </div>
+        </div>
+
+        <div class="col-lg-5 col-md-12">
+            <div id="loadDocumentsIntoSection" data-loadurl="/Public/OrganizationDocuments/1564?showDocumentsOnPublic=True&amp;showPoliciesOnPublic=True">
+                <i class='fa fa-spinner fa-pulse'></i> Checking for More Information...
+            </div>
+        </div>
+</div>
+
+
+<script src="https://cdn2.sparqdata.com/Scripts/PublicOrganization.6.js" type="text/javascript"></script>
+
+
+
+            </main>
+            <hr />
+            
+            <footer id="footer">
+                    <div>
+                        <div class="text-center">
+<div class="margin-bottom-7"><a href="mailto:support@boardbook.org">support@boardbook.org</a></div>
+
+<div class="margin-bottom-7">888.587.2665</div>
+</div>
+
+                    </div>
+                <div class="display-none">
+                    Copyright &copy; 2015-2026. Sparq Data Solutions Inc. - All Rights Reserved.
+                </div>
+                    <div class="row legal-links">
+                            <div class="col-sm-12 col-md-6">
+                                <a href="/Home/Privacy">
+                                    Privacy Policy
+                                </a>
+                            </div>
+                            <div class="col-sm-12 col-md-6">
+                                <a href="/Home/Terms">
+                                    Terms and Conditions of Use
+                                </a>
+                            </div>
+                    </div>
+                <div id="footer-logo-section">
+                    <a href="https://www.boardbook.org/home.aspx" target="_blank">
+                        <img alt="BoardBook footer logo" src="https://cdn1.sparqdata.com/SharedContent/themes/boardbook/boardbooklogo.png" id="footer-logo" />
+                    </a>
+                </div>
+            </footer>
+        </div>
+    </div>
+    
+    
+</body>
+</html>

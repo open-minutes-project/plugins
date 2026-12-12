@@ -1,0 +1,59 @@
+{
+  "description": "NCSD Ad Hoc Committee, August 2022: a committee meeting marked cancelled in the listing, with custom minutes from an earlier meeting attached",
+  "config": {
+    "organization": 1564
+  },
+  "now": "2026-12-12T20:00:00Z",
+  "range": {
+    "from": "2022-08-01",
+    "to": "2022-08-31"
+  },
+  "responses": {
+    "https://meetings.boardbook.org/Documents/CustomMinutesForMeeting/1564?meeting=542165": {
+      "file": "responses/custom-minutes-for-meeting-1564-meeting-542165.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Documents/CustomMinutesForMeeting/1564?meeting=544133": {
+      "file": "responses/custom-minutes-for-meeting-1564-meeting-544133.txt",
+      "mediaType": "text/plain",
+      "status": 302
+    },
+    "https://meetings.boardbook.org/Documents/CustomMinutesForMeeting/1564?meeting=544145": {
+      "file": "responses/custom-minutes-for-meeting-1564-meeting-544145.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Meeting/Supplementals/1564?meeting=542165": {
+      "file": "responses/supplementals-1564-meeting-542165.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Meeting/Supplementals/1564?meeting=544133": {
+      "file": "responses/supplementals-1564-meeting-544133.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Meeting/Supplementals/1564?meeting=544145": {
+      "file": "responses/supplementals-1564-meeting-544145.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Public/Agenda/1564?meeting=542165": {
+      "file": "responses/agenda-1564-meeting-542165.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Public/Agenda/1564?meeting=544133": {
+      "file": "responses/agenda-1564-meeting-544133.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Public/Agenda/1564?meeting=544145": {
+      "file": "responses/agenda-1564-meeting-544145.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://meetings.boardbook.org/Public/Minutes/1564?meeting=544133": {
+      "file": "responses/minutes-1564-meeting-544133.txt",
+      "mediaType": "text/plain",
+      "status": 302
+    },
+    "https://meetings.boardbook.org/Public/Organization/1564": {
+      "file": "responses/organization-1564.html",
+      "mediaType": "text/html; charset=utf-8"
+    }
+  }
+}
