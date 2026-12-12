@@ -7,6 +7,7 @@ export { z } from "zod";
 
 export * from "./fetch.ts";
 export * from "./plugin.ts";
+export * from "./polite/index.ts";
 export * from "./primitives.ts";
 export * from "./records.ts";
 export * from "./time.ts";

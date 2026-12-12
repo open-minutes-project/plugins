@@ -55,13 +55,13 @@ one plugin reads a source two ways (Happy Valley's portal meetings as
 
 ### The context
 
-| `ctx.`   | What                                                                                                                  |
-| -------- | --------------------------------------------------------------------------------------------------------------------- |
-| `config` | Parsed settings.                                                                                                      |
-| `fetch`  | The host's `fetch`: rate-limited per host, respects robots.txt, sends the app's User-Agent. Use it for every request. |
-| `log`    | `debug/info/warn/error(message, fields?)`, kept with the import run.                                                  |
-| `cache`  | Small string key-value store scoped to the source, for state between runs (e.g. last page number). Not for records.   |
-| `now()`  | The current time. Use it instead of `Date.now()` so tests are repeatable.                                             |
+| `ctx.`   | What                                                                                                                                                          |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `config` | Parsed settings.                                                                                                                                              |
+| `fetch`  | The host's polite `fetch` (see [below](#the-polite-fetch)): rate-limited per host, respects robots.txt, sends the app's User-Agent. Use it for every request. |
+| `log`    | `debug/info/warn/error(message, fields?)`, kept with the import run.                                                                                          |
+| `cache`  | Small string key-value store scoped to the source, for state between runs (e.g. last page number). Not for records.                                           |
+| `now()`  | The current time. Use it instead of `Date.now()` so tests are repeatable.                                                                                     |
 
 `fetchText(ctx, url)` and `fetchJson(ctx, url)` wrap `ctx.fetch`, throw
 `HttpError` on non-2xx, and return the raw payload alongside the body.
@@ -189,3 +189,40 @@ The ingest Worker uses the same pieces: `parseConfig`, `parseListMeetingsResult`
 and `parseGetMeetingResult` validate everything crossing the boundary, and
 `createReplayFetch(responsesFromRaw(raw))` re-runs a plugin over stored raw
 payloads without the network.
+
+### The polite fetch
+
+`createPoliteFetch(options)` builds the `ctx.fetch` plugins get. Make one per
+Worker isolate (or per import run) and share it across plugins:
+
+```ts
+import { createPoliteFetch } from "@pma/source-sdk";
+
+const fetch = createPoliteFetch({ store: responseCache });
+```
+
+- **Identifies itself**: every request carries `defaultUserAgent`,
+  `PublicMeetingsBot/1.0 (+https://github.com/htunnicliff/public-meetings-app)`,
+  overriding any User-Agent a plugin sets.
+- **Obeys robots.txt** (RFC 9309), read once per origin per 24 hours. Groups
+  naming `PublicMeetingsBot` win over `*`; the longest rule wins. A 4xx for
+  robots.txt allows everything; a 5xx, 429 or network error forbids everything.
+  A refused URL throws `RobotsDisallowedError`, so the run logs it rather than
+  importing a gap silently.
+- **Rate-limits per host**: requests to one host start at least 1 second apart,
+  or the site's `Crawl-delay` (capped at 30 seconds). The limits live in memory,
+  so they space requests within one invocation; run one import per source at a
+  time so separate invocations don't double up.
+- **Retries** GET and HEAD after a 429, 500, 502, 503, 504 or network error, up
+  to twice, waiting `Retry-After` (and holding the whole host) or backing off 2
+  s, 4 s. A `Retry-After` over a minute isn't waited out: the response is
+  returned as is.
+- **Caches** when given a `store` (the same `get`/`put` shape as the plugin
+  cache, e.g. KV): textual 200 responses with an `ETag`, `Last-Modified` or
+  `max-age`, up to 1 MB, unless marked `no-store`. Fresh entries skip the
+  network; stale ones are revalidated with `If-None-Match`/`If-Modified-Since`,
+  so an unchanged page costs the source a 304. Served entries carry
+  `x-polite-cache: hit` or `revalidated`.
+
+Every option (intervals, retries, clock, the underlying `fetch`) can be set, so
+tests run against a fake network without waiting.
