@@ -1,0 +1,23 @@
+{
+  "Historic": false,
+  "Id": 320,
+  "InPast": true,
+  "Live": false,
+  "Location": "Happy Valley City Hall Council Chamber 16000 SE Misty Drive, Happy Valley, OR 97086",
+  "MeetingExternalLinkName": "",
+  "MeetingExternalLinkTarget": "",
+  "MeetingExternalLinkUrl": "",
+  "MeetingExternalMinutesLinkName": "",
+  "MeetingExternalMinutesLinkTarget": "",
+  "MeetingExternalMinutesLinkUrl": "",
+  "Members": [
+    "Tom Ellis",
+    "Joshua Callahan",
+    "Brett Sherman",
+    "David Golobay",
+    "Glenn Wachter"
+  ],
+  "Name": "City Council - Nov 03 2026",
+  "Time": "06:00 PM",
+  "TypeId": 22
+}

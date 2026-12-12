@@ -95,6 +95,17 @@ describe("meeting consistency", () => {
     expect(
       issues({ ...meeting, closedAuthority: "ORS 192.660(2)(e)" }),
     ).toHaveLength(1);
+    expect(
+      issues({
+        ...meeting,
+        agendaItems: [
+          { key: "a", title: "Executive session", closedAuthority: "ORS" },
+        ],
+        artifacts: [],
+      }),
+    ).toEqual([
+      "meeting.agendaItems.0.closedAuthority: closedAuthority needs closed: true",
+    ]);
     expect(issues({ ...meeting, end: "2026-12-02T02:00:00Z" })).toEqual([
       "meeting.end: end is before start",
     ]);

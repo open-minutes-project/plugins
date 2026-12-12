@@ -1,0 +1,73 @@
+{
+  "description": "Happy Valley Document Library, 2024: City Council work, regular and special sessions (one joint with the Planning Commission, one with a misspelled file name), Planning Commission meetings with and without minutes, and the Urban Renewal Agency.",
+  "config": {
+    "baseUrl": "https://happyvalleyor.community.highbond.com",
+    "library": [
+      {
+        "path": "2024/City Council",
+        "meetingType": 22,
+        "times": {
+          "default": "18:00",
+          "work": "18:00",
+          "regular": "19:00"
+        },
+        "ignore": [
+          "2024 Zoom Links.pdf"
+        ]
+      },
+      {
+        "path": "2024/Planning Commission",
+        "meetingType": 50,
+        "times": {
+          "default": "18:00"
+        }
+      },
+      {
+        "path": "2024/Urban Renewal Agency",
+        "meetingType": 23,
+        "times": {
+          "default": "19:00"
+        }
+      },
+      {
+        "path": "2025/City Council",
+        "meetingType": 22,
+        "times": {
+          "default": "18:00",
+          "work": "18:00",
+          "regular": "19:00"
+        },
+        "ignore": [
+          "2025 Zoom Links.pdf"
+        ]
+      }
+    ]
+  },
+  "now": "2026-12-12T20:00:00Z",
+  "range": {
+    "from": "2024-01-01",
+    "to": "2024-12-31"
+  },
+  "responses": {
+    "https://happyvalleyor.community.highbond.com/api/documents?type=1": {
+      "file": "responses/api-documents-type-1.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://happyvalleyor.community.highbond.com/api/documents?type=1&id=3cf8f704-4860-41c3-be59-525737f91be1": {
+      "file": "responses/api-documents-type-1-id-3cf8f704-4860-41c3-be59-525737f91be1.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://happyvalleyor.community.highbond.com/api/documents?type=1&id=1918e9e5-1aff-4272-be80-d10c77328017": {
+      "file": "responses/api-documents-type-1-id-1918e9e5-1aff-4272-be80-d10c77328017.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://happyvalleyor.community.highbond.com/api/documents?type=1&id=436699b7-e03c-4386-bf45-c429476f8824": {
+      "file": "responses/api-documents-type-1-id-436699b7-e03c-4386-bf45-c429476f8824.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://happyvalleyor.community.highbond.com/api/documents?type=1&id=2fcecaf3-16b2-463a-85ab-671a6c6c3237": {
+      "file": "responses/api-documents-type-1-id-2fcecaf3-16b2-463a-85ab-671a6c6c3237.json",
+      "mediaType": "application/json; charset=utf-8"
+    }
+  }
+}

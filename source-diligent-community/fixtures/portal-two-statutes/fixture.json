@@ -1,0 +1,32 @@
+{
+  "description": "A City Council meeting whose executive session cites two statutes, ORS 192.660(2)(e) and (2)(p).",
+  "config": {
+    "baseUrl": "https://happyvalleyor.community.highbond.com",
+    "meetingTypes": [
+      22
+    ]
+  },
+  "now": "2026-12-12T20:00:00Z",
+  "range": {
+    "from": "2025-11-01",
+    "to": "2025-11-30"
+  },
+  "responses": {
+    "https://happyvalleyor.community.highbond.com/Services/MeetingsService.svc/meetings?from=2025-11-01&to=2025-11-30&loadall=true": {
+      "file": "responses/meetings-from-2025-11-01-to-2025-11-30-loadall-true.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://happyvalleyor.community.highbond.com/Services/MeetingsService.svc/meetings/257/meetingData": {
+      "file": "responses/meetings-257-meetingData.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://happyvalleyor.community.highbond.com/Services/MeetingsService.svc/meetings/257/meetingDocuments": {
+      "file": "responses/meetings-257-meetingDocuments.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://happyvalleyor.community.highbond.com/document/17953/": {
+      "file": "responses/document-17953.html",
+      "mediaType": "text/html; charset=utf-8"
+    }
+  }
+}

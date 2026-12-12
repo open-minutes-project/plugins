@@ -1,0 +1,123 @@
+/**
+ * Turns parsed agenda entries into agenda items and attachment artifacts,
+ * marking executive sessions closed with the statutes they cite.
+ */
+import type { AgendaItem, Artifact } from "@pma/source-sdk";
+
+import type { ParsedAgendaEntry } from "./agenda-html.ts";
+import { PLUGIN_ID } from "./config.ts";
+
+const statute = /ORS\s*192\.660\s*((?:\(\s*\w+\s*\))+)/giu;
+
+/**
+ * Whether an agenda entry is an executive (closed) session.
+ *
+ * @param title The entry's title.
+ * @returns True for "Executive Session …" entries.
+ */
+export function isExecutiveSession(title: string): boolean {
+  return /^executive session\b/iu.test(title);
+}
+
+/**
+ * The Oregon statutes an executive session cites, e.g. `ORS 192.660(2)(e)`.
+ *
+ * @param texts The entry's title and description.
+ * @returns The statutes, normalized, in order, without duplicates.
+ */
+export function citedStatutes(...texts: (string | undefined)[]): string[] {
+  const found: string[] = [];
+  for (const t of texts) {
+    for (const m of (t ?? "").matchAll(statute)) {
+      const cite = `ORS 192.660${(m[1] ?? "").replaceAll(/\s+/gu, "")}`;
+      if (!found.includes(cite)) {
+        found.push(cite);
+      }
+    }
+  }
+  return found;
+}
+
+/** Agenda items and attachments for one meeting. */
+export interface AgendaRecords {
+  items: AgendaItem[];
+  attachments: Artifact[];
+  /**
+   * Statutes cited when every top-level section is an executive session, so
+   * the meeting as a whole is closed. Undefined for an open meeting.
+   */
+  wholeMeetingClosed?: string[];
+}
+
+/**
+ * One agenda item. Entries under an executive session are closed too; the
+ * session itself carries the statutes as `closedAuthority`.
+ *
+ * @param e The parsed entry.
+ * @param closed Statutes when the entry is closed, else undefined.
+ * @param own Whether the entry is the executive session itself.
+ * @returns The agenda item.
+ */
+function toItem(
+  e: ParsedAgendaEntry,
+  closed: string[] | undefined,
+  own: boolean,
+): AgendaItem {
+  return {
+    key: `${e.kind === "heading" ? "h" : "i"}${e.id}`,
+    identifiers: [{ scheme: `${PLUGIN_ID}:agenda-${e.kind}`, value: e.id }],
+    ...(e.order === undefined ? {} : { order: e.order }),
+    title: e.title,
+    ...(e.description === undefined ? {} : { description: e.description }),
+    ...(closed === undefined ? {} : { closed: true }),
+    ...(own && closed !== undefined && closed.length > 0
+      ? { closedAuthority: closed.join(", ") }
+      : {}),
+  };
+}
+
+/**
+ * Converts parsed agenda entries to agenda items and their attachments.
+ *
+ * @param entries The parsed agenda.
+ * @returns Items, attachments, and whether the whole meeting is closed.
+ */
+export function agendaRecords(entries: ParsedAgendaEntry[]): AgendaRecords {
+  const closedIds = new Map<string, string[]>();
+  const items: AgendaItem[] = [];
+  const attachments: Artifact[] = [];
+  const topLevel: (string[] | undefined)[] = [];
+
+  for (const e of entries) {
+    const own = isExecutiveSession(e.title)
+      ? citedStatutes(e.title, e.description)
+      : undefined;
+    const closed =
+      own ?? (e.parentId === undefined ? undefined : closedIds.get(e.parentId));
+    if (closed !== undefined) {
+      closedIds.set(e.id, closed);
+    }
+    if (e.parentId === undefined) {
+      topLevel.push(own);
+    }
+    const item = toItem(e, closed, own !== undefined);
+    items.push(item);
+    attachments.push(
+      ...e.links.map((link): Artifact => ({
+        type: "attachment",
+        title: link.title,
+        url: link.url,
+        agendaItemKey: item.key,
+      })),
+    );
+  }
+  // Usually an executive session closes part of an open meeting; only when
+  // every section is one is the meeting itself closed.
+  const allClosed =
+    topLevel.length > 0 && topLevel.every((s) => s !== undefined);
+  return {
+    items,
+    attachments,
+    ...(allClosed ? { wholeMeetingClosed: topLevel.flat() } : {}),
+  };
+}

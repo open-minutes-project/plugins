@@ -1,0 +1,34 @@
+[
+  {
+    "CleanName": "Planning Commission - Aug 26 2025",
+    "ExternalCalendar": false,
+    "FormattedMeetingDate": "26 Aug 2025",
+    "Id": 219,
+    "MeetingDate": "2025-08-26",
+    "MeetingDateTime": "2025-08-26 18:00",
+    "MeetingLocation": "Happy Valley City Hall Council Chamber 16000 SE Misty Drive, Happy Valley, OR 97086",
+    "MeetingTime": "06:00 PM",
+    "MeetingTypeId": 50,
+    "MeetingTypeName": "Planning Commission",
+    "Name": "Planning Commission - Aug 26 2025",
+    "Published": true,
+    "TypeId": 50,
+    "VideoIcon": ""
+  },
+  {
+    "CleanName": "City Council - Aug 19 2025",
+    "ExternalCalendar": false,
+    "FormattedMeetingDate": "19 Aug 2025",
+    "Id": 190,
+    "MeetingDate": "2025-08-19",
+    "MeetingDateTime": "2025-08-19 18:00",
+    "MeetingLocation": "Happy Valley City Hall Council Chamber 16000 SE Misty Drive, Happy Valley, OR 97086",
+    "MeetingTime": "06:00 PM",
+    "MeetingTypeId": 22,
+    "MeetingTypeName": "City Council",
+    "Name": "City Council - Aug 19 2025",
+    "Published": true,
+    "TypeId": 22,
+    "VideoIcon": ""
+  }
+]

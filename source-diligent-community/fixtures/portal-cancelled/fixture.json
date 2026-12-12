@@ -1,0 +1,28 @@
+{
+  "description": "A cancelled Public Art Committee meeting, shown to check the CANCELLED name prefix becomes a status.",
+  "config": {
+    "baseUrl": "https://happyvalleyor.community.highbond.com",
+    "meetingTypes": [
+      30
+    ]
+  },
+  "now": "2026-12-12T20:00:00Z",
+  "range": {
+    "from": "2026-03-01",
+    "to": "2026-03-31"
+  },
+  "responses": {
+    "https://happyvalleyor.community.highbond.com/Services/MeetingsService.svc/meetings?from=2026-03-01&to=2026-03-31&loadall=true": {
+      "file": "responses/meetings-from-2026-03-01-to-2026-03-31-loadall-true.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://happyvalleyor.community.highbond.com/Services/MeetingsService.svc/meetings/207/meetingData": {
+      "file": "responses/meetings-207-meetingData.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://happyvalleyor.community.highbond.com/Services/MeetingsService.svc/meetings/207/meetingDocuments": {
+      "file": "responses/meetings-207-meetingDocuments.json",
+      "mediaType": "application/json; charset=utf-8"
+    }
+  }
+}

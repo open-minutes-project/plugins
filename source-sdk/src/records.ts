@@ -46,25 +46,42 @@ export const matter = z.strictObject({
 export type Matter = z.infer<typeof matter>;
 
 /** One entry on one meeting's agenda (ADR 0005). */
-export const agendaItem = z.strictObject({
-  /**
-   * Unique within the meeting, so artifacts can point at the item. Not stored
-   * as an identity; use `identifiers` for that.
-   */
-  key: z.string().min(1),
-  /** The source's own IDs for the item, when it has them. */
-  identifiers: z.array(externalIdentifier).optional(),
-  /** Position as the source numbers it, e.g. `"5.b"`. */
-  order: z.string().trim().min(1).optional(),
-  title: z.string().trim().min(1),
-  description: z.string().trim().min(1).optional(),
-  /** In a joint session, the body acting on this item. */
-  body: externalIdentifier.optional(),
-  /** Part of a closed (executive) session. */
-  closed: z.boolean().optional(),
-  matter: matter.optional(),
-  extras: extras.optional(),
-});
+export const agendaItem = z
+  .strictObject({
+    /**
+     * Unique within the meeting, so artifacts can point at the item. Not stored
+     * as an identity; use `identifiers` for that.
+     */
+    key: z.string().min(1),
+    /** The source's own IDs for the item, when it has them. */
+    identifiers: z.array(externalIdentifier).optional(),
+    /** Position as the source numbers it, e.g. `"5.b"`. */
+    order: z.string().trim().min(1).optional(),
+    title: z.string().trim().min(1),
+    description: z.string().trim().min(1).optional(),
+    /** In a joint session, the body acting on this item. */
+    body: externalIdentifier.optional(),
+    /** Part of a closed (executive) session. */
+    closed: z.boolean().optional(),
+    /**
+     * Legal authority cited for a closed part of a meeting, e.g.
+     * `ORS 192.660(2)(e)`, when the meeting as a whole is open.
+     */
+    closedAuthority: z.string().trim().min(1).optional(),
+    matter: matter.optional(),
+    extras: extras.optional(),
+  })
+  .check((ctx) => {
+    const item = ctx.value;
+    if (item.closedAuthority !== undefined && item.closed !== true) {
+      ctx.issues.push({
+        code: "custom",
+        input: item.closedAuthority,
+        path: ["closedAuthority"],
+        message: "closedAuthority needs closed: true",
+      });
+    }
+  });
 export type AgendaItem = z.infer<typeof agendaItem>;
 
 /**
@@ -135,7 +152,7 @@ export type Artifact = z.infer<typeof artifact>;
 /**
  * Where to call `getMeeting` for a meeting, plus what a listing already says
  * about it. `ref` is opaque to the host: a URL path, a platform ID, or a
- * plugin-defined prefix such as `library:{guid}` when one plugin reads a
+ * plugin-defined prefix such as `library:{folder}:{date}:{session}` when one plugin reads a
  * source in two ways.
  */
 export const meetingListing = z.strictObject({

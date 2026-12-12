@@ -50,7 +50,8 @@ A `ref` is any string the plugin can read a meeting back from. The host treats
 it as opaque. Use the source's own key: a URL path (Clackamas County uses the
 full path, since dates repeat), a platform meeting ID, or a prefixed form when
 one plugin reads a source two ways (Happy Valley's portal meetings as
-`meeting:{id}` and its Document Library PDFs as `library:{guid}`).
+`meeting:{id}` and its Document Library PDFs as
+`library:{folder guid}:{date}:{session}`).
 
 ### The context
 
@@ -83,7 +84,9 @@ that doesn't match. The rules that matter most:
   meeting `held` because its date has passed; only when the source says so or an
   artifact (minutes, a recording) proves it.
 - **Closed sessions** set `closed: true` and `closedAuthority` (e.g.
-  `ORS 192.660(2)(e)`).
+  `ORS 192.660(2)(e)`). When only part of a meeting is closed (an executive
+  session on an open meeting's agenda), set them on those agenda items instead
+  and leave the meeting open.
 - **Agenda items** have a `key` unique within the meeting, so artifacts can
   point at them with `agendaItemKey`. Link a `matter` only when the source gives
   a durable reference such as a file number (ADR 0005).

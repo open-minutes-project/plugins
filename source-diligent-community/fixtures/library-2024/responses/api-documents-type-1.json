@@ -1,0 +1,28 @@
+[
+  {
+    "guid": "f7029a32-a3cd-405d-b1d3-3c00a3c58725",
+    "folder": true,
+    "title": "2025",
+    "extension": "",
+    "folderType": 0,
+    "dateModified": "2025-06-09T20:42:46.443",
+    "modifiedBy": "Kara Kerpan",
+    "hasChildren": true,
+    "canView": true,
+    "canUpdate": false,
+    "canDelete": false
+  },
+  {
+    "guid": "3cf8f704-4860-41c3-be59-525737f91be1",
+    "folder": true,
+    "title": "2024",
+    "extension": "",
+    "folderType": 0,
+    "dateModified": "2025-06-19T14:28:14.41",
+    "modifiedBy": "Meghan McGee",
+    "hasChildren": true,
+    "canView": true,
+    "canUpdate": false,
+    "canDelete": false
+  }
+]

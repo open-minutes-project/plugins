@@ -1,0 +1,50 @@
+[
+  {
+    "CleanName": "CANCELLED - Public Art Committee - Mar 19 2026",
+    "ExternalCalendar": false,
+    "FormattedMeetingDate": "19 Mar 2026",
+    "Id": 207,
+    "MeetingDate": "2026-03-19",
+    "MeetingDateTime": "2026-03-19 17:30",
+    "MeetingLocation": "Happy Valley City Hall Council Chambers 16000 SE Misty Drive, Happy Valley, OR 97086",
+    "MeetingTime": "05:30 PM",
+    "MeetingTypeId": 30,
+    "MeetingTypeName": "Public Art Committee",
+    "Name": "CANCELLED - Public Art Committee - Mar 19 2026",
+    "Published": false,
+    "TypeId": 30,
+    "VideoIcon": ""
+  },
+  {
+    "CleanName": "Planning Commission - Mar 10 2026",
+    "ExternalCalendar": false,
+    "FormattedMeetingDate": "10 Mar 2026",
+    "Id": 286,
+    "MeetingDate": "2026-03-10",
+    "MeetingDateTime": "2026-03-10 18:00",
+    "MeetingLocation": "Happy Valley City Hall Council Chamber 16000 SE Misty Drive, Happy Valley, OR 97086",
+    "MeetingTime": "06:00 PM",
+    "MeetingTypeId": 50,
+    "MeetingTypeName": "Planning Commission",
+    "Name": "Planning Commission - Mar 10 2026",
+    "Published": true,
+    "TypeId": 50,
+    "VideoIcon": ""
+  },
+  {
+    "CleanName": "City Council - Mar 03 2026",
+    "ExternalCalendar": false,
+    "FormattedMeetingDate": "03 Mar 2026",
+    "Id": 273,
+    "MeetingDate": "2026-03-03",
+    "MeetingDateTime": "2026-03-03 18:00",
+    "MeetingLocation": "Happy Valley City Hall Council Chamber 16000 SE Misty Drive, Happy Valley, OR 97086",
+    "MeetingTime": "06:00 PM",
+    "MeetingTypeId": 22,
+    "MeetingTypeName": "City Council",
+    "Name": "City Council - Mar 03 2026",
+    "Published": true,
+    "TypeId": 22,
+    "VideoIcon": ""
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "listing": {
+    "meetings": [
+      {
+        "ref": "meeting:207",
+        "start": "2026-03-20T00:30:00.000Z",
+        "status": "cancelled",
+        "title": "Public Art Committee - Mar 19 2026"
+      }
+    ],
+    "raw": [
+      {
+        "body": "[\n  {\n    \"CleanName\": \"CANCELLED - Public Art Committee - Mar 19 2026\",\n    \"ExternalCalendar\": false,\n    \"FormattedMeetingDate\": \"19 Mar 2026\",\n    \"Id\": 207,\n    \"MeetingDate\": \"2026-03-19\",\n    \"MeetingDateTime\": \"2026-03-19 17:30\",\n    \"MeetingLocation\": \"Happy Valley City Hall Council Chambers 16000 SE Misty Drive, Happy Valley, OR 97086\",\n    \"MeetingTime\": \"05:30 PM\",\n    \"MeetingTypeId\": 30,\n    \"MeetingTypeName\": \"Public Art Committee\",\n    \"Name\": \"CANCELLED - Public Art Committee - Mar 19 2026\",\n    \"Published\": false,\n    \"TypeId\": 30,\n    \"VideoIcon\": \"\"\n  },\n  {\n    \"CleanName\": \"Planning Commission - Mar 10 2026\",\n    \"ExternalCalendar\": false,\n    \"FormattedMeetingDate\": \"10 Mar 2026\",\n    \"Id\": 286,\n    \"MeetingDate\": \"2026-03-10\",\n    \"MeetingDateTime\": \"2026-03-10 18:00\",\n    \"MeetingLocation\": \"Happy Valley City Hall Council Chamber 16000 SE Misty Drive, Happy Valley, OR 97086\",\n    \"MeetingTime\": \"06:00 PM\",\n    \"MeetingTypeId\": 50,\n    \"MeetingTypeName\": \"Planning Commission\",\n    \"Name\": \"Planning Commission - Mar 10 2026\",\n    \"Published\": true,\n    \"TypeId\": 50,\n    \"VideoIcon\": \"\"\n  },\n  {\n    \"CleanName\": \"City Council - Mar 03 2026\",\n    \"ExternalCalendar\": false,\n    \"FormattedMeetingDate\": \"03 Mar 2026\",\n    \"Id\": 273,\n    \"MeetingDate\": \"2026-03-03\",\n    \"MeetingDateTime\": \"2026-03-03 18:00\",\n    \"MeetingLocation\": \"Happy Valley City Hall Council Chamber 16000 SE Misty Drive, Happy Valley, OR 97086\",\n    \"MeetingTime\": \"06:00 PM\",\n    \"MeetingTypeId\": 22,\n    \"MeetingTypeName\": \"City Council\",\n    \"Name\": \"City Council - Mar 03 2026\",\n    \"Published\": true,\n    \"TypeId\": 22,\n    \"VideoIcon\": \"\"\n  }\n]\n",
+        "mediaType": "application/json; charset=utf-8",
+        "url": "https://happyvalleyor.community.highbond.com/Services/MeetingsService.svc/meetings?from=2026-03-01&to=2026-03-31&loadall=true"
+      }
+    ]
+  },
+  "meetings": {
+    "meeting:207": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [],
+        "bodies": [
+          {
+            "scheme": "diligent-community:meeting-type",
+            "value": "30"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "meetingTypeId": 30
+        },
+        "identifiers": [
+          {
+            "scheme": "diligent-community:meeting",
+            "value": "207"
+          }
+        ],
+        "location": "Happy Valley City Hall Council Chambers 16000 SE Misty Drive, Happy Valley, OR 97086",
+        "ref": "meeting:207",
+        "sourceUrl": "https://happyvalleyor.community.highbond.com/Portal/MeetingInformation.aspx?Id=207",
+        "start": "2026-03-20T00:30:00.000Z",
+        "status": "cancelled",
+        "timeZone": "America/Los_Angeles",
+        "title": "Public Art Committee - Mar 19 2026"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"Historic\": false,\n  \"Id\": 207,\n  \"InPast\": true,\n  \"Live\": false,\n  \"Location\": \"Happy Valley City Hall Council Chambers 16000 SE Misty Drive, Happy Valley, OR 97086\",\n  \"MeetingExternalLinkName\": \"\",\n  \"MeetingExternalLinkTarget\": \"\",\n  \"MeetingExternalLinkUrl\": \"\",\n  \"MeetingExternalMinutesLinkName\": \"\",\n  \"MeetingExternalMinutesLinkTarget\": \"\",\n  \"MeetingExternalMinutesLinkUrl\": \"\",\n  \"Members\": [\n    \"Ray Fager\",\n    \"Diane Morrow\",\n    \"Carol Bernhard\",\n    \"Edna Nakamoto\",\n    \"Jena  Novotny\"\n  ],\n  \"Name\": \"CANCELLED - Public Art Committee - Mar 19 2026\",\n  \"Time\": \"05:30 PM\",\n  \"TypeId\": 30\n}\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://happyvalleyor.community.highbond.com/Services/MeetingsService.svc/meetings/207/meetingData"
+        },
+        {
+          "body": "{\n  \"Documents\": [],\n  \"MeetingDateFormatted\": \"March 19, 2026\",\n  \"MeetingIncludeMinutesAttachments\": false,\n  \"MeetingOnPublishShowDraftMinutes\": false\n}\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://happyvalleyor.community.highbond.com/Services/MeetingsService.svc/meetings/207/meetingDocuments"
+        }
+      ]
+    }
+  }
+}
