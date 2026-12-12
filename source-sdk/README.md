@@ -1,0 +1,188 @@
+# Source SDK
+
+The interface every source plugin implements, the records plugins return, and a
+conformance kit to test them. Background is in
+[PLAN.md](../../PLAN.md#source-plugins); terms are in
+[GLOSSARY.md](../../GLOSSARY.md).
+
+- `@pma/source-sdk`: the interface, record schemas, and helpers. Runs on
+  Workers.
+- `@pma/source-sdk/testing`: the conformance suite and fixture loader. Uses Node
+  APIs, so import it from tests only.
+
+[`plugins/source-example`](../../plugins/source-example) is a complete plugin to
+copy.
+
+## How a plugin works
+
+A plugin is an object with an `id`, a `version`, a `configSchema`, and two
+methods. The host calls them; the plugin never stores anything or reaches the
+network itself.
+
+```ts
+import { definePlugin, fetchJson, z } from "@pma/source-sdk";
+
+export default definePlugin({
+  id: "my-platform", // kebab-case, stable forever
+  version: "1.0.0", // semver; bump when output changes
+  configSchema: z.strictObject({ baseUrl: z.url() }),
+  async listMeetings(ctx, range) {
+    // → { meetings: [{ ref, title?, start?, status? }], raw: [...] }
+  },
+  async getMeeting(ctx, ref) {
+    // → { meeting: { ...full record }, raw: [...] }
+  },
+});
+```
+
+- **`configSchema`** validates one source's settings (a base URL, a platform's
+  organization ID, which bodies to read). The admin enters them; the host parses
+  them before every run and passes the result as `ctx.config`.
+- **`listMeetings(ctx, range)`** returns every meeting whose local start date is
+  in `range` (inclusive `YYYY-MM-DD` dates). Handle pagination inside. Each
+  listing has a `ref`.
+- **`getMeeting(ctx, ref)`** reads one meeting fully: bodies, times, agenda
+  items, artifacts.
+
+### Refs
+
+A `ref` is any string the plugin can read a meeting back from. The host treats
+it as opaque. Use the source's own key: a URL path (Clackamas County uses the
+full path, since dates repeat), a platform meeting ID, or a prefixed form when
+one plugin reads a source two ways (Happy Valley's portal meetings as
+`meeting:{id}` and its Document Library PDFs as `library:{guid}`).
+
+### The context
+
+| `ctx.`   | What                                                                                                                  |
+| -------- | --------------------------------------------------------------------------------------------------------------------- |
+| `config` | Parsed settings.                                                                                                      |
+| `fetch`  | The host's `fetch`: rate-limited per host, respects robots.txt, sends the app's User-Agent. Use it for every request. |
+| `log`    | `debug/info/warn/error(message, fields?)`, kept with the import run.                                                  |
+| `cache`  | Small string key-value store scoped to the source, for state between runs (e.g. last page number). Not for records.   |
+| `now()`  | The current time. Use it instead of `Date.now()` so tests are repeatable.                                             |
+
+`fetchText(ctx, url)` and `fetchJson(ctx, url)` wrap `ctx.fetch`, throw
+`HttpError` on non-2xx, and return the raw payload alongside the body.
+
+### Records
+
+Schemas are in [`src/records.ts`](src/records.ts); the host rejects anything
+that doesn't match. The rules that matter most:
+
+- **Identifiers** are `{ scheme, value }` pairs (ADR 0002). Every meeting has at
+  least one, stable across runs; the host finds the existing record through
+  them. Name schemes `<plugin id>:<kind>`, e.g. `boardbook:meeting`.
+- **Bodies** are identifiers too (`my-platform:body` → `"council"`). A joint
+  session lists every body convened (ADR 0003). The source's configuration maps
+  them to bodies in the app.
+- **Times** are UTC instants (`...Z`) plus the meeting's IANA `timeZone`. Use
+  `zonedToUtc("2026-12-03T19:00", "America/Los_Angeles")` when the source gives
+  local times.
+- **Status** is `scheduled`, `held`, `cancelled` or `rescheduled`. Never mark a
+  meeting `held` because its date has passed; only when the source says so or an
+  artifact (minutes, a recording) proves it.
+- **Closed sessions** set `closed: true` and `closedAuthority` (e.g.
+  `ORS 192.660(2)(e)`).
+- **Agenda items** have a `key` unique within the meeting, so artifacts can
+  point at them with `agendaItemKey`. Link a `matter` only when the source gives
+  a durable reference such as a file number (ADR 0005).
+- **Artifacts** are typed (`agenda`, `packet`, `minutes`, `attachment`, `video`,
+  `audio`, `transcript`) with the body's own label as `title` (ADR 0004).
+  Minutes carry `stage: "draft" | "approved"`; transcripts carry an `origin`.
+  When an artifact is a section of a page rather than its own file, put its text
+  in `inline` so the host can hash it.
+- **Extras** hold platform-only fields as JSON. Write your own keys; the host
+  namespaces them under the plugin ID (ADR 0006).
+- **Raw payloads** are the text responses the records came from (`raw` on both
+  results). The host stores them so a fixed parser can re-run without fetching
+  again. Binary documents are artifacts, not raw payloads.
+
+### Runtime rules
+
+Plugins are bundled into the ingest Worker. Use web-standard APIs only (plus
+`nodejs_compat`), no file system and no native dependencies. Lint rejects
+`node:` imports in `src/` outside tests. Parse source responses with a schema
+too, so a changed site fails loudly instead of importing nothing.
+
+## Testing with the conformance kit
+
+Save real responses as fixtures and run the suite against them. Each fixture is
+a directory under the plugin's `fixtures/`:
+
+```
+fixtures/<case>/
+  fixture.json      settings, time, range, and URL → file map
+  responses/…       saved response bodies
+  output.json       snapshot of the plugin's output (written by the test)
+```
+
+`fixture.json`:
+
+```json
+{
+  "description": "What this case covers",
+  "config": { "baseUrl": "https://meetings.example.gov" },
+  "invalidConfigs": [{ "baseUrl": "ftp://nope" }],
+  "now": "2026-12-12T20:00:00Z",
+  "range": { "from": "2026-12-01", "to": "2026-12-31" },
+  "refs": ["101"],
+  "responses": {
+    "https://meetings.example.gov/api/meetings/101": {
+      "file": "responses/meeting-101.json",
+      "mediaType": "application/json"
+    }
+  }
+}
+```
+
+`refs` is optional and defaults to every listed meeting. Response URLs must
+match exactly what the plugin requests; an unknown URL fails with its name.
+
+The test:
+
+```ts
+import { join } from "node:path";
+
+import {
+  loadFixtures,
+  runConformance,
+  stableJson,
+} from "@pma/source-sdk/testing";
+import { expect, test } from "vitest";
+
+import plugin from "./index.ts";
+
+const dir = join(import.meta.dirname, "..", "fixtures");
+
+for (const fixture of await loadFixtures(dir)) {
+  test(fixture.name, async () => {
+    const report = await runConformance(plugin, fixture);
+    expect(report.failures).toEqual([]);
+    await expect(stableJson(report.output)).toMatchFileSnapshot(
+      join(dir, fixture.name, "output.json"),
+    );
+  });
+}
+```
+
+`runConformance` checks that:
+
+- `id` is kebab-case and `version` is semver;
+- `configSchema` accepts `config` and rejects every `invalidConfigs` entry;
+- both methods return valid records, with raw payloads the plugin actually
+  fetched through `ctx.fetch` (the global `fetch` is disabled during the run);
+- `getMeeting` returns the `ref` it was asked for, and listed meetings start
+  inside the range in their own time zone;
+- two runs in fresh contexts give identical output.
+
+The snapshot catches parser changes: review the diff in `output.json`, then
+accept it with `pnpm test -u`. When a site is redesigned, save new fixtures and
+the old snapshot shows what changed.
+
+## For the host
+
+The ingest Worker uses the same pieces: `parseConfig`, `parseListMeetingsResult`
+and `parseGetMeetingResult` validate everything crossing the boundary, and
+`createReplayFetch(responsesFromRaw(raw))` re-runs a plugin over stored raw
+payloads without the network.

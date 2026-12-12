@@ -1,0 +1,15 @@
+{
+  "id": 102,
+  "title": "Planning Commission",
+  "date": "2026-12-03",
+  "time": "18:00",
+  "endTime": null,
+  "location": null,
+  "status": "cancelled",
+  "movedTo": null,
+  "bodies": ["planning"],
+  "executiveSession": null,
+  "url": "https://meetings.example.gov/meetings/102",
+  "agenda": [],
+  "documents": []
+}

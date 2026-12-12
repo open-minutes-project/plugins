@@ -1,0 +1,30 @@
+{
+  "id": 105,
+  "title": "City Council Executive Session",
+  "date": "2026-12-15",
+  "time": "18:00",
+  "endTime": null,
+  "location": "City Hall Room 1",
+  "status": "scheduled",
+  "movedTo": null,
+  "bodies": ["council"],
+  "executiveSession": { "authority": "ORS 192.660(2)(e)" },
+  "url": "https://meetings.example.gov/meetings/105",
+  "agenda": [
+    {
+      "id": 9201,
+      "number": "1",
+      "title": "Real property transactions",
+      "description": null,
+      "fileNumber": null,
+      "attachments": []
+    }
+  ],
+  "documents": [
+    {
+      "kind": "agenda",
+      "title": "Notice and agenda",
+      "url": "https://meetings.example.gov/files/2026-12-15-notice.pdf"
+    }
+  ]
+}

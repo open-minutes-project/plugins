@@ -1,10 +1,13 @@
 /**
- * Source plugin interface. Placeholder from the walking skeleton; the real
- * interface and conformance kit land with issue #17.
+ * Source plugin SDK: the interface plugins implement, the records they return,
+ * and helpers that run on Workers. The conformance kit is in
+ * `@pma/source-sdk/testing`. See README.md.
  */
-export interface SourcePlugin {
-  /** Stable plugin ID, e.g. `"boarddocs"`. */
-  readonly id: string;
-  /** Plugin version, recorded on each import run. */
-  readonly version: string;
-}
+export { z } from "zod";
+
+export * from "./fetch.ts";
+export * from "./plugin.ts";
+export * from "./primitives.ts";
+export * from "./records.ts";
+export * from "./time.ts";
+export * from "./validate.ts";

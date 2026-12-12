@@ -1,0 +1,50 @@
+{
+  "description": "A month with a joint session, a cancellation, a reschedule and an executive session.",
+  "config": {
+    "baseUrl": "https://meetings.example.gov"
+  },
+  "invalidConfigs": [
+    {},
+    {
+      "baseUrl": "ftp://meetings.example.gov"
+    },
+    {
+      "baseUrl": "https://meetings.example.gov/"
+    },
+    {
+      "baseUrl": "https://meetings.example.gov",
+      "timeZone": "Mars/Olympus_Mons"
+    }
+  ],
+  "now": "2026-12-12T20:00:00Z",
+  "range": {
+    "from": "2026-12-01",
+    "to": "2026-12-31"
+  },
+  "responses": {
+    "https://meetings.example.gov/api/meetings?from=2026-12-01&to=2026-12-31": {
+      "file": "responses/listing.json",
+      "mediaType": "application/json"
+    },
+    "https://meetings.example.gov/api/meetings/101": {
+      "file": "responses/meeting-101.json",
+      "mediaType": "application/json"
+    },
+    "https://meetings.example.gov/api/meetings/102": {
+      "file": "responses/meeting-102.json",
+      "mediaType": "application/json"
+    },
+    "https://meetings.example.gov/api/meetings/103": {
+      "file": "responses/meeting-103.json",
+      "mediaType": "application/json"
+    },
+    "https://meetings.example.gov/api/meetings/104": {
+      "file": "responses/meeting-104.json",
+      "mediaType": "application/json"
+    },
+    "https://meetings.example.gov/api/meetings/105": {
+      "file": "responses/meeting-105.json",
+      "mediaType": "application/json"
+    }
+  }
+}

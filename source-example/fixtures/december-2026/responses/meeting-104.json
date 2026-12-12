@@ -1,0 +1,30 @@
+{
+  "id": 104,
+  "title": "Planning Commission Work Session",
+  "date": "2026-12-10",
+  "time": "17:30",
+  "endTime": null,
+  "location": "City Hall Room 2",
+  "status": "scheduled",
+  "movedTo": null,
+  "bodies": ["planning"],
+  "executiveSession": null,
+  "url": "https://meetings.example.gov/meetings/104",
+  "agenda": [
+    {
+      "id": 9101,
+      "number": "1",
+      "title": "Housing code update briefing",
+      "description": null,
+      "fileNumber": null,
+      "attachments": []
+    }
+  ],
+  "documents": [
+    {
+      "kind": "agenda",
+      "title": "Agenda",
+      "url": "https://meetings.example.gov/files/2026-12-10-agenda.pdf"
+    }
+  ]
+}

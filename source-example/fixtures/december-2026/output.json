@@ -1,0 +1,354 @@
+{
+  "listing": {
+    "meetings": [
+      {
+        "ref": "101",
+        "start": "2026-12-02T03:00:00.000Z",
+        "status": "scheduled",
+        "title": "City Council and Urban Renewal Agency Regular Session"
+      },
+      {
+        "ref": "102",
+        "start": "2026-12-04T02:00:00.000Z",
+        "status": "cancelled",
+        "title": "Planning Commission"
+      },
+      {
+        "ref": "103",
+        "start": "2026-12-09T01:30:00.000Z",
+        "status": "rescheduled",
+        "title": "Planning Commission Work Session"
+      },
+      {
+        "ref": "104",
+        "start": "2026-12-11T01:30:00.000Z",
+        "status": "scheduled",
+        "title": "Planning Commission Work Session"
+      },
+      {
+        "ref": "105",
+        "start": "2026-12-16T02:00:00.000Z",
+        "status": "scheduled",
+        "title": "City Council Executive Session"
+      }
+    ],
+    "raw": [
+      {
+        "body": "{\n  \"meetings\": [\n    {\n      \"id\": 101,\n      \"title\": \"City Council and Urban Renewal Agency Regular Session\",\n      \"date\": \"2026-12-01\",\n      \"time\": \"19:00\",\n      \"status\": \"scheduled\",\n      \"bodies\": [\"council\", \"ura\"]\n    },\n    {\n      \"id\": 102,\n      \"title\": \"Planning Commission\",\n      \"date\": \"2026-12-03\",\n      \"time\": \"18:00\",\n      \"status\": \"cancelled\",\n      \"bodies\": [\"planning\"]\n    },\n    {\n      \"id\": 103,\n      \"title\": \"Planning Commission Work Session\",\n      \"date\": \"2026-12-08\",\n      \"time\": \"17:30\",\n      \"status\": \"rescheduled\",\n      \"bodies\": [\"planning\"]\n    },\n    {\n      \"id\": 104,\n      \"title\": \"Planning Commission Work Session\",\n      \"date\": \"2026-12-10\",\n      \"time\": \"17:30\",\n      \"status\": \"scheduled\",\n      \"bodies\": [\"planning\"]\n    },\n    {\n      \"id\": 105,\n      \"title\": \"City Council Executive Session\",\n      \"date\": \"2026-12-15\",\n      \"time\": \"18:00\",\n      \"status\": \"scheduled\",\n      \"bodies\": [\"council\"]\n    }\n  ]\n}\n",
+        "mediaType": "application/json",
+        "url": "https://meetings.example.gov/api/meetings?from=2026-12-01&to=2026-12-31"
+      }
+    ]
+  },
+  "meetings": {
+    "101": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "identifiers": [
+              {
+                "scheme": "example:agenda-item",
+                "value": "9001"
+              }
+            ],
+            "key": "9001",
+            "order": "1",
+            "title": "Call to Order"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "example:agenda-item",
+                "value": "9002"
+              }
+            ],
+            "key": "9002",
+            "order": "2.a",
+            "title": "Approve minutes of November 17, 2026"
+          },
+          {
+            "description": "Second reading.",
+            "identifiers": [
+              {
+                "scheme": "example:agenda-item",
+                "value": "9003"
+              }
+            ],
+            "key": "9003",
+            "matter": {
+              "identifiers": [
+                {
+                  "scheme": "example:file",
+                  "value": "ORD-2026-14"
+                }
+              ]
+            },
+            "order": "3",
+            "title": "Ordinance 2026-14: Sidewalk repair program"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "example:agenda-item",
+                "value": "9004"
+              }
+            ],
+            "key": "9004",
+            "matter": {
+              "identifiers": [
+                {
+                  "scheme": "example:file",
+                  "value": "URA-2026-05"
+                }
+              ]
+            },
+            "order": "4",
+            "title": "Urban Renewal Agency: Approve 2027 work plan"
+          }
+        ],
+        "artifacts": [
+          {
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://meetings.example.gov/files/2026-12-01-agenda.pdf"
+          },
+          {
+            "title": "Agenda packet",
+            "type": "packet",
+            "url": "https://meetings.example.gov/files/2026-12-01-packet.pdf"
+          },
+          {
+            "stage": "draft",
+            "title": "Draft minutes",
+            "type": "minutes",
+            "url": "https://meetings.example.gov/files/2026-12-01-minutes.pdf"
+          },
+          {
+            "title": "Meeting recording",
+            "type": "video",
+            "url": "https://www.youtube.com/watch?v=exampleVideo"
+          },
+          {
+            "agendaItemKey": "9002",
+            "title": "Draft minutes, November 17, 2026",
+            "type": "attachment",
+            "url": "https://meetings.example.gov/files/2026-11-17-minutes.pdf"
+          },
+          {
+            "agendaItemKey": "9003",
+            "title": "Staff report",
+            "type": "attachment",
+            "url": "https://meetings.example.gov/files/ord-2026-14-staff-report.pdf"
+          },
+          {
+            "agendaItemKey": "9003",
+            "title": "Ordinance text",
+            "type": "attachment",
+            "url": "https://meetings.example.gov/files/ord-2026-14.pdf"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "example:body",
+            "value": "council"
+          },
+          {
+            "scheme": "example:body",
+            "value": "ura"
+          }
+        ],
+        "closed": false,
+        "end": "2026-12-02T05:15:00.000Z",
+        "identifiers": [
+          {
+            "scheme": "example:meeting",
+            "value": "101"
+          }
+        ],
+        "location": "City Hall Council Chambers, 100 Main St",
+        "ref": "101",
+        "sourceUrl": "https://meetings.example.gov/meetings/101",
+        "start": "2026-12-02T03:00:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "City Council and Urban Renewal Agency Regular Session"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"id\": 101,\n  \"title\": \"City Council and Urban Renewal Agency Regular Session\",\n  \"date\": \"2026-12-01\",\n  \"time\": \"19:00\",\n  \"endTime\": \"21:15\",\n  \"location\": \"City Hall Council Chambers, 100 Main St\",\n  \"status\": \"scheduled\",\n  \"movedTo\": null,\n  \"bodies\": [\"council\", \"ura\"],\n  \"executiveSession\": null,\n  \"url\": \"https://meetings.example.gov/meetings/101\",\n  \"agenda\": [\n    {\n      \"id\": 9001,\n      \"number\": \"1\",\n      \"title\": \"Call to Order\",\n      \"description\": null,\n      \"fileNumber\": null,\n      \"attachments\": []\n    },\n    {\n      \"id\": 9002,\n      \"number\": \"2.a\",\n      \"title\": \"Approve minutes of November 17, 2026\",\n      \"description\": null,\n      \"fileNumber\": null,\n      \"attachments\": [\n        {\n          \"kind\": \"attachment\",\n          \"title\": \"Draft minutes, November 17, 2026\",\n          \"url\": \"https://meetings.example.gov/files/2026-11-17-minutes.pdf\"\n        }\n      ]\n    },\n    {\n      \"id\": 9003,\n      \"number\": \"3\",\n      \"title\": \"Ordinance 2026-14: Sidewalk repair program\",\n      \"description\": \"Second reading.\",\n      \"fileNumber\": \"ORD-2026-14\",\n      \"attachments\": [\n        {\n          \"kind\": \"attachment\",\n          \"title\": \"Staff report\",\n          \"url\": \"https://meetings.example.gov/files/ord-2026-14-staff-report.pdf\"\n        },\n        {\n          \"kind\": \"attachment\",\n          \"title\": \"Ordinance text\",\n          \"url\": \"https://meetings.example.gov/files/ord-2026-14.pdf\"\n        }\n      ]\n    },\n    {\n      \"id\": 9004,\n      \"number\": \"4\",\n      \"title\": \"Urban Renewal Agency: Approve 2027 work plan\",\n      \"description\": null,\n      \"fileNumber\": \"URA-2026-05\",\n      \"attachments\": []\n    }\n  ],\n  \"documents\": [\n    {\n      \"kind\": \"agenda\",\n      \"title\": \"Agenda\",\n      \"url\": \"https://meetings.example.gov/files/2026-12-01-agenda.pdf\"\n    },\n    {\n      \"kind\": \"packet\",\n      \"title\": \"Agenda packet\",\n      \"url\": \"https://meetings.example.gov/files/2026-12-01-packet.pdf\"\n    },\n    {\n      \"kind\": \"minutes\",\n      \"title\": \"Draft minutes\",\n      \"url\": \"https://meetings.example.gov/files/2026-12-01-minutes.pdf\",\n      \"draft\": true\n    },\n    {\n      \"kind\": \"video\",\n      \"title\": \"Meeting recording\",\n      \"url\": \"https://www.youtube.com/watch?v=exampleVideo\"\n    }\n  ]\n}\n",
+          "mediaType": "application/json",
+          "url": "https://meetings.example.gov/api/meetings/101"
+        }
+      ]
+    },
+    "102": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [],
+        "bodies": [
+          {
+            "scheme": "example:body",
+            "value": "planning"
+          }
+        ],
+        "closed": false,
+        "identifiers": [
+          {
+            "scheme": "example:meeting",
+            "value": "102"
+          }
+        ],
+        "ref": "102",
+        "sourceUrl": "https://meetings.example.gov/meetings/102",
+        "start": "2026-12-04T02:00:00.000Z",
+        "status": "cancelled",
+        "timeZone": "America/Los_Angeles",
+        "title": "Planning Commission"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"id\": 102,\n  \"title\": \"Planning Commission\",\n  \"date\": \"2026-12-03\",\n  \"time\": \"18:00\",\n  \"endTime\": null,\n  \"location\": null,\n  \"status\": \"cancelled\",\n  \"movedTo\": null,\n  \"bodies\": [\"planning\"],\n  \"executiveSession\": null,\n  \"url\": \"https://meetings.example.gov/meetings/102\",\n  \"agenda\": [],\n  \"documents\": []\n}\n",
+          "mediaType": "application/json",
+          "url": "https://meetings.example.gov/api/meetings/102"
+        }
+      ]
+    },
+    "103": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [],
+        "bodies": [
+          {
+            "scheme": "example:body",
+            "value": "planning"
+          }
+        ],
+        "closed": false,
+        "identifiers": [
+          {
+            "scheme": "example:meeting",
+            "value": "103"
+          }
+        ],
+        "location": "City Hall Room 2",
+        "ref": "103",
+        "rescheduledTo": "104",
+        "sourceUrl": "https://meetings.example.gov/meetings/103",
+        "start": "2026-12-09T01:30:00.000Z",
+        "status": "rescheduled",
+        "timeZone": "America/Los_Angeles",
+        "title": "Planning Commission Work Session"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"id\": 103,\n  \"title\": \"Planning Commission Work Session\",\n  \"date\": \"2026-12-08\",\n  \"time\": \"17:30\",\n  \"endTime\": null,\n  \"location\": \"City Hall Room 2\",\n  \"status\": \"rescheduled\",\n  \"movedTo\": 104,\n  \"bodies\": [\"planning\"],\n  \"executiveSession\": null,\n  \"url\": \"https://meetings.example.gov/meetings/103\",\n  \"agenda\": [],\n  \"documents\": []\n}\n",
+          "mediaType": "application/json",
+          "url": "https://meetings.example.gov/api/meetings/103"
+        }
+      ]
+    },
+    "104": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "identifiers": [
+              {
+                "scheme": "example:agenda-item",
+                "value": "9101"
+              }
+            ],
+            "key": "9101",
+            "order": "1",
+            "title": "Housing code update briefing"
+          }
+        ],
+        "artifacts": [
+          {
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://meetings.example.gov/files/2026-12-10-agenda.pdf"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "example:body",
+            "value": "planning"
+          }
+        ],
+        "closed": false,
+        "identifiers": [
+          {
+            "scheme": "example:meeting",
+            "value": "104"
+          }
+        ],
+        "location": "City Hall Room 2",
+        "ref": "104",
+        "sourceUrl": "https://meetings.example.gov/meetings/104",
+        "start": "2026-12-11T01:30:00.000Z",
+        "status": "scheduled",
+        "timeZone": "America/Los_Angeles",
+        "title": "Planning Commission Work Session"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"id\": 104,\n  \"title\": \"Planning Commission Work Session\",\n  \"date\": \"2026-12-10\",\n  \"time\": \"17:30\",\n  \"endTime\": null,\n  \"location\": \"City Hall Room 2\",\n  \"status\": \"scheduled\",\n  \"movedTo\": null,\n  \"bodies\": [\"planning\"],\n  \"executiveSession\": null,\n  \"url\": \"https://meetings.example.gov/meetings/104\",\n  \"agenda\": [\n    {\n      \"id\": 9101,\n      \"number\": \"1\",\n      \"title\": \"Housing code update briefing\",\n      \"description\": null,\n      \"fileNumber\": null,\n      \"attachments\": []\n    }\n  ],\n  \"documents\": [\n    {\n      \"kind\": \"agenda\",\n      \"title\": \"Agenda\",\n      \"url\": \"https://meetings.example.gov/files/2026-12-10-agenda.pdf\"\n    }\n  ]\n}\n",
+          "mediaType": "application/json",
+          "url": "https://meetings.example.gov/api/meetings/104"
+        }
+      ]
+    },
+    "105": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "identifiers": [
+              {
+                "scheme": "example:agenda-item",
+                "value": "9201"
+              }
+            ],
+            "key": "9201",
+            "order": "1",
+            "title": "Real property transactions"
+          }
+        ],
+        "artifacts": [
+          {
+            "title": "Notice and agenda",
+            "type": "agenda",
+            "url": "https://meetings.example.gov/files/2026-12-15-notice.pdf"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "example:body",
+            "value": "council"
+          }
+        ],
+        "closed": true,
+        "closedAuthority": "ORS 192.660(2)(e)",
+        "identifiers": [
+          {
+            "scheme": "example:meeting",
+            "value": "105"
+          }
+        ],
+        "location": "City Hall Room 1",
+        "ref": "105",
+        "sourceUrl": "https://meetings.example.gov/meetings/105",
+        "start": "2026-12-16T02:00:00.000Z",
+        "status": "scheduled",
+        "timeZone": "America/Los_Angeles",
+        "title": "City Council Executive Session"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"id\": 105,\n  \"title\": \"City Council Executive Session\",\n  \"date\": \"2026-12-15\",\n  \"time\": \"18:00\",\n  \"endTime\": null,\n  \"location\": \"City Hall Room 1\",\n  \"status\": \"scheduled\",\n  \"movedTo\": null,\n  \"bodies\": [\"council\"],\n  \"executiveSession\": { \"authority\": \"ORS 192.660(2)(e)\" },\n  \"url\": \"https://meetings.example.gov/meetings/105\",\n  \"agenda\": [\n    {\n      \"id\": 9201,\n      \"number\": \"1\",\n      \"title\": \"Real property transactions\",\n      \"description\": null,\n      \"fileNumber\": null,\n      \"attachments\": []\n    }\n  ],\n  \"documents\": [\n    {\n      \"kind\": \"agenda\",\n      \"title\": \"Notice and agenda\",\n      \"url\": \"https://meetings.example.gov/files/2026-12-15-notice.pdf\"\n    }\n  ]\n}\n",
+          "mediaType": "application/json",
+          "url": "https://meetings.example.gov/api/meetings/105"
+        }
+      ]
+    }
+  }
+}

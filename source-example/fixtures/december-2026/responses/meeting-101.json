@@ -1,0 +1,87 @@
+{
+  "id": 101,
+  "title": "City Council and Urban Renewal Agency Regular Session",
+  "date": "2026-12-01",
+  "time": "19:00",
+  "endTime": "21:15",
+  "location": "City Hall Council Chambers, 100 Main St",
+  "status": "scheduled",
+  "movedTo": null,
+  "bodies": ["council", "ura"],
+  "executiveSession": null,
+  "url": "https://meetings.example.gov/meetings/101",
+  "agenda": [
+    {
+      "id": 9001,
+      "number": "1",
+      "title": "Call to Order",
+      "description": null,
+      "fileNumber": null,
+      "attachments": []
+    },
+    {
+      "id": 9002,
+      "number": "2.a",
+      "title": "Approve minutes of November 17, 2026",
+      "description": null,
+      "fileNumber": null,
+      "attachments": [
+        {
+          "kind": "attachment",
+          "title": "Draft minutes, November 17, 2026",
+          "url": "https://meetings.example.gov/files/2026-11-17-minutes.pdf"
+        }
+      ]
+    },
+    {
+      "id": 9003,
+      "number": "3",
+      "title": "Ordinance 2026-14: Sidewalk repair program",
+      "description": "Second reading.",
+      "fileNumber": "ORD-2026-14",
+      "attachments": [
+        {
+          "kind": "attachment",
+          "title": "Staff report",
+          "url": "https://meetings.example.gov/files/ord-2026-14-staff-report.pdf"
+        },
+        {
+          "kind": "attachment",
+          "title": "Ordinance text",
+          "url": "https://meetings.example.gov/files/ord-2026-14.pdf"
+        }
+      ]
+    },
+    {
+      "id": 9004,
+      "number": "4",
+      "title": "Urban Renewal Agency: Approve 2027 work plan",
+      "description": null,
+      "fileNumber": "URA-2026-05",
+      "attachments": []
+    }
+  ],
+  "documents": [
+    {
+      "kind": "agenda",
+      "title": "Agenda",
+      "url": "https://meetings.example.gov/files/2026-12-01-agenda.pdf"
+    },
+    {
+      "kind": "packet",
+      "title": "Agenda packet",
+      "url": "https://meetings.example.gov/files/2026-12-01-packet.pdf"
+    },
+    {
+      "kind": "minutes",
+      "title": "Draft minutes",
+      "url": "https://meetings.example.gov/files/2026-12-01-minutes.pdf",
+      "draft": true
+    },
+    {
+      "kind": "video",
+      "title": "Meeting recording",
+      "url": "https://www.youtube.com/watch?v=exampleVideo"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": 103,
+  "title": "Planning Commission Work Session",
+  "date": "2026-12-08",
+  "time": "17:30",
+  "endTime": null,
+  "location": "City Hall Room 2",
+  "status": "rescheduled",
+  "movedTo": 104,
+  "bodies": ["planning"],
+  "executiveSession": null,
+  "url": "https://meetings.example.gov/meetings/103",
+  "agenda": [],
+  "documents": []
+}
