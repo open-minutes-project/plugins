@@ -34,7 +34,7 @@ import {
 
 /** The app's User-Agent: a product token and a contact URL. */
 export const defaultUserAgent =
-  "PublicMeetingsBot/1.0 (+https://github.com/htunnicliff/public-meetings-app)";
+  "OpenMinutesBot/1.0 (+https://github.com/htunnicliff/public-meetings-app)";
 
 /** Settings for {@link createPoliteFetch}. All but `userAgent` have defaults. */
 export interface PoliteFetchOptions {

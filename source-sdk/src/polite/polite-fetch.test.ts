@@ -22,7 +22,7 @@ describe("identity", () => {
     const net = testNetwork({ [`${site}/a`]: reply("a") });
     const fetch = createPoliteFetch({ fetch: net.fetch, clock: net.clock });
     await fetch(`${site}/a`, { headers: { "user-agent": "spoofed" } });
-    expect(defaultUserAgent).toMatch(/^PublicMeetingsBot\/[\d.]+ \(\+https:/u);
+    expect(defaultUserAgent).toMatch(/^OpenMinutesBot\/[\d.]+ \(\+https:/u);
     expect(defaultUserAgent).toContain(
       "https://github.com/htunnicliff/public-meetings-app)",
     );
@@ -37,7 +37,7 @@ describe("robots.txt", () => {
   test("is read once per origin and refuses disallowed paths", async () => {
     const net = testNetwork({
       [robotsUrl]: reply(
-        "User-agent: *\nDisallow: /\n\nUser-agent: PublicMeetingsBot\nDisallow: /admin",
+        "User-agent: *\nDisallow: /\n\nUser-agent: OpenMinutesBot\nDisallow: /admin",
         200,
         { "content-type": "text/plain" },
       ),

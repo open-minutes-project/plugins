@@ -113,7 +113,7 @@ function parseGroups(text: string): Group[] {
  * its product token, or else every `*` group (RFC 9309 §2.2.1).
  *
  * @param text The robots.txt body.
- * @param productToken The crawler's name, e.g. `PublicMeetingsBot`.
+ * @param productToken The crawler's name, e.g. `OpenMinutesBot`.
  * @returns The policy for that crawler.
  */
 export function parseRobots(text: string, productToken: string): RobotsPolicy {

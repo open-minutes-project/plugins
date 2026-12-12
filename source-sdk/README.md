@@ -204,10 +204,10 @@ const fetch = createPoliteFetch({ store: responseCache });
 ```
 
 - **Identifies itself**: every request carries `defaultUserAgent`,
-  `PublicMeetingsBot/1.0 (+https://github.com/htunnicliff/public-meetings-app)`,
+  `OpenMinutesBot/1.0 (+https://github.com/htunnicliff/public-meetings-app)`,
   overriding any User-Agent a plugin sets.
 - **Obeys robots.txt** (RFC 9309), read once per origin per 24 hours. Groups
-  naming `PublicMeetingsBot` win over `*`; the longest rule wins. A 4xx for
+  naming `OpenMinutesBot` win over `*`; the longest rule wins. A 4xx for
   robots.txt allows everything; a 5xx, 429 or network error forbids everything.
   A refused URL throws `RobotsDisallowedError`, so the run logs it rather than
   importing a gap silently.
