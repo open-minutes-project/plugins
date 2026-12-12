@@ -1,0 +1,51 @@
+{
+  "description": "Board policy sessions and executive sessions, December 1 to 15, 2026: several meetings a day (-0, -1, -2 paths), executive sessions for the Board, WES and NCPRD, packets behind /node short links, and a shared video with a start offset.",
+  "config": {
+    "listing": "/meetings/bcc/presentation",
+    "body": "bcc"
+  },
+  "invalidConfigs": [
+    {
+      "listing": "/meetings/bcc/presentation/2026-12-15",
+      "body": "bcc"
+    }
+  ],
+  "now": "2026-12-12T20:00:00Z",
+  "range": {
+    "from": "2026-12-01",
+    "to": "2026-12-15"
+  },
+  "refs": [
+    "/meetings/bcc/presentation/2026-12-15",
+    "/meetings/bcc/presentation/2026-12-15-1",
+    "/meetings/bcc/presentation/2026-12-08",
+    "/meetings/bcc/presentation/2026-12-08-0",
+    "/meetings/bcc/presentation/2026-12-01-0"
+  ],
+  "responses": {
+    "https://www.clackamas.us/meetings/bcc/presentation": {
+      "file": "responses/bcc_presentation.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/presentation/2026-12-01-0": {
+      "file": "responses/bcc_presentation_2026-12-01-0.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/presentation/2026-12-08": {
+      "file": "responses/bcc_presentation_2026-12-08.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/presentation/2026-12-08-0": {
+      "file": "responses/bcc_presentation_2026-12-08-0.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/presentation/2026-12-15": {
+      "file": "responses/bcc_presentation_2026-12-15.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/presentation/2026-12-15-1": {
+      "file": "responses/bcc_presentation_2026-12-15-1.html",
+      "mediaType": "text/html; charset=utf-8"
+    }
+  }
+}

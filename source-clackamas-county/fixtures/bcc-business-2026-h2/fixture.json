@@ -1,0 +1,63 @@
+{
+  "description": "Board business meetings, July to December 2026: two listing pages, the inline layout with Housing Authority and WES sections, a future meeting, a recess notice and a no-meetings notice.",
+  "config": {
+    "listing": "/meetings/bcc/business",
+    "body": "bcc"
+  },
+  "invalidConfigs": [
+    {},
+    {
+      "listing": "/meetings/bcc/business"
+    },
+    {
+      "listing": "meetings/bcc/business",
+      "body": "bcc"
+    },
+    {
+      "listing": "/meetings/bcc/business",
+      "body": "bcc",
+      "baseUrl": "https://www.clackamas.us/"
+    },
+    {
+      "listing": "/meetings/bcc/business",
+      "body": "BCC"
+    }
+  ],
+  "now": "2026-12-12T20:00:00Z",
+  "range": {
+    "from": "2026-07-01",
+    "to": "2026-12-31"
+  },
+  "refs": [
+    "/meetings/bcc/business/2026-12-17",
+    "/meetings/bcc/business/2026-12-03",
+    "/meetings/bcc/business/2026-11-23",
+    "/meetings/bcc/business/2026-09-03"
+  ],
+  "responses": {
+    "https://www.clackamas.us/meetings/bcc/business": {
+      "file": "responses/bcc_business.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/business/2026-09-03": {
+      "file": "responses/bcc_business_2026-09-03.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/business/2026-11-23": {
+      "file": "responses/bcc_business_2026-11-23.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/business/2026-12-03": {
+      "file": "responses/bcc_business_2026-12-03.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/business/2026-12-17": {
+      "file": "responses/bcc_business_2026-12-17.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/business?page=1": {
+      "file": "responses/bcc_business_page1.html",
+      "mediaType": "text/html; charset=utf-8"
+    }
+  }
+}

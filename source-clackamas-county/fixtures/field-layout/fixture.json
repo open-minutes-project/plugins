@@ -1,0 +1,35 @@
+{
+  "description": "Pages in the older field layout, read by ref: a 2025 business meeting with WES and NCPRD sections and minutes and video fields, a 2018 business meeting with paragraph headings and dochub links, and a 2018 policy session with an audio recording. The range is past the listing, so nothing is listed.",
+  "config": {
+    "listing": "/meetings/bcc/business",
+    "body": "bcc"
+  },
+  "now": "2026-12-12T20:00:00Z",
+  "range": {
+    "from": "2027-06-01",
+    "to": "2027-06-30"
+  },
+  "refs": [
+    "/meetings/bcc/business/2025-10-02",
+    "/meetings/bcc/business/2018-06-07",
+    "/meetings/bcc/presentation/2018-03-06"
+  ],
+  "responses": {
+    "https://www.clackamas.us/meetings/bcc/business": {
+      "file": "responses/bcc_business.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/business/2018-06-07": {
+      "file": "responses/bcc_business_2018-06-07.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/business/2025-10-02": {
+      "file": "responses/bcc_business_2025-10-02.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/bcc/presentation/2018-03-06": {
+      "file": "responses/bcc_presentation_2018-03-06.html",
+      "mediaType": "text/html; charset=utf-8"
+    }
+  }
+}

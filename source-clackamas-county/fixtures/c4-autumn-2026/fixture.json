@@ -1,0 +1,37 @@
+{
+  "description": "C4 meetings, October to December 2026: an inline agenda of timed paragraphs, a packet and a video.",
+  "config": {
+    "listing": "/meetings/c4/c4meetings",
+    "body": "c4"
+  },
+  "invalidConfigs": [
+    {
+      "listing": "/meetings/c4/c4meetings",
+      "body": "c4",
+      "timeZone": "Mars/Olympus_Mons"
+    }
+  ],
+  "now": "2026-12-12T20:00:00Z",
+  "range": {
+    "from": "2026-10-01",
+    "to": "2026-12-31"
+  },
+  "responses": {
+    "https://www.clackamas.us/meetings/c4/c4meetings": {
+      "file": "responses/c4_c4meetings.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/c4/c4meetings/2026-10-01": {
+      "file": "responses/c4_c4meetings_2026-10-01.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/c4/c4meetings/2026-11-05": {
+      "file": "responses/c4_c4meetings_2026-11-05.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://www.clackamas.us/meetings/c4/c4meetings/2026-12-03": {
+      "file": "responses/c4_c4meetings_2026-12-03.html",
+      "mediaType": "text/html; charset=utf-8"
+    }
+  }
+}
