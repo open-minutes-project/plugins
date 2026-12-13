@@ -19,7 +19,7 @@ import {
   documentUrl,
   meetingTypeBody,
   namedBody,
-  PLUGIN_ID,
+  scheme,
   type DiligentConfig,
   type LibraryFolderConfig,
 } from "./config.ts";
@@ -214,7 +214,7 @@ export async function getLibraryMeeting(
       ref,
       identifiers: [
         {
-          scheme: `${PLUGIN_ID}:library-meeting`,
+          scheme: scheme(ctx.config, "library-meeting"),
           value: `${guid}:${date}:${session}`,
         },
       ],

@@ -10,6 +10,7 @@
 import {
   definePlugin,
   fetchText,
+  findCitationText,
   zonedToUtc,
   type AgendaItem,
   type Artifact,
@@ -24,13 +25,15 @@ import {
   configSchema,
   fileUrl,
   PLUGIN_ID,
+  scheme,
+  tenantOf,
   url,
   type BoardBookConfig,
   type Ctx,
 } from "./config.ts";
 import { parseListing } from "./listing.ts";
 import { findMinutes } from "./minutes.ts";
-import { findClosedAuthority, parseAgenda, parseExtras } from "./pages.ts";
+import { parseAgenda, parseExtras } from "./pages.ts";
 import { formatRef, parseRef } from "./ref.ts";
 import { findRecording } from "./youtube.ts";
 
@@ -119,7 +122,7 @@ async function readAgenda(ctx: Ctx, id: string): Promise<AgendaResult> {
     .join("\n");
   // Executive sessions are their own meetings, titled "… Executive Session".
   const closed = /executive session$/iu.test(page.title);
-  const closedAuthority = closed ? findClosedAuthority(agendaText) : undefined;
+  const closedAuthority = closed ? findCitationText(agendaText) : undefined;
 
   return {
     url: agendaUrl,
@@ -184,8 +187,9 @@ function statusOf(
 /** The BoardBook plugin. */
 export default definePlugin<BoardBookConfig>({
   id: PLUGIN_ID,
-  version: "1.0.0",
+  version: "2.0.0",
   configSchema,
+  tenant: tenantOf,
 
   async listMeetings(ctx, range) {
     const { config } = ctx;
@@ -240,7 +244,7 @@ export default definePlugin<BoardBookConfig>({
     return {
       meeting: {
         ref,
-        identifiers: [{ scheme: `${PLUGIN_ID}:meeting`, value: id }],
+        identifiers: [{ scheme: scheme(config, "meeting"), value: id }],
         bodies: bodiesFor(config, agenda.title, unit),
         title: agenda.title,
         status: statusOf(cancelled, [minutes.artifact, recording.artifact]),

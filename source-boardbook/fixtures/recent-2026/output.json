@@ -47,7 +47,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18944728"
               }
             ],
@@ -60,7 +60,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18944729"
               }
             ],
@@ -73,7 +73,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18944730"
               }
             ],
@@ -86,7 +86,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18944731"
               }
             ],
@@ -99,7 +99,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18944732"
               }
             ],
@@ -109,7 +109,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18944733"
               }
             ],
@@ -122,7 +122,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18944734"
               }
             ],
@@ -136,7 +136,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18944735"
               }
             ],
@@ -150,7 +150,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18983353"
               }
             ],
@@ -164,7 +164,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18965780"
               }
             ],
@@ -179,7 +179,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18979286"
               }
             ],
@@ -194,7 +194,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18944744"
               }
             ],
@@ -209,7 +209,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18944746"
               }
             ],
@@ -223,7 +223,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18973228"
               }
             ],
@@ -237,7 +237,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18944741"
               }
             ],
@@ -428,7 +428,7 @@
         "closed": false,
         "identifiers": [
           {
-            "scheme": "boardbook:meeting",
+            "scheme": "boardbook:1564:meeting",
             "value": "771714"
           }
         ],
@@ -469,7 +469,7 @@
             "description": "Notice to Media Representatives Media representatives planning to attend the virtual executive session must confirm their credentials prior to the meeting. Please email your name, title, news organization, contact information, and press credentials (or an editor’s verification) to board@nclack.k12.or.us by Friday, October 16, 2026, 3:00 p.m. Instructions to join the session will be sent once verification is complete.",
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18962031"
               }
             ],
@@ -482,7 +482,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18962032"
               }
             ],
@@ -495,7 +495,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "18962033"
               }
             ],
@@ -534,10 +534,10 @@
           }
         ],
         "closed": true,
-        "closedAuthority": "ORS 192.660(2)(f) and (2)(h)",
+        "closedAuthority": "EXECUTIVE SESSION Convened under Oregon Laws ORS 192.660 (2)(f) and (2)(h).",
         "identifiers": [
           {
-            "scheme": "boardbook:meeting",
+            "scheme": "boardbook:1564:meeting",
             "value": "772322"
           }
         ],
@@ -572,7 +572,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19018482"
               }
             ],
@@ -585,7 +585,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19018483"
               }
             ],
@@ -598,7 +598,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19018485"
               }
             ],
@@ -611,7 +611,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19018486"
               }
             ],
@@ -624,7 +624,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19022887"
               }
             ],
@@ -638,7 +638,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19022888"
               }
             ],
@@ -652,7 +652,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19058592"
               }
             ],
@@ -666,7 +666,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19022889"
               }
             ],
@@ -680,7 +680,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19022890"
               }
             ],
@@ -751,7 +751,7 @@
         "closed": false,
         "identifiers": [
           {
-            "scheme": "boardbook:meeting",
+            "scheme": "boardbook:1564:meeting",
             "value": "774350"
           }
         ],
@@ -792,7 +792,7 @@
             "description": "Notice to Media Representatives Media representatives planning to attend the virtual executive session must confirm their credentials prior to the meeting. Please email your name, title, news organization, contact information, and press credentials (or an editor’s verification) to board@nclack.k12.or.us by Tuesday, November 10, 2026, 4:30 p.m. Instructions to join the session will be sent once verification is complete.",
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067741"
               }
             ],
@@ -805,7 +805,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067742"
               }
             ],
@@ -818,7 +818,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067743"
               }
             ],
@@ -857,10 +857,10 @@
           }
         ],
         "closed": true,
-        "closedAuthority": "ORS 192.660(2)(f)",
+        "closedAuthority": "EXECUTIVE SESSION Convened under Oregon Laws ORS 192.660 (2)(f).",
         "identifiers": [
           {
-            "scheme": "boardbook:meeting",
+            "scheme": "boardbook:1564:meeting",
             "value": "776239"
           }
         ],
@@ -895,7 +895,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067764"
               }
             ],
@@ -908,7 +908,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067765"
               }
             ],
@@ -921,7 +921,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067766"
               }
             ],
@@ -934,7 +934,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067767"
               }
             ],
@@ -947,7 +947,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067768"
               }
             ],
@@ -957,7 +957,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067769"
               }
             ],
@@ -970,7 +970,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067770"
               }
             ],
@@ -984,7 +984,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067771"
               }
             ],
@@ -998,7 +998,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067772"
               }
             ],
@@ -1012,7 +1012,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067773"
               }
             ],
@@ -1026,7 +1026,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19093071"
               }
             ],
@@ -1040,7 +1040,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19076410"
               }
             ],
@@ -1054,7 +1054,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067774"
               }
             ],
@@ -1069,7 +1069,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19076446"
               }
             ],
@@ -1084,7 +1084,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19076455"
               }
             ],
@@ -1099,7 +1099,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19076475"
               }
             ],
@@ -1114,7 +1114,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19076476"
               }
             ],
@@ -1129,7 +1129,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19082261"
               }
             ],
@@ -1144,7 +1144,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19076537"
               }
             ],
@@ -1158,7 +1158,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19067777"
               }
             ],
@@ -1471,7 +1471,7 @@
         "closed": false,
         "identifiers": [
           {
-            "scheme": "boardbook:meeting",
+            "scheme": "boardbook:1564:meeting",
             "value": "776240"
           }
         ],
@@ -1506,7 +1506,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19220977"
               }
             ],
@@ -1519,7 +1519,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19220978"
               }
             ],
@@ -1532,7 +1532,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19220979"
               }
             ],
@@ -1542,7 +1542,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160137"
               }
             ],
@@ -1555,7 +1555,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160138"
               }
             ],
@@ -1568,7 +1568,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160139"
               }
             ],
@@ -1581,7 +1581,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160140"
               }
             ],
@@ -1594,7 +1594,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160141"
               }
             ],
@@ -1604,7 +1604,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160142"
               }
             ],
@@ -1617,7 +1617,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160143"
               }
             ],
@@ -1631,7 +1631,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160144"
               }
             ],
@@ -1645,7 +1645,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160145"
               }
             ],
@@ -1659,7 +1659,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19189148"
               }
             ],
@@ -1673,7 +1673,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19189150"
               }
             ],
@@ -1687,7 +1687,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19214536"
               }
             ],
@@ -1702,7 +1702,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19214541"
               }
             ],
@@ -1717,7 +1717,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160177"
               }
             ],
@@ -1732,7 +1732,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160307"
               }
             ],
@@ -1747,7 +1747,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160148"
               }
             ],
@@ -1762,7 +1762,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160149"
               }
             ],
@@ -1777,7 +1777,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160587"
               }
             ],
@@ -1792,7 +1792,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19214668"
               }
             ],
@@ -1807,7 +1807,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19206603"
               }
             ],
@@ -1822,7 +1822,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160689"
               }
             ],
@@ -1836,7 +1836,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "19160150"
               }
             ],
@@ -2289,7 +2289,7 @@
         "closed": false,
         "identifiers": [
           {
-            "scheme": "boardbook:meeting",
+            "scheme": "boardbook:1564:meeting",
             "value": "779383"
           }
         ],

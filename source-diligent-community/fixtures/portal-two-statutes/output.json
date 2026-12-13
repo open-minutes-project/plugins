@@ -22,7 +22,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "16432"
               }
             ],
@@ -34,7 +34,7 @@
             "description": "Presenters: Michael D. Walter, AICP (Economic & Community Development Director) and Sally Curran, P.E. (City Engineer)",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "16495"
               }
             ],
@@ -45,7 +45,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "16429"
               }
             ],
@@ -56,7 +56,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "15442"
               }
             ],
@@ -67,7 +67,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "15446"
               }
             ],
@@ -78,7 +78,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "15448"
               }
             ],
@@ -89,7 +89,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "15450"
               }
             ],
@@ -100,7 +100,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "15452"
               }
             ],
@@ -112,7 +112,7 @@
             "description": "Presenter: N/A (Consent Agenda)",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "16044"
               }
             ],
@@ -124,7 +124,7 @@
             "description": "Presenter: Jason Tuck (City Manager)",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "15631"
               }
             ],
@@ -136,7 +136,7 @@
             "description": "Presenter: Rene Canler (HVBA President)",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "16601"
               }
             ],
@@ -148,7 +148,7 @@
             "description": "Presenter: Chris Alfino, AICP (Senior Planner)",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "15920"
               }
             ],
@@ -160,7 +160,7 @@
             "description": "Presenter: Ben Bryant (Assistant City Manager)",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "15306"
               }
             ],
@@ -171,7 +171,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "15456"
               }
             ],
@@ -182,7 +182,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "15454"
               }
             ],
@@ -193,7 +193,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "15458"
               }
             ],
@@ -203,11 +203,11 @@
           },
           {
             "closed": true,
-            "closedAuthority": "ORS 192.660(2)(e), ORS 192.660(2)(p)",
+            "closedAuthority": "Executive Session Pursuant to ORS 192.660(2)(e) & ORS 192.660(2)(p)",
             "description": "To conduct deliberations with persons designated by the governing body to negotiate real property transactions and to consider matters related to cyber security.",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "15767"
               }
             ],
@@ -440,7 +440,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:meeting",
             "value": "257"
           }
         ],

@@ -2,7 +2,13 @@
  * Settings for one Diligent Community source, and identifiers shared by both
  * import paths.
  */
-import { httpUrl, timeZone, z, type ExternalIdentifier } from "@pma/source-sdk";
+import {
+  httpUrl,
+  recordScheme,
+  timeZone,
+  z,
+  type ExternalIdentifier,
+} from "@pma/source-sdk";
 
 /** Plugin ID, also the prefix of every identifier scheme it emits. */
 export const PLUGIN_ID = "diligent-community";
@@ -74,6 +80,31 @@ export type DiligentConfig = z.infer<typeof configSchema>;
 
 /** One configured Document Library folder. */
 export type LibraryFolderConfig = z.infer<typeof libraryFolder>;
+
+/**
+ * The portal a source reads, by host, e.g.
+ * `happyvalleyor.community.highbond.com`.
+ *
+ * @param config Settings.
+ * @returns The tenant.
+ */
+export function tenantOf(config: Pick<DiligentConfig, "baseUrl">): string {
+  return new URL(config.baseUrl).host.toLowerCase();
+}
+
+/**
+ * Scheme for a record in this portal; portal IDs repeat across portals.
+ *
+ * @param config Settings.
+ * @param kind e.g. `meeting`.
+ * @returns The scheme.
+ */
+export function scheme(
+  config: Pick<DiligentConfig, "baseUrl">,
+  kind: string,
+): string {
+  return recordScheme(PLUGIN_ID, tenantOf(config), kind);
+}
 
 /**
  * Identifier for a body by its portal meeting type. The source's

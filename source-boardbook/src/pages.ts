@@ -162,22 +162,3 @@ export function parseCustomMinutes(html: string): string {
 export function hasGeneratedMinutes(html: string, meetingId: string): boolean {
   return linksTo(parse(html), "/Public/DownloadMinutes/", meetingId);
 }
-
-/**
- * Finds the Oregon executive session authority an agenda cites, e.g.
- * "Convened under Oregon Laws ORS 192.660 (2)(f) and (2)(h)".
- *
- * @param text The agenda's text.
- * @returns The citation, e.g. `ORS 192.660(2)(f) and (2)(h)`, or undefined.
- */
-export function findClosedAuthority(text: string): string | undefined {
-  const match =
-    /ORS\s*192\.660\s*(\(\d+\)\s*\([a-z]\)(?:\s*(?:,|and|,\s*and)\s*\(\d+\)\s*\([a-z]\))*)/u.exec(
-      text,
-    );
-  if (match === null) {
-    return undefined;
-  }
-  const clauses = (match[1] ?? "").replaceAll(/\)\s+\(/gu, ")(");
-  return `ORS 192.660${clauses.replaceAll(/\s+/gu, " ")}`;
-}

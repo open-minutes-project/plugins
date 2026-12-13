@@ -73,7 +73,11 @@ that doesn't match. The rules that matter most:
 
 - **Identifiers** are `{ scheme, value }` pairs (ADR 0002). Every meeting has at
   least one, stable across runs; the host finds the existing record through
-  them. Name schemes `<plugin id>:<kind>`, e.g. `boardbook:meeting`.
+  them. Identifiers are unique across the whole database, so a plugin for a
+  platform many governments use names record schemes with
+  `recordScheme(PLUGIN_ID, tenant, kind)`, e.g. `boardbook:1564:meeting`, and
+  declares `tenant(config)`. A plugin for one government's own site may use
+  `<plugin id>:<kind>`.
 - **Bodies** are identifiers too (`my-platform:body` → `"council"`). A joint
   session lists every body convened (ADR 0003). The source's configuration maps
   them to bodies in the app.

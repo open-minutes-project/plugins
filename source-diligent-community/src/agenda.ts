@@ -2,12 +2,13 @@
  * Turns parsed agenda entries into agenda items and attachment artifacts,
  * marking executive sessions closed with the statutes they cite.
  */
-import type { AgendaItem, Artifact } from "@pma/source-sdk";
+import {
+  findCitationText,
+  type AgendaItem,
+  type Artifact,
+} from "@pma/source-sdk";
 
 import type { ParsedAgendaEntry } from "./agenda-html.ts";
-import { PLUGIN_ID } from "./config.ts";
-
-const statute = /ORS\s*192\.660\s*((?:\(\s*\w+\s*\))+)/giu;
 
 /**
  * Whether an agenda entry is an executive (closed) session.
@@ -20,19 +21,18 @@ export function isExecutiveSession(title: string): boolean {
 }
 
 /**
- * The Oregon statutes an executive session cites, e.g. `ORS 192.660(2)(e)`.
+ * The words an executive session uses to cite its authority, for the host to
+ * read in the meeting's state style (e.g. `ORS 192.660(2)(e)`).
  *
  * @param texts The entry's title and description.
- * @returns The statutes, normalized, in order, without duplicates.
+ * @returns The citing sentences, in order, without duplicates.
  */
 export function citedStatutes(...texts: (string | undefined)[]): string[] {
   const found: string[] = [];
   for (const t of texts) {
-    for (const m of (t ?? "").matchAll(statute)) {
-      const cite = `ORS 192.660${(m[1] ?? "").replaceAll(/\s+/gu, "")}`;
-      if (!found.includes(cite)) {
-        found.push(cite);
-      }
+    const cite = findCitationText(t ?? "");
+    if (cite !== undefined && !found.includes(cite)) {
+      found.push(cite);
     }
   }
   return found;
@@ -53,25 +53,27 @@ export interface AgendaRecords {
  * One agenda item. Entries under an executive session are closed too; the
  * session itself carries the statutes as `closedAuthority`.
  *
+ * @param schemeOf The portal's identifier scheme for a kind of record.
  * @param e The parsed entry.
  * @param closed Statutes when the entry is closed, else undefined.
  * @param own Whether the entry is the executive session itself.
  * @returns The agenda item.
  */
 function toItem(
+  schemeOf: (kind: string) => string,
   e: ParsedAgendaEntry,
   closed: string[] | undefined,
   own: boolean,
 ): AgendaItem {
   return {
     key: `${e.kind === "heading" ? "h" : "i"}${e.id}`,
-    identifiers: [{ scheme: `${PLUGIN_ID}:agenda-${e.kind}`, value: e.id }],
+    identifiers: [{ scheme: schemeOf(`agenda-${e.kind}`), value: e.id }],
     ...(e.order === undefined ? {} : { order: e.order }),
     title: e.title,
     ...(e.description === undefined ? {} : { description: e.description }),
     ...(closed === undefined ? {} : { closed: true }),
     ...(own && closed !== undefined && closed.length > 0
-      ? { closedAuthority: closed.join(", ") }
+      ? { closedAuthority: closed.join(" ") }
       : {}),
   };
 }
@@ -80,9 +82,13 @@ function toItem(
  * Converts parsed agenda entries to agenda items and their attachments.
  *
  * @param entries The parsed agenda.
+ * @param schemeOf The portal's identifier scheme for a kind of record.
  * @returns Items, attachments, and whether the whole meeting is closed.
  */
-export function agendaRecords(entries: ParsedAgendaEntry[]): AgendaRecords {
+export function agendaRecords(
+  entries: ParsedAgendaEntry[],
+  schemeOf: (kind: string) => string,
+): AgendaRecords {
   const closedIds = new Map<string, string[]>();
   const items: AgendaItem[] = [];
   const attachments: Artifact[] = [];
@@ -100,7 +106,7 @@ export function agendaRecords(entries: ParsedAgendaEntry[]): AgendaRecords {
     if (e.parentId === undefined) {
       topLevel.push(own);
     }
-    const item = toItem(e, closed, own !== undefined);
+    const item = toItem(schemeOf, e, closed, own !== undefined);
     items.push(item);
     attachments.push(
       ...e.links.map((link): Artifact => ({

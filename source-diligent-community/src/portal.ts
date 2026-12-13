@@ -14,7 +14,7 @@ import {
   type PluginContext,
 } from "@pma/source-sdk";
 
-import { meetingTypeBody, PLUGIN_ID, type DiligentConfig } from "./config.ts";
+import { meetingTypeBody, scheme, type DiligentConfig } from "./config.ts";
 import { apiDocuments, readDocuments } from "./portal-documents.ts";
 
 /** Prefix of portal meeting refs. */
@@ -162,7 +162,7 @@ export async function getPortalMeeting(
   return {
     meeting: {
       ref,
-      identifiers: [{ scheme: `${PLUGIN_ID}:meeting`, value: id }],
+      identifiers: [{ scheme: scheme(ctx.config, "meeting"), value: id }],
       bodies: [meetingTypeBody(data.TypeId)],
       title: data.Name.replace(cancelledPrefix, "").trim(),
       status,
@@ -172,7 +172,7 @@ export async function getPortalMeeting(
       closed: closedBy !== undefined,
       ...(closedBy === undefined || closedBy.length === 0
         ? {}
-        : { closedAuthority: closedBy.join(", ") }),
+        : { closedAuthority: closedBy.join(" ") }),
       sourceUrl: `${baseUrl}/Portal/MeetingInformation.aspx?Id=${id}`,
       agendaItems: docs.agenda.items,
       artifacts: docs.artifacts,

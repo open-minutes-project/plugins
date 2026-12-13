@@ -3,7 +3,7 @@
  */
 import type { AgendaItem, Artifact } from "@pma/source-sdk";
 
-import { fileUrl, PLUGIN_ID, type BoardBookConfig } from "./config.ts";
+import { fileUrl, scheme, type BoardBookConfig } from "./config.ts";
 import type { AgendaEntry } from "./pages.ts";
 
 /**
@@ -54,7 +54,7 @@ export function toAgendaItem(
       : {
           key: entry.id,
           identifiers: [
-            { scheme: `${PLUGIN_ID}:agenda-item`, value: entry.id },
+            { scheme: scheme(config, "agenda-item"), value: entry.id },
           ],
           ...(order === undefined ? {} : { order }),
           title,

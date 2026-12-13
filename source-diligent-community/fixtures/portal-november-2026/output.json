@@ -32,7 +32,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "31852"
               }
             ],
@@ -44,7 +44,7 @@
             "description": "Presenter: Steve Campbell, Director of Community Services",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "34522"
               }
             ],
@@ -56,7 +56,7 @@
             "description": "Presenter: Laura Terway, Assistant Economic & Community Development Director",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "34223"
               }
             ],
@@ -67,7 +67,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "31854"
               }
             ],
@@ -78,7 +78,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "31858"
               }
             ],
@@ -89,7 +89,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "31860"
               }
             ],
@@ -100,7 +100,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "31862"
               }
             ],
@@ -111,7 +111,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "31864"
               }
             ],
@@ -122,7 +122,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "31866"
               }
             ],
@@ -134,7 +134,7 @@
             "description": "Presenter: Ben Bryant, City Manager",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "34536"
               }
             ],
@@ -146,7 +146,7 @@
             "description": "Presenter: Laura Terway, Assistant Economic & Community Development Director",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "34683"
               }
             ],
@@ -158,7 +158,7 @@
             "description": "Presenter: Laura Terway, Assistant Economic & Community Development Director",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "34726"
               }
             ],
@@ -170,7 +170,7 @@
             "description": "Presenter: Michael Walter, Economic & Community Development Director",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "34013"
               }
             ],
@@ -182,7 +182,7 @@
             "description": "Presenter: Michael Walter, Economic & Community Development Director",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "34431"
               }
             ],
@@ -193,7 +193,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "31868"
               }
             ],
@@ -204,7 +204,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "31870"
               }
             ],
@@ -215,7 +215,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "31872"
               }
             ],
@@ -225,11 +225,11 @@
           },
           {
             "closed": true,
-            "closedAuthority": "ORS 192.660(2)(e)",
+            "closedAuthority": "Executive Session Pursuant to ORS 192.660(2)(e)",
             "description": "To conduct deliberations with persons designated by the governing body to negotiate real property transactions.",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "31856"
               }
             ],
@@ -510,7 +510,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:meeting",
             "value": "320"
           }
         ],
@@ -546,7 +546,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "31878"
               }
             ],
@@ -558,7 +558,7 @@
             "description": "Presenter: Dan Jung, Capital Improvement Program Manager",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "35369"
               }
             ],
@@ -570,7 +570,7 @@
             "description": "Presenter: Dan Jung, Capital Improvement Program Manager",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "35270"
               }
             ],
@@ -582,7 +582,7 @@
             "description": "Presenters: Chris Randall, Public Works Director and Dan Jung, Capital Improvement Program Manager",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "35432"
               }
             ],
@@ -594,7 +594,7 @@
             "description": "Presenters: Dan Jung, Capital Improvement Program Manager and Chris Harstson, Owner's Representative (Specht Development, Inc.)",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "35320"
               }
             ],
@@ -606,7 +606,7 @@
             "description": "Presenter: Dan Jung, Capital Improvement Program Manager",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "35216"
               }
             ],
@@ -731,7 +731,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:meeting",
             "value": "321"
           }
         ],
@@ -767,7 +767,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "33365"
               }
             ],
@@ -779,7 +779,7 @@
             "description": "Vice Chair, Hanna\nCommissioner Sorenson\nCommissioner Singer\nCommissioner Powers\nCommissioner Guenther",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "33375"
               }
             ],
@@ -790,7 +790,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "33367"
               }
             ],
@@ -801,7 +801,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "33369"
               }
             ],
@@ -812,7 +812,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "33371"
               }
             ],
@@ -824,7 +824,7 @@
             "description": "Presenter: Michael Cynkar, Senior Planner",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "35057"
               }
             ],
@@ -836,7 +836,7 @@
             "description": "Presenter: Michael Cynkar, Senior Planner",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "35004"
               }
             ],
@@ -848,7 +848,7 @@
             "description": "Presenter: Laura Terway, Assistant Economic & Community Development Director",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "34947"
               }
             ],
@@ -859,7 +859,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "33373"
               }
             ],
@@ -1080,7 +1080,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:meeting",
             "value": "331"
           }
         ],

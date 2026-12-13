@@ -12,6 +12,7 @@ import {
   definePlugin,
   fetchJson,
   httpUrl,
+  recordScheme,
   timeZone,
   z,
   zonedToUtc,
@@ -102,6 +103,17 @@ function bodyId(code: string): ExternalIdentifier {
 }
 
 /**
+ * Scheme for one of the API's records, qualified by its host.
+ *
+ * @param config The source settings.
+ * @param kind e.g. `meeting`.
+ * @returns e.g. `example:meetings.example.gov:meeting`.
+ */
+function scheme(config: ExampleConfig, kind: string): string {
+  return recordScheme(PLUGIN_ID, new URL(config.baseUrl).host, kind);
+}
+
+/**
  * Normalizes the API's document to an artifact.
  *
  * @param doc The API document.
@@ -129,16 +141,18 @@ function toArtifact(
 /**
  * Normalizes the API's agenda entry.
  *
+ * @param config The source settings.
  * @param item The API agenda entry.
  * @returns The agenda item. Its key is the API's item ID.
  */
 function toAgendaItem(
+  config: ExampleConfig,
   item: z.infer<typeof apiMeeting>["agenda"][number],
 ): AgendaItem {
   return {
     key: String(item.id),
     identifiers: [
-      { scheme: `${PLUGIN_ID}:agenda-item`, value: String(item.id) },
+      { scheme: scheme(config, "agenda-item"), value: String(item.id) },
     ],
     order: item.number,
     title: item.title,
@@ -149,7 +163,7 @@ function toAgendaItem(
       : {
           matter: {
             identifiers: [
-              { scheme: `${PLUGIN_ID}:file`, value: item.fileNumber },
+              { scheme: scheme(config, "file"), value: item.fileNumber },
             ],
           },
         }),
@@ -178,6 +192,9 @@ export default definePlugin<ExampleConfig>({
   id: PLUGIN_ID,
   version: "1.0.0",
   configSchema,
+  // The API's host. Many governments could run this API, so record schemes
+  // carry it (`recordScheme`); body codes are mapped per source and don't.
+  tenant: (config) => new URL(config.baseUrl).host.toLowerCase(),
 
   async listMeetings(ctx, range) {
     const { baseUrl, bodies } = ctx.config;
@@ -206,7 +223,7 @@ export default definePlugin<ExampleConfig>({
     );
     const m = apiMeeting.parse(data);
 
-    const agendaItems = m.agenda.map((item) => toAgendaItem(item));
+    const agendaItems = m.agenda.map((item) => toAgendaItem(ctx.config, item));
     const artifacts = [
       ...m.documents.map((d) => toArtifact(d)),
       ...m.agenda.flatMap((item) =>
@@ -217,7 +234,9 @@ export default definePlugin<ExampleConfig>({
     return {
       meeting: {
         ref,
-        identifiers: [{ scheme: `${PLUGIN_ID}:meeting`, value: String(m.id) }],
+        identifiers: [
+          { scheme: scheme(ctx.config, "meeting"), value: String(m.id) },
+        ],
         bodies: m.bodies.map((code) => bodyId(code)),
         title: m.title,
         status: toStatus(m),

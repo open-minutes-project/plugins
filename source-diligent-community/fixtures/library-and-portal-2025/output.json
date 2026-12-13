@@ -101,7 +101,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:library-meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:library-meeting",
             "value": "72fea9dc-59fe-4eb5-b330-8fd2f6220bf6:2025-06-17:meeting"
           }
         ],
@@ -162,7 +162,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:library-meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:library-meeting",
             "value": "db1c1f9c-7b2b-418d-98b9-714aafda3ad3:2025-06-03:regular"
           }
         ],
@@ -223,7 +223,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:library-meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:library-meeting",
             "value": "db1c1f9c-7b2b-418d-98b9-714aafda3ad3:2025-06-03:work"
           }
         ],
@@ -277,7 +277,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:library-meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:library-meeting",
             "value": "db1c1f9c-7b2b-418d-98b9-714aafda3ad3:2025-06-17:regular"
           }
         ],
@@ -331,7 +331,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:library-meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:library-meeting",
             "value": "db1c1f9c-7b2b-418d-98b9-714aafda3ad3:2025-06-17:work"
           }
         ],
@@ -392,7 +392,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:library-meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:library-meeting",
             "value": "db1c1f9c-7b2b-418d-98b9-714aafda3ad3:2025-07-15:regular"
           }
         ],
@@ -428,7 +428,7 @@
             "description": "A Sculpture Garden Tour will take place in front of City Hall at 5:30 PM, prior to Work Session. A quorum of City Council may be present, but no decisions or deliberations will take place during the tour.",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "9681"
               }
             ],
@@ -440,7 +440,7 @@
             "description": "Presenter: Kevin McGrane, Policy Analyst",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "9056"
               }
             ],
@@ -451,7 +451,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "7763"
               }
             ],
@@ -462,7 +462,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "7777"
               }
             ],
@@ -474,7 +474,7 @@
             "description": "Presenters: Michael Walter, AICP, Economic and Community Development Director and Sally Curran, P.E., City Engineer",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "8556"
               }
             ],
@@ -486,7 +486,7 @@
             "description": "Presenters: Michael Walter, AICP, Economic and Community Development Director and Laura Terway, AICP, Assistant Economic and Community Development Director",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "9658"
               }
             ],
@@ -498,7 +498,7 @@
             "description": "Presenters: City Management Team",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "9641"
               }
             ],
@@ -509,7 +509,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "11185"
               }
             ],
@@ -694,7 +694,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:meeting",
             "value": "190"
           }
         ],
@@ -730,7 +730,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "9903"
               }
             ],
@@ -741,7 +741,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "9915"
               }
             ],
@@ -752,7 +752,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "11154"
               }
             ],
@@ -763,7 +763,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "9905"
               }
             ],
@@ -774,7 +774,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "9909"
               }
             ],
@@ -786,7 +786,7 @@
             "description": "The applicant submitted an application for a Preliminary Master Plan as well as associated Natural Resources Overlay Zone and the Steep Slopes Development Overlay Zone for a community center and community park.",
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "10224"
               }
             ],
@@ -797,7 +797,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-item",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-item",
                 "value": "9737"
               }
             ],
@@ -808,7 +808,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "9911"
               }
             ],
@@ -819,7 +819,7 @@
           {
             "identifiers": [
               {
-                "scheme": "diligent-community:agenda-heading",
+                "scheme": "diligent-community:happyvalleyor.community.highbond.com:agenda-heading",
                 "value": "9913"
               }
             ],
@@ -1040,7 +1040,7 @@
         },
         "identifiers": [
           {
-            "scheme": "diligent-community:meeting",
+            "scheme": "diligent-community:happyvalleyor.community.highbond.com:meeting",
             "value": "219"
           }
         ],

@@ -100,6 +100,8 @@ export default definePlugin<ClackamasCountyConfig>({
   id: PLUGIN_ID,
   version: "1.0.0",
   configSchema,
+  // One county's own site: its paths are unique, so schemes need no tenant.
+  tenant: (config) => new URL(config.baseUrl).host.toLowerCase(),
 
   async listMeetings(ctx, range) {
     const { config } = ctx;

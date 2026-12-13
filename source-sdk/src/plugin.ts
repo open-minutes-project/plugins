@@ -63,6 +63,12 @@ export interface SourcePlugin<Config = unknown> {
   readonly version: string;
   /** Validates the per-source settings an admin enters. */
   readonly configSchema: z.ZodType<Config>;
+  /**
+   * The account on the platform that the settings read, e.g. a portal's host
+   * or an organization number: two sources with the same tenant read the
+   * same records. Lowercase letters, digits, `.`, `_` and `-`.
+   */
+  tenant(config: Config): string;
   /** Lists meetings whose local start date falls in `range` (inclusive). */
   listMeetings(
     ctx: PluginContext<Config>,

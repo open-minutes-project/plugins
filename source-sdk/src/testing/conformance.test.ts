@@ -45,6 +45,7 @@ function makePlugin(overrides: Overrides = {}): SourcePlugin<{ tz: string }> {
     id: overrides.id ?? "test",
     version: "1.0.0",
     configSchema: z.object({ tz: z.string() }),
+    tenant: () => "test",
     listMeetings:
       overrides.listMeetings ??
       (async (ctx) => {

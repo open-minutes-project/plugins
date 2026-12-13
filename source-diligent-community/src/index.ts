@@ -19,7 +19,12 @@ import {
   type MeetingListing,
 } from "@pma/source-sdk";
 
-import { configSchema, PLUGIN_ID, type DiligentConfig } from "./config.ts";
+import {
+  configSchema,
+  PLUGIN_ID,
+  tenantOf,
+  type DiligentConfig,
+} from "./config.ts";
 import {
   getLibraryMeeting,
   LIBRARY_REF,
@@ -33,8 +38,9 @@ export type { DiligentConfig } from "./config.ts";
 /** The Diligent Community plugin. */
 export default definePlugin<DiligentConfig>({
   id: PLUGIN_ID,
-  version: "1.0.0",
+  version: "2.0.0",
   configSchema,
+  tenant: tenantOf,
 
   async listMeetings(ctx, range) {
     const results: ListMeetingsResult[] = [];

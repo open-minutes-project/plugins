@@ -3,6 +3,7 @@
  */
 import {
   httpUrl,
+  recordScheme,
   timeZone,
   z,
   type ExternalIdentifier,
@@ -55,6 +56,27 @@ export const configSchema = z.strictObject({
 export type BoardBookConfig = z.infer<typeof configSchema>;
 
 export type Ctx = PluginContext<BoardBookConfig>;
+
+/**
+ * The BoardBook organization a source reads: its number.
+ *
+ * @param config Settings.
+ * @returns e.g. `1564`.
+ */
+export function tenantOf(config: BoardBookConfig): string {
+  return String(config.organization);
+}
+
+/**
+ * Scheme for a record of this organization.
+ *
+ * @param config Settings.
+ * @param kind e.g. `meeting`.
+ * @returns e.g. `boardbook:1564:meeting`.
+ */
+export function scheme(config: BoardBookConfig, kind: string): string {
+  return recordScheme(PLUGIN_ID, tenantOf(config), kind);
+}
 
 /**
  * The board's or a committee's body code: the organization number, plus

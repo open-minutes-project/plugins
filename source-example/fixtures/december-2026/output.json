@@ -47,7 +47,7 @@
           {
             "identifiers": [
               {
-                "scheme": "example:agenda-item",
+                "scheme": "example:meetings.example.gov:agenda-item",
                 "value": "9001"
               }
             ],
@@ -58,7 +58,7 @@
           {
             "identifiers": [
               {
-                "scheme": "example:agenda-item",
+                "scheme": "example:meetings.example.gov:agenda-item",
                 "value": "9002"
               }
             ],
@@ -70,7 +70,7 @@
             "description": "Second reading.",
             "identifiers": [
               {
-                "scheme": "example:agenda-item",
+                "scheme": "example:meetings.example.gov:agenda-item",
                 "value": "9003"
               }
             ],
@@ -78,7 +78,7 @@
             "matter": {
               "identifiers": [
                 {
-                  "scheme": "example:file",
+                  "scheme": "example:meetings.example.gov:file",
                   "value": "ORD-2026-14"
                 }
               ]
@@ -89,7 +89,7 @@
           {
             "identifiers": [
               {
-                "scheme": "example:agenda-item",
+                "scheme": "example:meetings.example.gov:agenda-item",
                 "value": "9004"
               }
             ],
@@ -97,7 +97,7 @@
             "matter": {
               "identifiers": [
                 {
-                  "scheme": "example:file",
+                  "scheme": "example:meetings.example.gov:file",
                   "value": "URA-2026-05"
                 }
               ]
@@ -161,7 +161,7 @@
         "end": "2026-12-02T05:15:00.000Z",
         "identifiers": [
           {
-            "scheme": "example:meeting",
+            "scheme": "example:meetings.example.gov:meeting",
             "value": "101"
           }
         ],
@@ -194,7 +194,7 @@
         "closed": false,
         "identifiers": [
           {
-            "scheme": "example:meeting",
+            "scheme": "example:meetings.example.gov:meeting",
             "value": "102"
           }
         ],
@@ -226,7 +226,7 @@
         "closed": false,
         "identifiers": [
           {
-            "scheme": "example:meeting",
+            "scheme": "example:meetings.example.gov:meeting",
             "value": "103"
           }
         ],
@@ -253,7 +253,7 @@
           {
             "identifiers": [
               {
-                "scheme": "example:agenda-item",
+                "scheme": "example:meetings.example.gov:agenda-item",
                 "value": "9101"
               }
             ],
@@ -278,7 +278,7 @@
         "closed": false,
         "identifiers": [
           {
-            "scheme": "example:meeting",
+            "scheme": "example:meetings.example.gov:meeting",
             "value": "104"
           }
         ],
@@ -304,7 +304,7 @@
           {
             "identifiers": [
               {
-                "scheme": "example:agenda-item",
+                "scheme": "example:meetings.example.gov:agenda-item",
                 "value": "9201"
               }
             ],
@@ -330,7 +330,7 @@
         "closedAuthority": "ORS 192.660(2)(e)",
         "identifiers": [
           {
-            "scheme": "example:meeting",
+            "scheme": "example:meetings.example.gov:meeting",
             "value": "105"
           }
         ],

@@ -13,7 +13,7 @@ import {
 
 import { parseAgendaHtml } from "./agenda-html.ts";
 import { agendaRecords, type AgendaRecords } from "./agenda.ts";
-import { documentUrl, type DiligentConfig } from "./config.ts";
+import { documentUrl, scheme, type DiligentConfig } from "./config.ts";
 import { findRecordingLinks, type RecordingLink } from "./recordings.ts";
 
 /**
@@ -138,7 +138,9 @@ export async function readDocuments(
         url,
         mediaType: "text/html",
       });
-      agenda = agendaRecords(parseAgendaHtml(doc.Html ?? "", baseUrl));
+      agenda = agendaRecords(parseAgendaHtml(doc.Html ?? "", baseUrl), (kind) =>
+        scheme(ctx.config, kind),
+      );
     } else if (doc.DocumentType === 4) {
       artifacts.push({
         type: "packet",

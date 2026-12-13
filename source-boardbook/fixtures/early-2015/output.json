@@ -22,7 +22,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5716312"
               }
             ],
@@ -32,7 +32,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5670324"
               }
             ],
@@ -45,7 +45,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5700811"
               }
             ],
@@ -58,7 +58,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5679799"
               }
             ],
@@ -68,7 +68,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5694330"
               }
             ],
@@ -81,7 +81,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5677848"
               }
             ],
@@ -94,7 +94,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5688317"
               }
             ],
@@ -107,7 +107,7 @@
             },
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5691320"
               }
             ],
@@ -117,7 +117,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5703287"
               }
             ],
@@ -127,7 +127,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5669829"
               }
             ],
@@ -137,7 +137,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5686323"
               }
             ],
@@ -147,7 +147,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5680356"
               }
             ],
@@ -157,7 +157,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5714312"
               }
             ],
@@ -167,7 +167,7 @@
           {
             "identifiers": [
               {
-                "scheme": "boardbook:agenda-item",
+                "scheme": "boardbook:1564:agenda-item",
                 "value": "5694791"
               }
             ],
@@ -208,7 +208,7 @@
         "closed": false,
         "identifiers": [
           {
-            "scheme": "boardbook:meeting",
+            "scheme": "boardbook:1564:meeting",
             "value": "261563"
           }
         ],

@@ -5,6 +5,7 @@
  */
 export { z } from "zod";
 
+export * from "./citations.ts";
 export * from "./fetch.ts";
 export * from "./plugin.ts";
 export * from "./polite/index.ts";

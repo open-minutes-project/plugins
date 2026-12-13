@@ -11,8 +11,11 @@ export const httpUrl = z.url({ protocol: /^https?$/u });
  * stores these and uses them to find the record again on the next import, so
  * the value must stay the same for the same record across runs.
  *
- * Name schemes `<plugin id>:<kind>`, e.g. `clackamas-county:meeting-path`, unless
- * the scheme is shared with other sources (an OCD ID, a Legistar `EventId`).
+ * Identifiers are unique across the whole database, so a platform plugin
+ * that serves many governments names record schemes with `recordScheme`
+ * (`<plugin id>:<tenant>:<kind>`): one town's meeting 123 is not another's.
+ * A plugin for one government's own site may use `<plugin id>:<kind>`. Body
+ * identifiers are mapped per source, so they need no tenant.
  */
 export const externalIdentifier = z.strictObject({
   scheme: z.string().regex(/^[a-z0-9][a-z0-9:._-]*$/u, {
@@ -21,6 +24,22 @@ export const externalIdentifier = z.strictObject({
   value: z.string().trim().min(1),
 });
 export type ExternalIdentifier = z.infer<typeof externalIdentifier>;
+
+/**
+ * A record identifier scheme qualified by tenant, for platform plugins.
+ *
+ * @param pluginId The plugin's ID, e.g. `diligent-community`.
+ * @param tenant The plugin's `tenant(config)`, e.g. a portal's host.
+ * @param kind What the value identifies, e.g. `meeting`.
+ * @returns e.g. `diligent-community:happyvalleyor.community.highbond.com:meeting`.
+ */
+export function recordScheme(
+  pluginId: string,
+  tenant: string,
+  kind: string,
+): string {
+  return `${pluginId}:${tenant.toLowerCase()}:${kind}`;
+}
 
 /**
  * Fields specific to one platform or jurisdiction (ADR 0006). The host

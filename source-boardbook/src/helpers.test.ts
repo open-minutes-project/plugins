@@ -2,7 +2,6 @@ import { describe, expect, test } from "vitest";
 
 import { splitItemText } from "./agenda.ts";
 import { bodiesFor, configSchema } from "./config.ts";
-import { findClosedAuthority } from "./pages.ts";
 import { formatRef, parseRef } from "./ref.ts";
 import { parseHeading } from "./text.ts";
 import { dateInTitle, matchVideo, type FeedVideo } from "./youtube.ts";
@@ -62,18 +61,6 @@ describe("splitItemText", () => {
       title: "Minutes - October 22, 2026",
     });
     expect(splitItemText("OPEN SESSION")).toEqual({ title: "OPEN SESSION" });
-  });
-});
-
-describe("findClosedAuthority", () => {
-  test("normalizes one or more ORS 192.660 clauses", () => {
-    expect(
-      findClosedAuthority("Convened under Oregon Laws ORS 192.660 (2)(f)."),
-    ).toBe("ORS 192.660(2)(f)");
-    expect(
-      findClosedAuthority("under ORS 192.660 (2)(f) and (2)(h). NOTICE"),
-    ).toBe("ORS 192.660(2)(f) and (2)(h)");
-    expect(findClosedAuthority("Call to Order")).toBeUndefined();
   });
 });
 

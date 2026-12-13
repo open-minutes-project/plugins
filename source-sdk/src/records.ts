@@ -64,8 +64,9 @@ export const agendaItem = z
     /** Part of a closed (executive) session. */
     closed: z.boolean().optional(),
     /**
-     * Legal authority cited for a closed part of a meeting, e.g.
-     * `ORS 192.660(2)(e)`, when the meeting as a whole is open.
+     * The words citing the legal authority for a closed part of a meeting,
+     * as written (see `findCitationText`), when the meeting as a whole is
+     * open.
      */
     closedAuthority: z.string().trim().min(1).optional(),
     matter: matter.optional(),
@@ -186,7 +187,11 @@ export const meeting = z
     location: z.string().trim().min(1).optional(),
     /** The whole meeting is a closed (executive) session. */
     closed: z.boolean(),
-    /** Legal authority cited for a closed session, e.g. `ORS 192.660(2)(e)`. */
+    /**
+     * The words citing the legal authority for a closed session, as written,
+     * e.g. "Convened under ORS 192.660 (2)(f)". The host reads the statutes
+     * in the meeting's state style (`@pma/legal`) and keeps the rest as text.
+     */
     closedAuthority: z.string().trim().min(1).optional(),
     /** The page a person would open to see this meeting at the source. */
     sourceUrl: httpUrl,
