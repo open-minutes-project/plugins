@@ -46,7 +46,7 @@ export interface MeetingDocuments {
 /**
  * The recording and its transcript as artifacts. Zoom's share page plays a
  * WebVTT audio transcript beside the video; it has no URL of its own, so
- * it's fetched through the share page when the recording is archived (#45).
+ * it's fetched through the share page when the recording is archived.
  *
  * @param rec The recording link.
  * @param sequence Its position among the meeting's recordings.

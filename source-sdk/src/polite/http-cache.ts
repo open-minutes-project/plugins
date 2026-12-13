@@ -27,7 +27,7 @@ export interface CachedResponse {
 }
 
 /** Largest body worth caching, in characters. */
-export const maxCachedBodyLength = 1_000_000;
+const maxCachedBodyLength = 1_000_000;
 
 /** How long the store keeps an entry, in seconds (30 days). */
 export const cacheEntryTtlSeconds = 30 * 24 * 60 * 60;

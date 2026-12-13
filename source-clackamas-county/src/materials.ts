@@ -91,11 +91,7 @@ export function panelColumn(
  * @param url The resolved link.
  * @returns The artifact.
  */
-export function linkArtifact(
-  type: ArtifactType,
-  title: string,
-  url: URL,
-): Artifact {
+function linkArtifact(type: ArtifactType, title: string, url: URL): Artifact {
   const youTube = parseYouTube(url);
   const isVideo = type === "video" || youTube !== undefined;
   return {

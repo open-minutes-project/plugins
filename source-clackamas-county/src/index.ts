@@ -1,7 +1,7 @@
 /**
  * Clackamas County source plugin: reads meetings from the county's Drupal
  * site, `www.clackamas.us/meetings/…`. Findings behind it are in
- * LOCAL_BODIES.md ("Clackamas County"); README.md lists the sources to
+ * docs/research/initial-bodies.md ("Clackamas County"); README.md lists the sources to
  * configure.
  *
  * One source reads one listing (Board business meetings, policy sessions, C4,

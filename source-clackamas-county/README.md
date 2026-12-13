@@ -2,8 +2,10 @@
 
 Reads Clackamas County meetings from the county's Drupal site,
 `www.clackamas.us/meetings/…`. What the site looks like and why the plugin reads
-it this way is in [LOCAL_BODIES.md](../../LOCAL_BODIES.md#clackamas-county); the
-plugin interface is in the [SDK README](../../packages/source-sdk/README.md).
+it this way is in
+[docs/research/initial-bodies.md](../../docs/research/initial-bodies.md#clackamas-county);
+the plugin interface is in the
+[SDK README](../../packages/source-sdk/README.md).
 
 - [`src/index.ts`](src/index.ts): the plugin. One source reads one listing and
   pages back through it (newest first, `?page=N`) until it passes the requested

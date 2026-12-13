@@ -60,7 +60,7 @@ export function scheme(config: BoardBookConfig, kind: string): string {
  * @param unit Committee number, or null for the board.
  * @returns The body code.
  */
-export function unitBody(config: BoardBookConfig, unit: string | null): string {
+function unitBody(config: BoardBookConfig, unit: string | null): string {
   const org = String(config.organization);
   return unit === null ? org : `${org}:unit:${unit}`;
 }

@@ -44,7 +44,7 @@ export interface PageInput {
 export type ParsedPage = Omit<Meeting, "ref">;
 
 /** A page the parser can't read: the site's markup changed. */
-export class PageFormatError extends Error {
+class PageFormatError extends Error {
   /**
    * @param url The page.
    * @param what What was missing.

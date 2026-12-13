@@ -13,7 +13,7 @@ export const PLUGIN_ID = "clackamas-county";
  * Codes for the joint bodies, in the order meetings list them. Acronyms match
  * case-sensitively, so a person named Wes isn't a sewer district.
  */
-export const jointBodies = [
+const jointBodies = [
   {
     code: "housing-authority",
     patterns: [/\bhousing authority\b/iu, /\bHACC\b/u],

@@ -80,7 +80,7 @@ function parseTime(text: string): string | undefined {
 }
 
 /** Thrown when a listing page has no meeting list: the markup changed. */
-export class ListingFormatError extends Error {
+class ListingFormatError extends Error {
   /** @param url The listing page. */
   constructor(url: string) {
     super(`${url}: no meeting list found`);
