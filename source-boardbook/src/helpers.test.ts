@@ -2,9 +2,9 @@ import { describe, expect, test } from "vitest";
 
 import { splitItemText } from "./agenda.ts";
 import { bodiesFor, configSchema } from "./config.ts";
+import { parseBodies } from "./listing.ts";
 import { formatRef, parseRef } from "./ref.ts";
 import { parseHeading } from "./text.ts";
-import { dateInTitle, matchVideo, type FeedVideo } from "./youtube.ts";
 
 describe("parseHeading", () => {
   test("reads a 12-hour time", () => {
@@ -65,98 +65,36 @@ describe("splitItemText", () => {
 });
 
 describe("bodiesFor", () => {
-  const config = configSchema.parse({
-    organization: 1564,
-    bodyRules: [{ titleIncludes: "budget committee", bodies: ["budget"] }],
-  });
+  const config = configSchema.parse({ organization: 1564 });
 
-  test("defaults to the board or the committee", () => {
-    expect(bodiesFor(config, "North Clackamas School Board", null)).toEqual([
+  test("is the board or the committee", () => {
+    expect(bodiesFor(config, null)).toEqual([
       { scheme: "boardbook:body", value: "1564" },
     ]);
-    expect(bodiesFor(config, "Ad Hoc", "4986")).toEqual([
+    expect(bodiesFor(config, "4986")).toEqual([
       { scheme: "boardbook:body", value: "1564:unit:4986" },
     ]);
   });
-
-  test("applies title rules, ignoring case", () => {
-    expect(bodiesFor(config, "NCSD Budget Committee Meeting", null)).toEqual([
-      { scheme: "boardbook:body", value: "budget" },
-    ]);
-  });
 });
 
-/**
- * A feed entry for tests.
- *
- * @param id Video ID.
- * @param title Title.
- * @param published Publication instant.
- * @returns The entry.
- */
-function video(id: string, title: string, published: string): FeedVideo {
-  return { id, title, published };
-}
-
-const meeting = { date: "2026-12-10", start: "2026-12-11T01:30:00.000Z" };
-
-describe("YouTube titles", () => {
-  test("reads dates from titles", () => {
-    expect(dateInTitle("Board Meeting November 19, 2026")).toBe("2026-11-19");
-    expect(dateInTitle("Board Meeting")).toBeUndefined();
-  });
-});
-
-describe("YouTube matching", () => {
-  test("prefers a title with the meeting's date", () => {
-    const videos = [
-      video("undated0000", "Board Meeting", "2026-12-11T18:00:00+00:00"),
-      video(
-        "dated000000",
-        "Board Meeting December 10, 2026",
-        "2026-12-14T00:00:00+00:00",
-      ),
-    ];
-    expect(matchVideo(videos, meeting, "Board Meeting")?.id).toBe(
-      "dated000000",
-    );
-  });
-
-  test("takes an undated upload only within three days after the start", () => {
-    const soon = video(
-      "soon0000000",
-      "Board Meeting",
-      "2026-12-11T18:00:00+00:00",
-    );
-    const late = video(
-      "late0000000",
-      "Board Meeting",
-      "2026-12-15T00:00:00+00:00",
-    );
-    const before = video(
-      "before00000",
-      "Board Meeting",
-      "2026-12-10T00:00:00+00:00",
-    );
-    expect(matchVideo([late, soon], meeting, "Board Meeting")?.id).toBe(
-      "soon0000000",
-    );
+describe("parseBodies", () => {
+  test("reads the board and its committees", () => {
+    const html = `<h1>North Clackamas School District Public View</h1>
+      <select id='displayMeetingForUnit'>
+        <option value='' selected=selected>[All Committees]
+        <option value='4986' >Ad Hoc Committee
+      </select>`;
     expect(
-      matchVideo([late, before], meeting, "Board Meeting"),
-    ).toBeUndefined();
-  });
-});
-
-describe("YouTube non-matches", () => {
-  test("ignores other uploads and other dates", () => {
-    const videos = [
-      video("other000000", "Zero The Hero", "2026-12-11T18:00:00+00:00"),
-      video(
-        "nov19000000",
-        "Board Meeting November 19, 2026",
-        "2026-12-11T18:00:00+00:00",
-      ),
-    ];
-    expect(matchVideo(videos, meeting, "board meeting")).toBeUndefined();
+      parseBodies(html, configSchema.parse({ organization: 1564 })),
+    ).toEqual([
+      {
+        identifier: { scheme: "boardbook:body", value: "1564" },
+        name: "North Clackamas School District",
+      },
+      {
+        identifier: { scheme: "boardbook:body", value: "1564:unit:4986" },
+        name: "Ad Hoc Committee",
+      },
+    ]);
   });
 });

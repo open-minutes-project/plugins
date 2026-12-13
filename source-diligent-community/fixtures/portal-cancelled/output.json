@@ -2,6 +2,12 @@
   "listing": {
     "meetings": [
       {
+        "bodies": [
+          {
+            "scheme": "diligent-community:meeting-type",
+            "value": "30"
+          }
+        ],
         "ref": "meeting:207",
         "start": "2026-03-20T00:30:00.000Z",
         "status": "cancelled",

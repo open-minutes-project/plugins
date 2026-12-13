@@ -30,21 +30,32 @@ import {
   LIBRARY_REF,
   listLibraryMeetings,
 } from "./library.ts";
-import { getPortalMeeting, listPortalMeetings, MEETING_REF } from "./portal.ts";
+import {
+  getPortalMeeting,
+  listPortalBodies,
+  listPortalMeetings,
+  MEETING_REF,
+} from "./portal.ts";
 
 export { PLUGIN_ID } from "./config.ts";
 export type { DiligentConfig } from "./config.ts";
 
+// cspell:ignore diligentoneplatform icompasscanada
+/** Hosts of Diligent Community (and earlier iCompass) public portals. */
+const portalHost =
+  /^[\w-]+\.community\.(?:highbond|diligentoneplatform)\.com$|^[\w-]+\.icompasscanada\.com$/iu;
+
 /** The Diligent Community plugin. */
 export default definePlugin<DiligentConfig>({
   id: PLUGIN_ID,
-  version: "2.0.0",
+  version: "2.1.0",
   configSchema,
   tenant: tenantOf,
 
   async listMeetings(ctx, range) {
     const results: ListMeetingsResult[] = [];
-    if (ctx.config.meetingTypes !== undefined) {
+    // A source that sets only library folders reads only the library.
+    if (ctx.config.meetingTypes !== undefined || !ctx.config.library) {
       results.push(await listPortalMeetings(ctx, range));
     }
     if (ctx.config.library !== undefined) {
@@ -54,6 +65,13 @@ export default definePlugin<DiligentConfig>({
     ctx.log.info("listed meetings", { count: meetings.length });
     return { meetings, raw: results.flatMap((r) => r.raw) };
   },
+
+  detect(url) {
+    const { origin, hostname } = new URL(url);
+    return portalHost.test(hostname) ? { baseUrl: origin } : undefined;
+  },
+
+  listBodies: listPortalBodies,
 
   getMeeting(ctx, ref) {
     if (ref.startsWith(MEETING_REF)) {

@@ -11,9 +11,6 @@
   "invalidConfigs": [
     {},
     {
-      "baseUrl": "https://happyvalleyor.community.highbond.com"
-    },
-    {
       "baseUrl": "https://happyvalleyor.community.highbond.com/",
       "meetingTypes": [
         22

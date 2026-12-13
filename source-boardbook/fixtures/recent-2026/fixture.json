@@ -1,18 +1,7 @@
 {
-  "description": "NCSD, mid-October to December 2026: regular meetings with and without minutes, two executive sessions, a budget committee meeting routed by title, and recordings matched from the YouTube feed by dated and undated titles",
+  "description": "NCSD, mid-October to December 2026: regular meetings with and without minutes, two executive sessions, and a budget committee meeting the board files under itself",
   "config": {
-    "organization": 1564,
-    "bodyRules": [
-      {
-        "titleIncludes": "Budget Committee",
-        "bodies": [
-          "budget-committee"
-        ]
-      }
-    ],
-    "youtube": {
-      "channelId": "UCzbqv6ZzSAwdI9zaydC1NuQ"
-    }
+    "organization": 1564
   },
   "invalidConfigs": [
     {},
@@ -22,12 +11,6 @@
     {
       "organization": 1564,
       "baseUrl": "https://meetings.boardbook.org/"
-    },
-    {
-      "organization": 1564,
-      "youtube": {
-        "channelId": "not-a-channel"
-      }
     }
   ],
   "now": "2026-12-12T20:00:00Z",
@@ -123,10 +106,6 @@
     "https://meetings.boardbook.org/Public/Organization/1564": {
       "file": "responses/organization-1564.html",
       "mediaType": "text/html; charset=utf-8"
-    },
-    "https://www.youtube.com/feeds/videos.xml?channel_id=UCzbqv6ZzSAwdI9zaydC1NuQ": {
-      "file": "responses/youtube-feed.xml",
-      "mediaType": "text/xml; charset=UTF-8"
     }
   }
 }

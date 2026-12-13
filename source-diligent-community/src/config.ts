@@ -52,28 +52,22 @@ const libraryFolder = z.strictObject({
 });
 
 /** Per-source settings an admin enters. */
-export const configSchema = z
-  .strictObject({
-    /** The portal's origin, e.g. `https://happyvalleyor.community.highbond.com`. */
-    baseUrl: httpUrl.refine((u) => !u.endsWith("/"), {
-      message: "no trailing slash",
-    }),
-    /** Zone of the portal's local times. */
-    timeZone: timeZone.default("America/Los_Angeles"),
-    /**
-     * Portal meetings: the meeting type IDs (one per body) to import. Leave
-     * out to read only the Document Library.
-     */
-    meetingTypes: z.array(z.int().positive()).min(1).optional(),
-    /**
-     * Document Library: the folders of flat PDFs to turn into meetings. Leave
-     * out to read only portal meetings.
-     */
-    library: z.array(libraryFolder).min(1).optional(),
-  })
-  .refine((c) => c.meetingTypes !== undefined || c.library !== undefined, {
-    message: "set meetingTypes, library, or both",
-  });
+export const configSchema = z.strictObject({
+  /** The portal's origin, e.g. `https://happyvalleyor.community.highbond.com`. */
+  baseUrl: httpUrl.refine((u) => !u.endsWith("/"), {
+    message: "no trailing slash",
+  }),
+  /** Zone of the portal's local times. */
+  timeZone: timeZone.default("America/Los_Angeles"),
+  /**
+   * Portal meetings: the meeting type IDs (one per body) to list. Leave out
+   * to list every type; the source's body mappings then decide which
+   * bodies' meetings are imported.
+   */
+  meetingTypes: z.array(z.int().positive()).min(1).optional(),
+  /** Document Library: the folders of flat PDFs to turn into meetings. */
+  library: z.array(libraryFolder).min(1).optional(),
+});
 
 /** Parsed settings. */
 export type DiligentConfig = z.infer<typeof configSchema>;

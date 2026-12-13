@@ -2,9 +2,10 @@
  * Parser for BoardBook's organization page, `/Public/Organization/{org}`:
  * every meeting the organization has published, newest first.
  */
-import { z } from "@pma/source-sdk";
+import { z, type BodyListing } from "@pma/source-sdk";
 import { parse, type HTMLElement } from "node-html-parser";
 
+import { bodiesFor, type BoardBookConfig } from "./config.ts";
 import { parseHeading, tidy, type MeetingHeading } from "./text.ts";
 
 /** One row of the organization's meeting listing. */
@@ -101,4 +102,32 @@ export function parseListing(html: string): {
     );
   }
   return { rows, skipped };
+}
+
+/**
+ * The organization's bodies from its page: the board, named by the page's
+ * heading, and each committee in the committee filter.
+ *
+ * @param html The organization page.
+ * @param config Settings.
+ * @returns The board first, then committees.
+ */
+export function parseBodies(
+  html: string,
+  config: BoardBookConfig,
+): BodyListing[] {
+  const root = parse(html);
+  const heading = tidy(root.querySelector("h1")?.text ?? "");
+  const board = heading.replace(/\s+Public View$/u, "") || "Board";
+  const units = root
+    .querySelectorAll("#displayMeetingForUnit option")
+    .map((o) => ({ id: o.getAttribute("value") ?? "", name: tidy(o.text) }))
+    .filter((u) => /^\d+$/u.test(u.id));
+  return [
+    { identifier: bodiesFor(config, null)[0]!, name: board },
+    ...units.map((u) => ({
+      identifier: bodiesFor(config, u.id)[0]!,
+      name: u.name,
+    })),
+  ];
 }

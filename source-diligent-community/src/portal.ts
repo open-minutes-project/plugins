@@ -6,6 +6,7 @@ import {
   fetchJson,
   z,
   zonedToUtc,
+  type BodyListing,
   type DateRange,
   type GetMeetingResult,
   type ListMeetingsResult,
@@ -26,6 +27,7 @@ const apiListing = z.array(
   z.object({
     Id: z.int(),
     MeetingTypeId: z.int(),
+    MeetingTypeName: z.string().optional(),
     MeetingDate: z.iso.date(),
     MeetingDateTime: z.string().regex(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/u),
     Name: z.string().min(1),
@@ -89,6 +91,33 @@ function localStart(data: z.infer<typeof apiMeetingData>): string {
 }
 
 /**
+ * The portal's bodies: each meeting type with a meeting in the two years
+ * before `now` or the year after. (The portal has no list of types.)
+ *
+ * @param ctx Plugin context.
+ * @returns One listing per meeting type, by name.
+ */
+export async function listPortalBodies(
+  ctx: PluginContext<DiligentConfig>,
+): Promise<BodyListing[]> {
+  const now = ctx.now().getTime();
+  const day = (offset: number): string =>
+    new Date(now + offset * 86_400_000).toISOString().slice(0, 10);
+  const url = `${ctx.config.baseUrl}/Services/MeetingsService.svc/meetings?from=${day(-730)}&to=${day(365)}&loadall=true`;
+  const { data } = await fetchJson(ctx, url);
+  const names = new Map<number, string>();
+  for (const m of apiListing.parse(data)) {
+    names.set(
+      m.MeetingTypeId,
+      m.MeetingTypeName ?? `Meeting type ${m.MeetingTypeId}`,
+    );
+  }
+  return [...names]
+    .map(([id, name]) => ({ identifier: meetingTypeBody(id), name }))
+    .toSorted((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
  * Lists portal meetings of the configured meeting types.
  *
  * @param ctx Plugin context.
@@ -99,14 +128,14 @@ export async function listPortalMeetings(
   ctx: PluginContext<DiligentConfig>,
   range: DateRange,
 ): Promise<ListMeetingsResult> {
-  const { baseUrl, meetingTypes = [], timeZone } = ctx.config;
+  const { baseUrl, meetingTypes, timeZone } = ctx.config;
   const url = `${baseUrl}/Services/MeetingsService.svc/meetings?from=${range.from}&to=${range.to}&loadall=true`;
   const { data, raw } = await fetchJson(ctx, url);
   const meetings = apiListing
     .parse(data)
     .filter(
       (m) =>
-        meetingTypes.includes(m.MeetingTypeId) &&
+        (meetingTypes?.includes(m.MeetingTypeId) ?? true) &&
         m.MeetingDate >= range.from &&
         m.MeetingDate <= range.to,
     )
@@ -116,6 +145,7 @@ export async function listPortalMeetings(
         ref: `${MEETING_REF}${m.Id}`,
         title: m.Name.replace(cancelledPrefix, ""),
         start: zonedToUtc(m.MeetingDateTime.replace(" ", "T"), timeZone),
+        bodies: [meetingTypeBody(m.MeetingTypeId)],
       };
       // Only cancellation shows in the listing; getMeeting decides "held".
       if (cancelledPrefix.test(m.Name)) {

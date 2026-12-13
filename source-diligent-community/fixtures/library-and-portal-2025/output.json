@@ -2,11 +2,23 @@
   "listing": {
     "meetings": [
       {
+        "bodies": [
+          {
+            "scheme": "diligent-community:meeting-type",
+            "value": "22"
+          }
+        ],
         "ref": "meeting:190",
         "start": "2025-08-20T01:00:00.000Z",
         "title": "City Council - Aug 19 2025"
       },
       {
+        "bodies": [
+          {
+            "scheme": "diligent-community:meeting-type",
+            "value": "50"
+          }
+        ],
         "ref": "meeting:219",
         "start": "2025-08-27T01:00:00.000Z",
         "title": "Planning Commission - Aug 26 2025"

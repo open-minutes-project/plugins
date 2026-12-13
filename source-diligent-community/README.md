@@ -87,12 +87,18 @@ the same body maps the same way from both paths.
 
 ## Settings
 
-| Key            | What                                                                 |
-| -------------- | -------------------------------------------------------------------- |
-| `baseUrl`      | The portal's origin, without a trailing slash                        |
-| `timeZone`     | Zone of the portal's local times (default `America/Los_Angeles`)     |
-| `meetingTypes` | Portal meeting type IDs to import; leave out to skip portal meetings |
-| `library`      | Document Library folders to import; leave out to skip the library    |
+| Key            | What                                                              |
+| -------------- | ----------------------------------------------------------------- |
+| `baseUrl`      | The portal's origin, without a trailing slash                     |
+| `timeZone`     | Zone of the portal's local times (default `America/Los_Angeles`)  |
+| `meetingTypes` | Portal meeting type IDs to list; leave out to list every type     |
+| `library`      | Document Library folders to import; leave out to skip the library |
+
+A source that sets only `library` reads only the library. Otherwise portal
+listings carry each meeting's type as its body, so the host skips types the
+source doesn't map without reading them: `meetingTypes` is only a narrower
+listing. Pasting a portal URL into "Add a government" fills in `baseUrl`
+(`detect`), and `listBodies` names each meeting type seen in the last two years.
 
 Each `library` entry:
 

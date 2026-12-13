@@ -13,30 +13,24 @@ conformance kit.
 
 ## Settings
 
-| Key            | What                                                                                               |
-| -------------- | -------------------------------------------------------------------------------------------------- |
-| `organization` | BoardBook organization number, from `/Public/Organization/{org}`                                   |
-| `baseUrl`      | BoardBook's host (default `https://meetings.boardbook.org`)                                        |
-| `timeZone`     | Zone of the organization's local times (default Pacific)                                           |
-| `bodyRules`    | Optional. `[{ titleIncludes, bodies }]`: routes meetings whose title contains the text, first wins |
-| `youtube`      | Optional. `{ channelId, titleIncludes?, lookbackDays? }`: match recordings on a YouTube channel    |
+| Key            | What                                                             |
+| -------------- | ---------------------------------------------------------------- |
+| `organization` | BoardBook organization number, from `/Public/Organization/{org}` |
+| `baseUrl`      | BoardBook's host (default `https://meetings.boardbook.org`)      |
+| `timeZone`     | Zone of the organization's local times (default Pacific)         |
 
-NCSD's source:
+NCSD's source is `{ "organization": 1564 }`. Pasting an organization page's URL
+into the admin's "Add a government" flow fills it in (`detect`), and
+`listBodies` reads the board and committees from the same page.
 
-```json
-{
-  "organization": 1564,
-  "bodyRules": [
-    { "titleIncludes": "Budget Committee", "bodies": ["budget-committee"] }
-  ],
-  "youtube": { "channelId": "UCzbqv6ZzSAwdI9zaydC1NuQ" }
-}
-```
+Version 3 dropped `bodyRules` and `youtube`: routing meetings by title and
+matching recordings on a YouTube channel are host features for every plugin (the
+source's title rules and each body's recording channels).
 
 ## What it reads
 
 For `listMeetings`, one request: the organization page, which lists every
-meeting back to 2015 (about 750 KB for NCSD). For `getMeeting`, up to five:
+meeting back to 2015 (about 750 KB for NCSD). For `getMeeting`, up to four:
 
 | Page                                                 | Gives                                                                |
 | ---------------------------------------------------- | -------------------------------------------------------------------- |
@@ -44,7 +38,6 @@ meeting back to 2015 (about 750 KB for NCSD). For `getMeeting`, up to five:
 | `/Meeting/Supplementals/{org}?meeting={id}`          | "Extras": translated agendas and handouts                            |
 | `/Documents/CustomMinutesForMeeting/{org}?meeting=…` | Minutes uploaded as a file (redirects away when there are none)      |
 | `/Public/Minutes/{org}?meeting={id}`                 | Minutes written in BoardBook, only asked when there's no file        |
-| The YouTube channel's Atom feed                      | The recording, for recent open meetings when `youtube` is set        |
 
 The minutes pages are fetched with `redirect: "manual"`: a redirect means "no
 minutes", so the plugin never follows it to the 750 KB listing.
@@ -56,11 +49,11 @@ minutes", so the plugin never follows it to the 750 KB listing.
   identifier (`boardbook:meeting`) is always the bare ID, so a ref that gains
   `&cancelled` still finds the same meeting.
 - **Bodies** (`boardbook:body`) are the organization number for the board and
-  `{org}:unit:{n}` for a committee, unless a `bodyRules` entry matches the
-  title. NCSD files budget committee meetings under the board, hence the rule.
-  Joint sessions with other governments (e.g. "Happy Valley City Council Joint
-  Session with …") are tagged with the board only; the other body isn't on
-  BoardBook.
+  `{org}:unit:{n}` for a committee; listings carry them too, so the host skips
+  unmapped committees without reading their meetings. NCSD files budget
+  committee meetings under the board; the source's title rule routes them. Joint
+  sessions with other governments (e.g. "Happy Valley City Council Joint Session
+  with …") are tagged with the board only; the other body isn't on BoardBook.
 - **Agenda items** keep BoardBook's item ID as key and identifier. A leading
   time ("6:50") goes to `extras.time`, a leading number or letter ("3.", "B.")
   to `order`, and the parent item to `extras.parentKey`. Items with no text are
@@ -76,25 +69,18 @@ minutes", so the plugin never follows it to the 750 KB listing.
     agenda.
   - `attachment`: item attachments and Extras, as `/Documents/DownloadPDF/…`,
     which serves Word files converted to PDF too.
-  - `video`: the matched YouTube upload.
-- **Status** is `cancelled` from the listing, `held` once minutes or a recording
-  exist, and `scheduled` otherwise.
+- **Status** is `cancelled` from the listing, `held` once minutes exist, and
+  `scheduled` otherwise. The host's recordings step also marks a meeting `held`
+  when it finds the recording.
 - **Executive sessions** are their own meetings titled "… Executive Session".
   They're `closed`, with `closedAuthority` read from the agenda ("Convened under
-  Oregon Laws ORS 192.660 (2)(f)" → `ORS 192.660(2)(f)`), and get no video.
+  Oregon Laws ORS 192.660 (2)(f)"), the citing words as written.
 
 ### Recordings
 
-BoardBook links only to the district's channel, not to each video. The plugin
-reads the channel's public feed (the 15 newest uploads) and picks the upload
-whose title contains `titleIncludes` (default "Board Meeting") and names the
-meeting's date ("Board Meeting November 19, 2026"). Failing that, it takes an
-undated "Board Meeting" published within three days after the meeting started:
-NCSD's December 10, 2026 upload is titled just "Board Meeting".
-
-Only meetings from the last `lookbackDays` (default 60) are checked, since older
-uploads have left the feed. Recordings from 2020 to mid-2026 can be backfilled
-from DistrictView (CC0) or the YouTube Data API; that's not part of this plugin.
+BoardBook links only to the district's channel, not to each video. The host
+matches uploads on a body's recording channel to its meetings (see
+`workers/ingest/src/recordings.ts`); NCSD's board has its channel set there.
 
 ## Fixtures
 
@@ -109,7 +95,7 @@ node plugins/source-boardbook/scripts/record-fixture.ts plugins/source-boardbook
 The listing in each fixture was then trimmed to the rows of the years it covers.
 
 - `recent-2026`: six meetings with and without minutes, two executive sessions,
-  a budget committee meeting, and dated and undated recordings.
+  and a budget committee meeting the board files under itself.
 - `committee-2022`: an Ad Hoc Committee meeting cancelled in the listing, and
   board meetings with uploaded minutes.
 - `early-2015`: the first meeting, with minutes generated by BoardBook.

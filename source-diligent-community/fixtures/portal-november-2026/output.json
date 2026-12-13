@@ -2,16 +2,34 @@
   "listing": {
     "meetings": [
       {
+        "bodies": [
+          {
+            "scheme": "diligent-community:meeting-type",
+            "value": "22"
+          }
+        ],
         "ref": "meeting:320",
         "start": "2026-11-04T02:00:00.000Z",
         "title": "City Council - Nov 03 2026"
       },
       {
+        "bodies": [
+          {
+            "scheme": "diligent-community:meeting-type",
+            "value": "50"
+          }
+        ],
         "ref": "meeting:331",
         "start": "2026-11-11T02:00:00.000Z",
         "title": "Planning Commission - Nov 10 2026"
       },
       {
+        "bodies": [
+          {
+            "scheme": "diligent-community:meeting-type",
+            "value": "22"
+          }
+        ],
         "ref": "meeting:321",
         "start": "2026-11-18T02:00:00.000Z",
         "title": "City Council - Nov 17 2026"

@@ -2,6 +2,12 @@
   "listing": {
     "meetings": [
       {
+        "bodies": [
+          {
+            "scheme": "diligent-community:meeting-type",
+            "value": "22"
+          }
+        ],
         "ref": "meeting:257",
         "start": "2025-11-05T02:00:00.000Z",
         "title": "City Council - Nov 04 2025"

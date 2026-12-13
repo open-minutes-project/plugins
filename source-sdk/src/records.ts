@@ -161,6 +161,8 @@ export const meetingListing = z.strictObject({
   title: z.string().trim().min(1).optional(),
   start: utcInstant.optional(),
   status: meetingStatus.optional(),
+  /** Bodies convened, if listed: the host skips unmapped ones unread. */
+  bodies: z.array(externalIdentifier).min(1).optional(),
 });
 export type MeetingListing = z.infer<typeof meetingListing>;
 

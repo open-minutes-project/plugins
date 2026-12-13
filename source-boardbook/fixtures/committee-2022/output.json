@@ -2,17 +2,35 @@
   "listing": {
     "meetings": [
       {
+        "bodies": [
+          {
+            "scheme": "boardbook:body",
+            "value": "1564:unit:4986"
+          }
+        ],
         "ref": "544133?unit=4986&cancelled",
         "start": "2022-08-30T00:00:00.000Z",
         "status": "cancelled",
         "title": "North Clackamas School Board"
       },
       {
+        "bodies": [
+          {
+            "scheme": "boardbook:body",
+            "value": "1564"
+          }
+        ],
         "ref": "544145",
         "start": "2022-08-26T00:45:00.000Z",
         "title": "North Clackamas School Board Governance"
       },
       {
+        "bodies": [
+          {
+            "scheme": "boardbook:body",
+            "value": "1564"
+          }
+        ],
         "ref": "542165",
         "start": "2022-08-12T01:30:00.000Z",
         "title": "North Clackamas School Board"

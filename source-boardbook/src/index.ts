@@ -4,8 +4,8 @@
  * `meetings.boardbook.org/Public/Organization/{org}`. It has no API or feed, so
  * this reads the server-rendered pages. Read README.md alongside it.
  *
- * Optionally, it also matches each meeting to its recording on a YouTube
- * channel, since BoardBook links only to the channel.
+ * BoardBook links recordings only to a channel, so recordings come from the
+ * host's per-body recording channels, not from here.
  */
 import {
   definePlugin,
@@ -31,11 +31,10 @@ import {
   type BoardBookConfig,
   type Ctx,
 } from "./config.ts";
-import { parseListing } from "./listing.ts";
+import { parseBodies, parseListing } from "./listing.ts";
 import { findMinutes } from "./minutes.ts";
 import { parseAgenda, parseExtras } from "./pages.ts";
 import { formatRef, parseRef } from "./ref.ts";
-import { findRecording } from "./youtube.ts";
 
 export { PLUGIN_ID, type BoardBookConfig } from "./config.ts";
 
@@ -187,7 +186,7 @@ function statusOf(
 /** The BoardBook plugin. */
 export default definePlugin<BoardBookConfig>({
   id: PLUGIN_ID,
-  version: "2.0.0",
+  version: "3.0.0",
   configSchema,
   tenant: tenantOf,
 
@@ -208,6 +207,7 @@ export default definePlugin<BoardBookConfig>({
           ref: formatRef(row),
           title: row.title,
           start: zonedToUtc(`${row.date}T${row.time}`, config.timeZone),
+          bodies: bodiesFor(config, row.unit),
         };
         if (row.cancelled) {
           listing.status = "cancelled";
@@ -221,22 +221,34 @@ export default definePlugin<BoardBookConfig>({
     return { meetings, raw: [raw] };
   },
 
+  detect(pageUrl) {
+    const { origin, hostname, pathname } = new URL(pageUrl);
+    const org = /^\/Public\/Organization\/(\d+)/iu.exec(pathname)?.[1];
+    if (hostname.toLowerCase() !== "meetings.boardbook.org" || !org) {
+      return;
+    }
+    return { organization: Number(org), baseUrl: origin };
+  },
+
+  async listBodies(ctx) {
+    const { text } = await fetchText(
+      ctx,
+      url(ctx.config, "/Public/Organization/{org}"),
+    );
+    return parseBodies(text, ctx.config);
+  },
+
   async getMeeting(ctx, ref) {
     const { config } = ctx;
     const { id, unit, cancelled } = parseRef(ref);
     const agenda = await readAgenda(ctx, id);
     const extras = await readExtras(ctx, id);
     const minutes = await findMinutes(ctx, id);
-    // Executive sessions aren't streamed.
-    const recording = agenda.closed
-      ? { raw: [] }
-      : await findRecording(ctx, { date: agenda.date, start: agenda.start });
 
     const [agendaArtifact, ...agendaRest] = agenda.artifacts;
     const artifacts: Artifact[] = [
       agendaArtifact,
       ...(minutes.artifact === undefined ? [] : [minutes.artifact]),
-      ...(recording.artifact === undefined ? [] : [recording.artifact]),
       ...agendaRest,
       ...extras.artifacts,
     ];
@@ -245,9 +257,9 @@ export default definePlugin<BoardBookConfig>({
       meeting: {
         ref,
         identifiers: [{ scheme: scheme(config, "meeting"), value: id }],
-        bodies: bodiesFor(config, agenda.title, unit),
+        bodies: bodiesFor(config, unit),
         title: agenda.title,
-        status: statusOf(cancelled, [minutes.artifact, recording.artifact]),
+        status: statusOf(cancelled, [minutes.artifact]),
         start: agenda.start,
         timeZone: config.timeZone,
         closed: agenda.closed,
@@ -258,7 +270,7 @@ export default definePlugin<BoardBookConfig>({
         agendaItems: agenda.agendaItems,
         artifacts,
       },
-      raw: [agenda.raw, extras.raw, ...minutes.raw, ...recording.raw],
+      raw: [agenda.raw, extras.raw, ...minutes.raw],
     };
   },
 });
