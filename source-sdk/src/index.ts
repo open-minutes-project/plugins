@@ -11,5 +11,6 @@ export * from "./plugin.ts";
 export * from "./polite/index.ts";
 export * from "./primitives.ts";
 export * from "./records.ts";
+export * from "./sandbox.ts";
 export * from "./time.ts";
 export * from "./validate.ts";

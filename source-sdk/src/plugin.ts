@@ -3,7 +3,7 @@
  */
 import type { z } from "zod";
 
-import type { DateRange } from "./primitives.ts";
+import type { DateRange, ExternalIdentifier } from "./primitives.ts";
 import type { GetMeetingResult, ListMeetingsResult } from "./records.ts";
 
 /** The `fetch` the host provides: rate-limited, robots-aware, identified. */
@@ -52,6 +52,14 @@ export interface PluginContext<Config> {
   now(): Date;
 }
 
+/** One body or committee as the platform lists it. */
+export interface BodyListing {
+  /** The identifier the plugin's meetings use for this body. */
+  identifier: ExternalIdentifier;
+  /** The body's name on the platform. */
+  name: string;
+}
+
 /**
  * A source plugin: reads one platform or website and returns normalized
  * records. See packages/source-sdk/README.md.
@@ -79,6 +87,17 @@ export interface SourcePlugin<Config = unknown> {
     ctx: PluginContext<Config>,
     ref: string,
   ): Promise<GetMeetingResult>;
+  /**
+   * Recognizes a URL an admin pasted, such as a meetings portal's home page,
+   * and returns settings for it (any the admin must still add may be left
+   * out). Undefined when the URL isn't this platform's. Must not fetch.
+   */
+  detect?(url: string): Record<string, unknown> | undefined;
+  /**
+   * The platform's own list of bodies or committees, so an admin picks which
+   * to track instead of typing codes.
+   */
+  listBodies?(ctx: PluginContext<Config>): Promise<BodyListing[]>;
 }
 
 const pluginIdPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
