@@ -114,3 +114,22 @@ describe("rate limits", () => {
     expect(slow[1]! - slow[0]!).toBe(30_000);
   });
 });
+
+describe("robots.txt, public records", () => {
+  test("public-records mode fetches disallowed paths anyway, and reports them", async () => {
+    const net = testNetwork({
+      [robotsUrl]: reply("User-agent: *\nDisallow: /rec/\nCrawl-delay: 5"),
+      [`${site}/rec/1`]: reply("recording"),
+    });
+    const overridden: string[] = [];
+    const fetch = createPoliteFetch({
+      fetch: net.fetch,
+      clock: net.clock,
+      robots: "public-records",
+      onRobotsOverride: (url) => overridden.push(url.href),
+    });
+    expect(await (await fetch(`${site}/rec/1`)).text()).toBe("recording");
+    expect(overridden).toEqual([`${site}/rec/1`]);
+    expect(net.seen.at(-1)?.headers.get("user-agent")).toBe(defaultUserAgent);
+  });
+});

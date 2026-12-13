@@ -210,7 +210,11 @@ const fetch = createPoliteFetch({ store: responseCache });
   naming `OpenMinutesBot` win over `*`; the longest rule wins. A 4xx for
   robots.txt allows everything; a 5xx, 429 or network error forbids everything.
   A refused URL throws `RobotsDisallowedError`, so the run logs it rather than
-  importing a gap silently.
+  importing a gap silently. The ingest Worker runs in `robots: "public-records"`
+  mode instead (ADR 0010): meeting records are fetched even where robots.txt
+  disallows them, still identified and rate-limited, and each override is
+  logged. Plugins don't choose the mode, and must only request meeting records
+  and the listings that lead to them.
 - **Rate-limits per host**: requests to one host start at least 1 second apart,
   or the site's `Crawl-delay` (capped at 30 seconds). The limits live in memory,
   so they space requests within one invocation; run one import per source at a

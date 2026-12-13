@@ -44,6 +44,9 @@ export interface PoliteFetchOptions {
   productToken?: string;
   /** The network. Defaults to the global `fetch`. */
   fetch?: PluginFetch;
+  /** `"public-records"` sends disallowed requests anyway, and tells `onRobotsOverride` (ADR 0010). */
+  robots?: "obey" | "public-records";
+  onRobotsOverride?: (url: URL) => void;
   /** Where to cache responses between runs. No caching without one. */
   store?: ResponseStore;
   /** Least gap between requests to one host. Default 1000 ms. */
@@ -78,6 +81,8 @@ function settings(options: PoliteFetchOptions): Settings {
     productToken: options.productToken ?? userAgent.split("/")[0] ?? userAgent,
     fetch: options.fetch ?? ((input, init) => globalThis.fetch(input, init)),
     store: options.store,
+    robots: options.robots ?? "obey",
+    onRobotsOverride: options.onRobotsOverride ?? (() => null),
     minIntervalMs: options.minIntervalMs ?? 1000,
     maxCrawlDelayMs: options.maxCrawlDelayMs ?? 30_000,
     retries: options.retries ?? 2,
@@ -119,7 +124,8 @@ class PoliteFetcher {
         ? allowAll
         : await this.#robotsFor(url.origin);
     if (!isAllowed(policy, url)) {
-      throw new RobotsDisallowedError(url.href);
+      if (this.#s.robots === "obey") throw new RobotsDisallowedError(url.href);
+      this.#s.onRobotsOverride(url);
     }
     const headers = new Headers(init.headers);
     headers.set("user-agent", this.#s.userAgent);
