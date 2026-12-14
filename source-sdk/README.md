@@ -1,17 +1,15 @@
 # Source SDK
 
 The interface every source plugin implements, the records plugins return, and a
-conformance kit to test them. Background is in
-[PLAN.md](../../PLAN.md#source-plugins); terms are in
-[GLOSSARY.md](../../GLOSSARY.md).
+conformance kit to test them. Background and terms are in the Open Minutes app's
+`PLAN.md` and `GLOSSARY.md`.
 
 - `@pma/source-sdk`: the interface, record schemas, and helpers. Runs on
   Workers.
 - `@pma/source-sdk/testing`: the conformance suite and fixture loader. Uses Node
   APIs, so import it from tests only.
 
-[`plugins/source-example`](../../plugins/source-example) is a complete plugin to
-copy.
+[`source-example`](../source-example) is a complete plugin to copy.
 
 ## How a plugin works
 

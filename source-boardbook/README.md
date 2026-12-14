@@ -3,13 +3,13 @@
 Reads meetings from [BoardBook Premier](https://meetings.boardbook.org) (Sparq
 Data Solutions), which many school districts use for agendas and minutes. The
 first source is North Clackamas School District (organization 1564); the
-platform research is in
-[docs/research/initial-body-sources.md](../../docs/research/initial-body-sources.md#north-clackamas-school-district-4).
+platform research is in the Open Minutes app's
+`docs/research/initial-body-sources.md`.
 
 BoardBook has no API or feed, so the plugin reads its server-rendered pages,
 checks each with a schema, and fails loudly when the markup changes. The
-[SDK README](../../packages/source-sdk/README.md) covers the interface and the
-conformance kit.
+[SDK README](../source-sdk/README.md) covers the interface and the conformance
+kit.
 
 ## Settings
 
@@ -79,7 +79,7 @@ minutes", so the plugin never follows it to the 750 KB listing.
 ### Recordings
 
 BoardBook links only to the district's channel, not to each video. The host
-matches uploads on a body's recording channel to its meetings (see
+matches uploads on a body's recording channel to its meetings (the app's
 `workers/ingest/src/recordings.ts`); NCSD's board has its channel set there.
 
 ## Fixtures
@@ -89,7 +89,7 @@ Recorded from the live site on 2026-12-12 with
 against the network and saves every response:
 
 ```sh
-node plugins/source-boardbook/scripts/record-fixture.ts plugins/source-boardbook/fixtures/<case>
+node source-boardbook/scripts/record-fixture.ts source-boardbook/fixtures/<case>
 ```
 
 The listing in each fixture was then trimmed to the rows of the years it covers.

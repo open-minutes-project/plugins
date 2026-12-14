@@ -1,0 +1,22 @@
+{
+  "name": "open-minutes-plugins",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "pnpm run lint && pnpm run format:check && pnpm run spell",
+    "fix": "oxlint --fix && oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --deny-warnings",
+    "spell": "cspell --no-progress --gitignore --dot \"**\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r --parallel typecheck"
+  },
+  "devDependencies": {
+    "cspell": "^10.7.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "vitest": "^5.1.2"
+  }
+}

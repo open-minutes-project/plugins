@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "proseWrap": "always",
+  "sortImports": true,
+  "sortPackageJson": true,
+  "ignorePatterns": ["pnpm-lock.yaml", "source-*/fixtures/**"]
+}

@@ -2,7 +2,7 @@
 
 A complete plugin for a made-up JSON meetings API at
 `https://meetings.example.gov`. Copy it to start a new plugin; the
-[SDK README](../../packages/source-sdk/README.md) explains each part.
+[SDK README](../source-sdk/README.md) explains each part.
 
 - [`src/index.ts`](src/index.ts): the plugin. It validates the API's responses
   with schemas, converts local times to UTC, tags joint sessions with every
