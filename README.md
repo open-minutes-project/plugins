@@ -55,3 +55,7 @@ import Worker runs. A change here reaches the site once the app bumps that pin.
 History before this repository was created comes from the app's repository, so
 issue and pull request numbers in older commit messages refer to that
 repository.
+
+## License
+
+[MIT](LICENSE).

@@ -1,6 +1,7 @@
 {
   "name": "open-minutes-plugins",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "check": "pnpm run lint && pnpm run format:check && pnpm run spell",
