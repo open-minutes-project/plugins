@@ -89,7 +89,7 @@ Recorded from the live site on 2026-12-12 with
 against the network and saves every response:
 
 ```sh
-node plugins/source-boardbook/scripts/record-fixture.ts plugins/source-boardbook/fixtures/<case>
+node source-boardbook/scripts/record-fixture.ts source-boardbook/fixtures/<case>
 ```
 
 The listing in each fixture was then trimmed to the rows of the years it covers.

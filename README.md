@@ -48,9 +48,10 @@ CI runs `pnpm check`, `pnpm typecheck` and `pnpm test` on every push.
 
 ## How the app uses this repo
 
-The Open Minutes app includes this repository as a git submodule at `plugins/`,
-pinned to a commit, and bundles each `source-*` package into the sandboxes its
-import Worker runs. A change here reaches the site once the app bumps that pin.
+The Open Minutes app clones this repository into its `plugins/` folder at the
+commit pinned in its `plugins.json`, and bundles each `source-*` package into
+the sandboxes its import Worker runs. A change here reaches the site once the
+app bumps that pin (`pnpm plugins:update` there).
 
 History before this repository was created comes from the app's repository, so
 issue and pull request numbers in older commit messages refer to that
