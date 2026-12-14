@@ -62,7 +62,7 @@ export interface BodyListing {
 
 /**
  * A source plugin: reads one platform or website and returns normalized
- * records. See packages/source-sdk/README.md.
+ * records. See source-sdk/README.md.
  */
 export interface SourcePlugin<Config = unknown> {
   /** Stable kebab-case ID, e.g. `"boardbook"`. Namespaces extras. */

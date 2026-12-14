@@ -2,7 +2,7 @@
  * Records a conformance fixture by running the plugin against the live site
  * and saving every response it reads. Usage:
  *
- *     node plugins/source-boardbook/scripts/record-fixture.ts <fixture dir>
+ *     node source-boardbook/scripts/record-fixture.ts <fixture dir>
  *
  * The directory must hold a `fixture.json` with `config`, `now` and `range`
  * (and optionally `refs`); its `responses` map is rewritten.

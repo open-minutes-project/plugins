@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json
+version: "0.2"
+language: en-US
+useGitignore: true
+ignorePaths:
+  - .git/**
+  - pnpm-lock.yaml
+  - .gitignore
+  # Saved third-party responses, and snapshots of what plugins parse from them.
+  - source-*/fixtures/*/responses/**
+  - source-*/fixtures/*/output.json
+dictionaries:
+  - project-words
+dictionaryDefinitions:
+  - name: project-words
+    path: ./project-words.txt
+    addWords: true
+ignoreRegExpList:
+  # YouTube channel IDs, e.g. UCzbqv6ZzSAwdI9zaydC1NuQ.
+  - /\bUC[\w-]{22}\b/g

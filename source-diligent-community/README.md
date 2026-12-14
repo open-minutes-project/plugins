@@ -3,8 +3,8 @@
 Reads a [Diligent Community](https://www.diligent.com/) meetings portal
 (formerly iCompass), such as Happy Valley's at
 `https://happyvalleyor.community.highbond.com`. Any other iCompass or Diligent
-Community customer should work with the same plugin. Research behind it:
-[initial-body-sources.md](../../docs/research/initial-body-sources.md#city-of-happy-valley-3).
+Community customer should work with the same plugin. Research behind it is in
+the Open Minutes app's `docs/research/initial-body-sources.md`.
 
 It reads a portal two ways, and one source can use either or both:
 
