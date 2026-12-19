@@ -1,0 +1,448 @@
+{
+  "listing": {
+    "meetings": [
+      {
+        "bodies": [
+          {
+            "scheme": "legistar:body",
+            "value": "example:138"
+          },
+          {
+            "scheme": "legistar:body-name",
+            "value": "example:Example City Council"
+          }
+        ],
+        "ref": "1201",
+        "start": "2026-12-03T22:00:00.000Z",
+        "title": "Example City Council"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "legistar:body",
+            "value": "example:152"
+          },
+          {
+            "scheme": "legistar:body-name",
+            "value": "example:Transportation Advisory Committee"
+          }
+        ],
+        "ref": "1202",
+        "start": "2026-12-09T15:30:00.000Z",
+        "title": "Transportation Advisory Committee"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "legistar:body",
+            "value": "example:138"
+          },
+          {
+            "scheme": "legistar:body-name",
+            "value": "example:Example City Council"
+          }
+        ],
+        "ref": "1203",
+        "start": "2026-12-17T22:00:00.000Z",
+        "status": "cancelled",
+        "title": "Example City Council"
+      }
+    ],
+    "raw": [
+      {
+        "body": "[\n  {\n    \"EventId\": 1201,\n    \"EventGuid\": \"00001201-AAAA-BBBB-CCCC-000000000000\",\n    \"EventLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventRowVersion\": \"AAAAAAA=\",\n    \"EventBodyId\": 138,\n    \"EventBodyName\": \"Example City Council\",\n    \"EventDate\": \"2026-12-03T00:00:00\",\n    \"EventTime\": \"2:00 PM\",\n    \"EventVideoStatus\": \"Public\",\n    \"EventAgendaStatusId\": 10,\n    \"EventAgendaStatusName\": \"Final\",\n    \"EventMinutesStatusId\": 9,\n    \"EventMinutesStatusName\": \"Final\",\n    \"EventLocation\": \"Council Chamber, 600 Example Ave.\",\n    \"EventAgendaFile\": \"https://example.legistar.com/View.ashx?M=A&ID=1201&GUID=0000-1201\",\n    \"EventMinutesFile\": \"https://example.legistar.com/View.ashx?M=M&ID=1201&GUID=0000-1201\",\n    \"EventAgendaLastPublishedUTC\": null,\n    \"EventMinutesLastPublishedUTC\": null,\n    \"EventComment\": null,\n    \"EventVideoPath\": \"https://example.granicus.com/MediaPlayer.php?view_id=1&clip_id=500\",\n    \"EventMedia\": null,\n    \"EventInSiteURL\": \"https://example.legistar.com/MeetingDetail.aspx?LEGID=1201&GID=999&G=00001201-AAAA-BBBB-CCCC-000000000000\",\n    \"EventItems\": []\n  },\n  {\n    \"EventId\": 1202,\n    \"EventGuid\": \"00001202-AAAA-BBBB-CCCC-000000000000\",\n    \"EventLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventRowVersion\": \"AAAAAAA=\",\n    \"EventBodyId\": 152,\n    \"EventBodyName\": \"Transportation Advisory Committee\",\n    \"EventDate\": \"2026-12-09T00:00:00\",\n    \"EventTime\": \"7:30 AM\",\n    \"EventVideoStatus\": \"Public\",\n    \"EventAgendaStatusId\": 10,\n    \"EventAgendaStatusName\": \"Draft\",\n    \"EventMinutesStatusId\": 9,\n    \"EventMinutesStatusName\": \"Draft\",\n    \"EventLocation\": \"Virtual meeting\",\n    \"EventAgendaFile\": \"https://example.legistar.com/View.ashx?M=A&ID=1202&GUID=0000-1202\",\n    \"EventMinutesFile\": null,\n    \"EventAgendaLastPublishedUTC\": null,\n    \"EventMinutesLastPublishedUTC\": null,\n    \"EventComment\": null,\n    \"EventVideoPath\": null,\n    \"EventMedia\": null,\n    \"EventInSiteURL\": \"https://example.legistar.com/MeetingDetail.aspx?LEGID=1202&GID=999&G=00001202-AAAA-BBBB-CCCC-000000000000\",\n    \"EventItems\": []\n  },\n  {\n    \"EventId\": 1203,\n    \"EventGuid\": \"00001203-AAAA-BBBB-CCCC-000000000000\",\n    \"EventLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventRowVersion\": \"AAAAAAA=\",\n    \"EventBodyId\": 138,\n    \"EventBodyName\": \"Example City Council\",\n    \"EventDate\": \"2026-12-17T00:00:00\",\n    \"EventTime\": \"2:00 p.m.\",\n    \"EventVideoStatus\": \"Public\",\n    \"EventAgendaStatusId\": 10,\n    \"EventAgendaStatusName\": \"Final\",\n    \"EventMinutesStatusId\": 9,\n    \"EventMinutesStatusName\": \"Draft\",\n    \"EventLocation\": \"CANCELLED\",\n    \"EventAgendaFile\": null,\n    \"EventMinutesFile\": null,\n    \"EventAgendaLastPublishedUTC\": null,\n    \"EventMinutesLastPublishedUTC\": null,\n    \"EventComment\": \"This meeting has been cancelled.\",\n    \"EventVideoPath\": null,\n    \"EventMedia\": null,\n    \"EventInSiteURL\": \"https://example.legistar.com/MeetingDetail.aspx?LEGID=1203&GID=999&G=00001203-AAAA-BBBB-CCCC-000000000000\",\n    \"EventItems\": []\n  }\n]",
+        "mediaType": "application/json; charset=utf-8",
+        "url": "https://webapi.legistar.com/v1/example/events?$filter=EventDate%20ge%20datetime'2026-12-01'%20and%20EventDate%20lt%20datetime'2027-01-01'&$orderby=EventDate%2CEventId&$top=1000&$skip=0"
+      }
+    ]
+  },
+  "meetings": {
+    "1201": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:example:event-item",
+                "value": "9001"
+              }
+            ],
+            "key": "9001",
+            "order": "1.",
+            "title": "Call to Order and Roll Call"
+          },
+          {
+            "description": "Written comments received before noon are shared with the council.",
+            "identifiers": [
+              {
+                "scheme": "legistar:example:event-item",
+                "value": "9003"
+              }
+            ],
+            "key": "9003",
+            "order": "2.",
+            "title": "Public Communication"
+          },
+          {
+            "extras": {
+              "action": "approved",
+              "consent": true,
+              "matterFile": "26-6120",
+              "matterStatus": "Passed",
+              "matterType": "Minutes",
+              "result": "Pass"
+            },
+            "identifiers": [
+              {
+                "scheme": "legistar:example:event-item",
+                "value": "9004"
+              }
+            ],
+            "key": "9004",
+            "matter": {
+              "identifiers": [
+                {
+                  "scheme": "legistar:example:matter",
+                  "value": "4402"
+                }
+              ],
+              "title": "November 19 minutes"
+            },
+            "order": "3.1",
+            "title": "Consideration of the November 19, 2026 Minutes"
+          },
+          {
+            "extras": {
+              "action": "adopted",
+              "matterFile": "RES 26-5501",
+              "matterStatus": "Passed",
+              "matterType": "Resolution",
+              "mover": "Councilor Rivera",
+              "result": "Pass",
+              "seconder": "Councilor Chen",
+              "tally": "6-1"
+            },
+            "identifiers": [
+              {
+                "scheme": "legistar:example:event-item",
+                "value": "9005"
+              }
+            ],
+            "key": "9005",
+            "matter": {
+              "identifiers": [
+                {
+                  "scheme": "legistar:example:matter",
+                  "value": "4410"
+                }
+              ],
+              "title": "2027 Transportation Improvement Program"
+            },
+            "order": "4.1",
+            "title": "Resolution No. 26-5501, For the Purpose of Adopting the 2027 Transportation Improvement Program"
+          },
+          {
+            "extras": {
+              "matterFile": "RES 26-5501"
+            },
+            "identifiers": [
+              {
+                "scheme": "legistar:example:event-item",
+                "value": "9006"
+              }
+            ],
+            "key": "9006",
+            "matter": {
+              "identifiers": [
+                {
+                  "scheme": "legistar:example:matter",
+                  "value": "4410"
+                }
+              ]
+            },
+            "order": "5.1",
+            "title": "Resolution No. 26-5501 (continued from item 4.1)"
+          },
+          {
+            "closed": true,
+            "closedAuthority": "Executive Session Held Pursuant to ORS 192.660(2)(e), to Conduct Deliberations with Persons Designated to Negotiate Real Property Transactions",
+            "identifiers": [
+              {
+                "scheme": "legistar:example:event-item",
+                "value": "9007"
+              }
+            ],
+            "key": "9007",
+            "order": "6.",
+            "title": "Executive Session Held Pursuant to ORS 192.660(2)(e), to Conduct Deliberations with Persons Designated to Negotiate Real Property Transactions"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:example:event-item",
+                "value": "9009"
+              }
+            ],
+            "key": "9009",
+            "order": "7.",
+            "title": "Adjourn"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:example:event-item",
+                "value": "9008"
+              }
+            ],
+            "key": "9008",
+            "title": "Councilor Communication"
+          }
+        ],
+        "artifacts": [
+          {
+            "mediaType": "application/pdf",
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://example.legistar.com/View.ashx?M=A&ID=1201&GUID=0000-1201"
+          },
+          {
+            "mediaType": "application/pdf",
+            "stage": "approved",
+            "title": "Minutes",
+            "type": "minutes",
+            "url": "https://example.legistar.com/View.ashx?M=M&ID=1201&GUID=0000-1201"
+          },
+          {
+            "title": "Video",
+            "type": "video",
+            "url": "https://example.granicus.com/MediaPlayer.php?view_id=1&clip_id=500"
+          },
+          {
+            "agendaItemKey": "9004",
+            "extras": {
+              "attachmentId": 31000
+            },
+            "mediaType": "application/pdf",
+            "title": "Draft minutes",
+            "type": "attachment",
+            "url": "https://example.legistar.com/View.ashx?M=F&ID=31000&GUID=ATT-31000"
+          },
+          {
+            "agendaItemKey": "9005",
+            "extras": {
+              "attachmentId": 31001
+            },
+            "mediaType": "application/pdf",
+            "title": "Resolution No. 26-5501",
+            "type": "attachment",
+            "url": "https://example.legistar.com/View.ashx?M=F&ID=31001&GUID=ATT-31001"
+          },
+          {
+            "agendaItemKey": "9005",
+            "extras": {
+              "attachmentId": 31002
+            },
+            "mediaType": "application/pdf",
+            "title": "Staff Report",
+            "type": "attachment",
+            "url": "https://example.legistar.com/View.ashx?M=F&ID=31002&GUID=ATT-31002"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "legistar:body",
+            "value": "example:138"
+          },
+          {
+            "scheme": "legistar:body-name",
+            "value": "example:Example City Council"
+          }
+        ],
+        "closed": false,
+        "identifiers": [
+          {
+            "scheme": "legistar:example:event",
+            "value": "1201"
+          }
+        ],
+        "location": "Council Chamber, 600 Example Ave.",
+        "ref": "1201",
+        "sourceUrl": "https://example.legistar.com/MeetingDetail.aspx?LEGID=1201&GID=999&G=00001201-AAAA-BBBB-CCCC-000000000000",
+        "start": "2026-12-03T22:00:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "Example City Council"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"EventId\": 1201,\n  \"EventGuid\": \"00001201-AAAA-BBBB-CCCC-000000000000\",\n  \"EventLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n  \"EventRowVersion\": \"AAAAAAA=\",\n  \"EventBodyId\": 138,\n  \"EventBodyName\": \"Example City Council\",\n  \"EventDate\": \"2026-12-03T00:00:00\",\n  \"EventTime\": \"2:00 PM\",\n  \"EventVideoStatus\": \"Public\",\n  \"EventAgendaStatusId\": 10,\n  \"EventAgendaStatusName\": \"Final\",\n  \"EventMinutesStatusId\": 9,\n  \"EventMinutesStatusName\": \"Final\",\n  \"EventLocation\": \"Council Chamber, 600 Example Ave.\",\n  \"EventAgendaFile\": \"https://example.legistar.com/View.ashx?M=A&ID=1201&GUID=0000-1201\",\n  \"EventMinutesFile\": \"https://example.legistar.com/View.ashx?M=M&ID=1201&GUID=0000-1201\",\n  \"EventAgendaLastPublishedUTC\": null,\n  \"EventMinutesLastPublishedUTC\": null,\n  \"EventComment\": null,\n  \"EventVideoPath\": \"https://example.granicus.com/MediaPlayer.php?view_id=1&clip_id=500\",\n  \"EventMedia\": null,\n  \"EventInSiteURL\": \"https://example.legistar.com/MeetingDetail.aspx?LEGID=1201&GID=999&G=00001201-AAAA-BBBB-CCCC-000000000000\",\n  \"EventItems\": []\n}",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://webapi.legistar.com/v1/example/events/1201"
+        },
+        {
+          "body": "[\n  {\n    \"EventItemId\": 9005,\n    \"EventItemGuid\": \"ITEM-9005\",\n    \"EventItemLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventItemRowVersion\": \"AAAAAAA=\",\n    \"EventItemEventId\": 1201,\n    \"EventItemAgendaSequence\": 5,\n    \"EventItemMinutesSequence\": 5,\n    \"EventItemAgendaNumber\": \"4.1\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": \"adopted\",\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": 1,\n    \"EventItemPassedFlagName\": \"Pass\",\n    \"EventItemRollCallFlag\": 1,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Resolution No. 26-5501, For the Purpose of Adopting the 2027 Transportation Improvement Program\",\n    \"EventItemTally\": \"6-1\",\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": \"Councilor Rivera\",\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": \"Councilor Chen\",\n    \"EventItemMatterId\": 4410,\n    \"EventItemMatterGuid\": \"M-4410\",\n    \"EventItemMatterFile\": \"RES 26-5501\",\n    \"EventItemMatterName\": \"2027 Transportation Improvement Program\",\n    \"EventItemMatterType\": \"Resolution\",\n    \"EventItemMatterStatus\": \"Passed\",\n    \"EventItemMatterAttachments\": [\n      {\n        \"MatterAttachmentId\": 31001,\n        \"MatterAttachmentGuid\": \"ATT-31001\",\n        \"MatterAttachmentLastModifiedUtc\": \"2026-12-01T00:00:00.000\",\n        \"MatterAttachmentRowVersion\": \"AAAAAAA=\",\n        \"MatterAttachmentName\": \"Resolution No. 26-5501\",\n        \"MatterAttachmentHyperlink\": \"https://example.legistar.com/View.ashx?M=F&ID=31001&GUID=ATT-31001\",\n        \"MatterAttachmentFileName\": \"RES 26-5501.pdf\",\n        \"MatterAttachmentMatterVersion\": \"1\",\n        \"MatterAttachmentIsHyperlink\": false,\n        \"MatterAttachmentBinary\": null,\n        \"MatterAttachmentIsSupportingDocument\": false,\n        \"MatterAttachmentShowOnInternetPage\": true,\n        \"MatterAttachmentIsMinuteOrder\": false,\n        \"MatterAttachmentIsBoardLetter\": false,\n        \"MatterAttachmentAgiloftId\": 0,\n        \"MatterAttachmentDescription\": null,\n        \"MatterAttachmentPrintWithReports\": false,\n        \"MatterAttachmentSort\": 0\n      },\n      {\n        \"MatterAttachmentId\": 31002,\n        \"MatterAttachmentGuid\": \"ATT-31002\",\n        \"MatterAttachmentLastModifiedUtc\": \"2026-12-01T00:00:00.000\",\n        \"MatterAttachmentRowVersion\": \"AAAAAAA=\",\n        \"MatterAttachmentName\": \"Staff Report\",\n        \"MatterAttachmentHyperlink\": \"https://example.legistar.com/View.ashx?M=F&ID=31002&GUID=ATT-31002\",\n        \"MatterAttachmentFileName\": \"Staff Report.pdf\",\n        \"MatterAttachmentMatterVersion\": \"1\",\n        \"MatterAttachmentIsHyperlink\": false,\n        \"MatterAttachmentBinary\": null,\n        \"MatterAttachmentIsSupportingDocument\": false,\n        \"MatterAttachmentShowOnInternetPage\": true,\n        \"MatterAttachmentIsMinuteOrder\": false,\n        \"MatterAttachmentIsBoardLetter\": false,\n        \"MatterAttachmentAgiloftId\": 0,\n        \"MatterAttachmentDescription\": null,\n        \"MatterAttachmentPrintWithReports\": false,\n        \"MatterAttachmentSort\": 0\n      }\n    ]\n  },\n  {\n    \"EventItemId\": 9001,\n    \"EventItemGuid\": \"ITEM-9001\",\n    \"EventItemLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventItemRowVersion\": \"AAAAAAA=\",\n    \"EventItemEventId\": 1201,\n    \"EventItemAgendaSequence\": 1,\n    \"EventItemMinutesSequence\": 1,\n    \"EventItemAgendaNumber\": \"1.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Call to Order and Roll Call\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 9002,\n    \"EventItemGuid\": \"ITEM-9002\",\n    \"EventItemLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventItemRowVersion\": \"AAAAAAA=\",\n    \"EventItemEventId\": 1201,\n    \"EventItemAgendaSequence\": 2,\n    \"EventItemMinutesSequence\": 2,\n    \"EventItemAgendaNumber\": null,\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": null,\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 9003,\n    \"EventItemGuid\": \"ITEM-9003\",\n    \"EventItemLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventItemRowVersion\": \"AAAAAAA=\",\n    \"EventItemEventId\": 1201,\n    \"EventItemAgendaSequence\": 3,\n    \"EventItemMinutesSequence\": 3,\n    \"EventItemAgendaNumber\": \"2.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": \"Written comments received before noon are shared with the council.\",\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Public Communication\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 9004,\n    \"EventItemGuid\": \"ITEM-9004\",\n    \"EventItemLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventItemRowVersion\": \"AAAAAAA=\",\n    \"EventItemEventId\": 1201,\n    \"EventItemAgendaSequence\": 4,\n    \"EventItemMinutesSequence\": 4,\n    \"EventItemAgendaNumber\": \"3.1\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": \"approved\",\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": \"Pass\",\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Consideration of the November 19, 2026 Minutes\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 1,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": 4402,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": \"26-6120\",\n    \"EventItemMatterName\": \"November 19 minutes\",\n    \"EventItemMatterType\": \"Minutes\",\n    \"EventItemMatterStatus\": \"Passed\",\n    \"EventItemMatterAttachments\": [\n      {\n        \"MatterAttachmentId\": 31000,\n        \"MatterAttachmentGuid\": \"ATT-31000\",\n        \"MatterAttachmentLastModifiedUtc\": \"2026-12-01T00:00:00.000\",\n        \"MatterAttachmentRowVersion\": \"AAAAAAA=\",\n        \"MatterAttachmentName\": \"Draft minutes\",\n        \"MatterAttachmentHyperlink\": \"https://example.legistar.com/View.ashx?M=F&ID=31000&GUID=ATT-31000\",\n        \"MatterAttachmentFileName\": \"Minutes 111926.pdf\",\n        \"MatterAttachmentMatterVersion\": \"1\",\n        \"MatterAttachmentIsHyperlink\": false,\n        \"MatterAttachmentBinary\": null,\n        \"MatterAttachmentIsSupportingDocument\": false,\n        \"MatterAttachmentShowOnInternetPage\": true,\n        \"MatterAttachmentIsMinuteOrder\": false,\n        \"MatterAttachmentIsBoardLetter\": false,\n        \"MatterAttachmentAgiloftId\": 0,\n        \"MatterAttachmentDescription\": null,\n        \"MatterAttachmentPrintWithReports\": false,\n        \"MatterAttachmentSort\": 0\n      }\n    ]\n  },\n  {\n    \"EventItemId\": 9006,\n    \"EventItemGuid\": \"ITEM-9006\",\n    \"EventItemLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventItemRowVersion\": \"AAAAAAA=\",\n    \"EventItemEventId\": 1201,\n    \"EventItemAgendaSequence\": 6,\n    \"EventItemMinutesSequence\": 6,\n    \"EventItemAgendaNumber\": \"5.1\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Resolution No. 26-5501 (continued from item 4.1)\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": 4410,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": \"RES 26-5501\",\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": [\n      {\n        \"MatterAttachmentId\": 31001,\n        \"MatterAttachmentGuid\": \"ATT-31001\",\n        \"MatterAttachmentLastModifiedUtc\": \"2026-12-01T00:00:00.000\",\n        \"MatterAttachmentRowVersion\": \"AAAAAAA=\",\n        \"MatterAttachmentName\": \"Resolution No. 26-5501\",\n        \"MatterAttachmentHyperlink\": \"https://example.legistar.com/View.ashx?M=F&ID=31001&GUID=ATT-31001\",\n        \"MatterAttachmentFileName\": \"RES 26-5501.pdf\",\n        \"MatterAttachmentMatterVersion\": \"1\",\n        \"MatterAttachmentIsHyperlink\": false,\n        \"MatterAttachmentBinary\": null,\n        \"MatterAttachmentIsSupportingDocument\": false,\n        \"MatterAttachmentShowOnInternetPage\": true,\n        \"MatterAttachmentIsMinuteOrder\": false,\n        \"MatterAttachmentIsBoardLetter\": false,\n        \"MatterAttachmentAgiloftId\": 0,\n        \"MatterAttachmentDescription\": null,\n        \"MatterAttachmentPrintWithReports\": false,\n        \"MatterAttachmentSort\": 0\n      }\n    ]\n  },\n  {\n    \"EventItemId\": 9007,\n    \"EventItemGuid\": \"ITEM-9007\",\n    \"EventItemLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventItemRowVersion\": \"AAAAAAA=\",\n    \"EventItemEventId\": 1201,\n    \"EventItemAgendaSequence\": 7,\n    \"EventItemMinutesSequence\": 7,\n    \"EventItemAgendaNumber\": \"6.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Executive Session Held Pursuant to ORS 192.660(2)(e), to Conduct Deliberations with Persons Designated to Negotiate Real Property Transactions\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 9008,\n    \"EventItemGuid\": \"ITEM-9008\",\n    \"EventItemLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventItemRowVersion\": \"AAAAAAA=\",\n    \"EventItemEventId\": 1201,\n    \"EventItemAgendaSequence\": null,\n    \"EventItemMinutesSequence\": 8,\n    \"EventItemAgendaNumber\": null,\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Councilor Communication\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 9009,\n    \"EventItemGuid\": \"ITEM-9009\",\n    \"EventItemLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventItemRowVersion\": \"AAAAAAA=\",\n    \"EventItemEventId\": 1201,\n    \"EventItemAgendaSequence\": 9,\n    \"EventItemMinutesSequence\": 9,\n    \"EventItemAgendaNumber\": \"7.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Adjourn\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  }\n]",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://webapi.legistar.com/v1/example/events/1201/eventitems?AgendaNote=1&MinutesNote=1&Attachments=1"
+        }
+      ]
+    },
+    "1202": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:example:event-item",
+                "value": "9101"
+              }
+            ],
+            "key": "9101",
+            "order": "1.",
+            "title": "Call to Order"
+          },
+          {
+            "extras": {
+              "matterFile": "COM 26-0901",
+              "matterType": "Presentation"
+            },
+            "identifiers": [
+              {
+                "scheme": "legistar:example:event-item",
+                "value": "9102"
+              }
+            ],
+            "key": "9102",
+            "matter": {
+              "identifiers": [
+                {
+                  "scheme": "legistar:example:matter",
+                  "value": "4420"
+                }
+              ],
+              "title": "Flexible funds draft project list"
+            },
+            "order": "2.",
+            "title": "Regional Flexible Funds Allocation: Draft Project List"
+          }
+        ],
+        "artifacts": [
+          {
+            "mediaType": "application/pdf",
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://example.legistar.com/View.ashx?M=A&ID=1202&GUID=0000-1202"
+          },
+          {
+            "agendaItemKey": "9102",
+            "extras": {
+              "attachmentId": 31010
+            },
+            "mediaType": "application/pdf",
+            "title": "Memo",
+            "type": "attachment",
+            "url": "https://example.legistar.com/View.ashx?M=F&ID=31010&GUID=ATT-31010"
+          },
+          {
+            "agendaItemKey": "9102",
+            "extras": {
+              "attachmentId": 31011
+            },
+            "title": "Project map",
+            "type": "attachment",
+            "url": "https://example.org/maps/flexible-funds"
+          },
+          {
+            "agendaItemKey": "9102",
+            "extras": {
+              "attachmentId": 31012
+            },
+            "title": "Attachment",
+            "type": "attachment",
+            "url": "https://example.legistar.com/View.ashx?M=F&ID=31012&GUID=ATT-31012"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "legistar:body",
+            "value": "example:152"
+          },
+          {
+            "scheme": "legistar:body-name",
+            "value": "example:Transportation Advisory Committee"
+          }
+        ],
+        "closed": false,
+        "identifiers": [
+          {
+            "scheme": "legistar:example:event",
+            "value": "1202"
+          }
+        ],
+        "location": "Virtual meeting",
+        "ref": "1202",
+        "sourceUrl": "https://example.legistar.com/MeetingDetail.aspx?LEGID=1202&GID=999&G=00001202-AAAA-BBBB-CCCC-000000000000",
+        "start": "2026-12-09T15:30:00.000Z",
+        "status": "scheduled",
+        "timeZone": "America/Los_Angeles",
+        "title": "Transportation Advisory Committee"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"EventId\": 1202,\n  \"EventGuid\": \"00001202-AAAA-BBBB-CCCC-000000000000\",\n  \"EventLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n  \"EventRowVersion\": \"AAAAAAA=\",\n  \"EventBodyId\": 152,\n  \"EventBodyName\": \"Transportation Advisory Committee\",\n  \"EventDate\": \"2026-12-09T00:00:00\",\n  \"EventTime\": \"7:30 AM\",\n  \"EventVideoStatus\": \"Public\",\n  \"EventAgendaStatusId\": 10,\n  \"EventAgendaStatusName\": \"Draft\",\n  \"EventMinutesStatusId\": 9,\n  \"EventMinutesStatusName\": \"Draft\",\n  \"EventLocation\": \"Virtual meeting\",\n  \"EventAgendaFile\": \"https://example.legistar.com/View.ashx?M=A&ID=1202&GUID=0000-1202\",\n  \"EventMinutesFile\": null,\n  \"EventAgendaLastPublishedUTC\": null,\n  \"EventMinutesLastPublishedUTC\": null,\n  \"EventComment\": null,\n  \"EventVideoPath\": null,\n  \"EventMedia\": null,\n  \"EventInSiteURL\": \"https://example.legistar.com/MeetingDetail.aspx?LEGID=1202&GID=999&G=00001202-AAAA-BBBB-CCCC-000000000000\",\n  \"EventItems\": []\n}",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://webapi.legistar.com/v1/example/events/1202"
+        },
+        {
+          "body": "[\n  {\n    \"EventItemId\": 9101,\n    \"EventItemGuid\": \"ITEM-9101\",\n    \"EventItemLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventItemRowVersion\": \"AAAAAAA=\",\n    \"EventItemEventId\": 1202,\n    \"EventItemAgendaSequence\": 1,\n    \"EventItemMinutesSequence\": 1,\n    \"EventItemAgendaNumber\": \"1.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Call to Order\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 9102,\n    \"EventItemGuid\": \"ITEM-9102\",\n    \"EventItemLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n    \"EventItemRowVersion\": \"AAAAAAA=\",\n    \"EventItemEventId\": 1202,\n    \"EventItemAgendaSequence\": 2,\n    \"EventItemMinutesSequence\": 2,\n    \"EventItemAgendaNumber\": \"2.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Regional Flexible Funds Allocation: Draft Project List\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": 4420,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": \"COM 26-0901\",\n    \"EventItemMatterName\": \"Flexible funds draft project list\",\n    \"EventItemMatterType\": \"Presentation\",\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": [\n      {\n        \"MatterAttachmentId\": 31010,\n        \"MatterAttachmentGuid\": \"ATT-31010\",\n        \"MatterAttachmentLastModifiedUtc\": \"2026-12-01T00:00:00.000\",\n        \"MatterAttachmentRowVersion\": \"AAAAAAA=\",\n        \"MatterAttachmentName\": \"Memo\",\n        \"MatterAttachmentHyperlink\": \"https://example.legistar.com/View.ashx?M=F&ID=31010&GUID=ATT-31010\",\n        \"MatterAttachmentFileName\": \"Flexible funds memo.pdf\",\n        \"MatterAttachmentMatterVersion\": \"1\",\n        \"MatterAttachmentIsHyperlink\": false,\n        \"MatterAttachmentBinary\": null,\n        \"MatterAttachmentIsSupportingDocument\": false,\n        \"MatterAttachmentShowOnInternetPage\": true,\n        \"MatterAttachmentIsMinuteOrder\": false,\n        \"MatterAttachmentIsBoardLetter\": false,\n        \"MatterAttachmentAgiloftId\": 0,\n        \"MatterAttachmentDescription\": null,\n        \"MatterAttachmentPrintWithReports\": false,\n        \"MatterAttachmentSort\": 0\n      },\n      {\n        \"MatterAttachmentId\": 31011,\n        \"MatterAttachmentGuid\": \"ATT-31011\",\n        \"MatterAttachmentLastModifiedUtc\": \"2026-12-01T00:00:00.000\",\n        \"MatterAttachmentRowVersion\": \"AAAAAAA=\",\n        \"MatterAttachmentName\": \"Project map\",\n        \"MatterAttachmentHyperlink\": \"https://example.org/maps/flexible-funds\",\n        \"MatterAttachmentFileName\": null,\n        \"MatterAttachmentMatterVersion\": \"1\",\n        \"MatterAttachmentIsHyperlink\": true,\n        \"MatterAttachmentBinary\": null,\n        \"MatterAttachmentIsSupportingDocument\": false,\n        \"MatterAttachmentShowOnInternetPage\": true,\n        \"MatterAttachmentIsMinuteOrder\": false,\n        \"MatterAttachmentIsBoardLetter\": false,\n        \"MatterAttachmentAgiloftId\": 0,\n        \"MatterAttachmentDescription\": null,\n        \"MatterAttachmentPrintWithReports\": false,\n        \"MatterAttachmentSort\": 0\n      },\n      {\n        \"MatterAttachmentId\": 31012,\n        \"MatterAttachmentGuid\": \"ATT-31012\",\n        \"MatterAttachmentLastModifiedUtc\": \"2026-12-01T00:00:00.000\",\n        \"MatterAttachmentRowVersion\": \"AAAAAAA=\",\n        \"MatterAttachmentName\": null,\n        \"MatterAttachmentHyperlink\": \"https://example.legistar.com/View.ashx?M=F&ID=31012&GUID=ATT-31012\",\n        \"MatterAttachmentFileName\": null,\n        \"MatterAttachmentMatterVersion\": \"1\",\n        \"MatterAttachmentIsHyperlink\": true,\n        \"MatterAttachmentBinary\": null,\n        \"MatterAttachmentIsSupportingDocument\": false,\n        \"MatterAttachmentShowOnInternetPage\": true,\n        \"MatterAttachmentIsMinuteOrder\": false,\n        \"MatterAttachmentIsBoardLetter\": false,\n        \"MatterAttachmentAgiloftId\": 0,\n        \"MatterAttachmentDescription\": null,\n        \"MatterAttachmentPrintWithReports\": false,\n        \"MatterAttachmentSort\": 0\n      }\n    ]\n  }\n]",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://webapi.legistar.com/v1/example/events/1202/eventitems?AgendaNote=1&MinutesNote=1&Attachments=1"
+        }
+      ]
+    },
+    "1203": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [],
+        "bodies": [
+          {
+            "scheme": "legistar:body",
+            "value": "example:138"
+          },
+          {
+            "scheme": "legistar:body-name",
+            "value": "example:Example City Council"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "comment": "This meeting has been cancelled."
+        },
+        "identifiers": [
+          {
+            "scheme": "legistar:example:event",
+            "value": "1203"
+          }
+        ],
+        "location": "CANCELLED",
+        "ref": "1203",
+        "sourceUrl": "https://example.legistar.com/MeetingDetail.aspx?LEGID=1203&GID=999&G=00001203-AAAA-BBBB-CCCC-000000000000",
+        "start": "2026-12-17T22:00:00.000Z",
+        "status": "cancelled",
+        "timeZone": "America/Los_Angeles",
+        "title": "Example City Council"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"EventId\": 1203,\n  \"EventGuid\": \"00001203-AAAA-BBBB-CCCC-000000000000\",\n  \"EventLastModifiedUtc\": \"2026-12-10T18:00:00.000\",\n  \"EventRowVersion\": \"AAAAAAA=\",\n  \"EventBodyId\": 138,\n  \"EventBodyName\": \"Example City Council\",\n  \"EventDate\": \"2026-12-17T00:00:00\",\n  \"EventTime\": \"2:00 p.m.\",\n  \"EventVideoStatus\": \"Public\",\n  \"EventAgendaStatusId\": 10,\n  \"EventAgendaStatusName\": \"Final\",\n  \"EventMinutesStatusId\": 9,\n  \"EventMinutesStatusName\": \"Draft\",\n  \"EventLocation\": \"CANCELLED\",\n  \"EventAgendaFile\": null,\n  \"EventMinutesFile\": null,\n  \"EventAgendaLastPublishedUTC\": null,\n  \"EventMinutesLastPublishedUTC\": null,\n  \"EventComment\": \"This meeting has been cancelled.\",\n  \"EventVideoPath\": null,\n  \"EventMedia\": null,\n  \"EventInSiteURL\": \"https://example.legistar.com/MeetingDetail.aspx?LEGID=1203&GID=999&G=00001203-AAAA-BBBB-CCCC-000000000000\",\n  \"EventItems\": []\n}",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://webapi.legistar.com/v1/example/events/1203"
+        },
+        {
+          "body": "[]",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://webapi.legistar.com/v1/example/events/1203/eventitems?AgendaNote=1&MinutesNote=1&Attachments=1"
+        }
+      ]
+    }
+  }
+}
