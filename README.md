@@ -13,6 +13,7 @@ kind of site and returns meetings in a common shape.
 | [`source-diligent-community`](source-diligent-community) | Diligent Community (formerly iCompass)          |
 | [`source-civicclerk`](source-civicclerk)                 | CivicClerk portals                              |
 | [`source-clackamas-county`](source-clackamas-county)     | clackamas.us meeting pages                      |
+| [`source-legistar`](source-legistar)                     | Granicus Legistar's Web API                     |
 
 Name a plugin `source-<platform>` for a vendor platform (BoardDocs, Legistar) or
 `source-<jurisdiction>` for one government's own site. Start from

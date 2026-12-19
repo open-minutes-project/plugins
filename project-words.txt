@@ -3,6 +3,7 @@ advancedsearch
 agendawatch
 Ahrefs
 apos
+ashx
 Aspose
 autoincrement
 biglocalnews
@@ -30,6 +31,7 @@ DTEND
 DTSTAMP
 DTSTART
 esbuild
+eventitems
 HACC
 happyvalleyor
 highbond
@@ -62,6 +64,7 @@ oembed
 opencivicdata
 openminutesproject
 oregoncityor
+oregonmetro
 otpauth
 oxfmt
 oxlint
@@ -100,6 +103,7 @@ videolink
 VTIMEZONE
 wayback
 WCAG
+webapi
 webcal
 WEBVTT
 Wilsonville
