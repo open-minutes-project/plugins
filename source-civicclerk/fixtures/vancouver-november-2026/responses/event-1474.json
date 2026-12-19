@@ -1,0 +1,60 @@
+{
+  "@odata.context": "https://vancouverwa.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 1474,
+      "eventName": "City Council Meeting",
+      "eventDescription": "",
+      "eventDate": "2026-11-02T16:30:00Z",
+      "startDateTime": "2026-11-02T16:30:00Z",
+      "categoryName": "City Council",
+      "eventCategoryId": 26,
+      "agendaId": 1091,
+      "agendaName": "City Council Meeting",
+      "hasAgenda": true,
+      "hasMedia": false,
+      "isPublished": "Published",
+      "externalMediaUrl": "",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1032,
+        "eventId": 0,
+        "address1": "Vancouver City Hall, Council Chambers",
+        "address2": "415 West 6th Street",
+        "city": "Vancouver",
+        "state": "WA ",
+        "zipCode": "98660"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 3159,
+          "type": "Agenda",
+          "name": "November 2, 2026 City Council Meeting Agenda",
+          "url": "stream/VANCOUVERWA/c6f24b82-e5da-4667-b5d2-70473a9e08b8.pdf",
+          "publishOn": "2026-11-02T09:52:30.863Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 3160,
+          "type": "Agenda Packet",
+          "name": "November 2, 2026 City Council Meeting Agenda Packet",
+          "url": "stream/VANCOUVERWA/4d431c4a-1909-48b6-b2b2-071626262bc2.pdf",
+          "publishOn": "2026-11-02T09:52:30.863Z",
+          "sort": 2,
+          "fileType": 2
+        },
+        {
+          "fileId": 3241,
+          "type": "Minutes",
+          "name": "November 2, 2026 City Council Meeting Minutes",
+          "url": "stream/VANCOUVERWA/da6937b7-0350-48e4-b5bd-aa46e5ef68e8.pdf",
+          "publishOn": "2026-12-01T10:23:41.427Z",
+          "sort": 3,
+          "fileType": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "@odata.context": "https://vancouverwa.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 1557,
+      "eventName": "Transportation and Mobility Commission",
+      "eventDescription": "",
+      "eventDate": "2026-11-03T16:30:00Z",
+      "startDateTime": "2026-11-03T16:30:00Z",
+      "categoryName": "Transportation and Mobility Commission",
+      "eventCategoryId": 32,
+      "agendaId": 1219,
+      "agendaName": "Transportation and Mobility Commission",
+      "hasAgenda": true,
+      "hasMedia": false,
+      "isPublished": "Published",
+      "externalMediaUrl": "",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1115,
+        "eventId": 0,
+        "address1": "Vancouver City Hall, Aspen Room",
+        "address2": "415 West 6th Street",
+        "city": "Vancouver",
+        "state": "WA ",
+        "zipCode": "98660"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 3108,
+          "type": "Agenda",
+          "name": "TMC Agenda",
+          "url": "stream/VANCOUVERWA/16c9826c-4864-4420-9e13-a932eb65087e.pdf",
+          "publishOn": "2026-10-19T14:25:16.503Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 3149,
+          "type": "Agenda Packet",
+          "name": "TMC Agenda Packet",
+          "url": "stream/VANCOUVERWA/e445063e-971c-44d0-a617-9d93821d3de5.pdf",
+          "publishOn": "2026-10-27T15:01:53.567Z",
+          "sort": 2,
+          "fileType": 2
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ CALDESC
 CALNAME
 CALSCALE
 ccts
+civicclerk
 Clackamas
 codebook
 contentinfo
@@ -60,6 +61,7 @@ nuxt
 oembed
 opencivicdata
 openminutesproject
+oregoncityor
 otpauth
 oxfmt
 oxlint
@@ -91,6 +93,7 @@ upserts
 USDS
 ustar
 USWDS
+vancouverwa
 VCALENDAR
 VEVENT
 videolink
@@ -99,6 +102,8 @@ wayback
 WCAG
 webcal
 WEBVTT
+Wilsonville
+wilsonvilleor
 workerd
 youtu
 ysdc

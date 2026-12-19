@@ -1,0 +1,51 @@
+{
+  "@odata.context": "https://oregoncityor.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 3653,
+      "eventName": "Citizen Involvement Committee",
+      "eventDescription": "",
+      "eventDate": "2026-12-07T19:00:00Z",
+      "startDateTime": "2026-12-07T19:00:00Z",
+      "categoryName": "Citizen Involvement Committee",
+      "eventCategoryId": 34,
+      "agendaId": 3238,
+      "agendaName": "December 7, 2026 Citizen Involvement Committee Meeting",
+      "hasAgenda": true,
+      "hasMedia": true,
+      "isPublished": "Published",
+      "externalMediaUrl": "https://www.youtube.com/watch?v=CeARfTkNb3U",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1282,
+        "eventId": 0,
+        "address1": "625 Center Street",
+        "address2": null,
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9448,
+          "type": "Agenda",
+          "name": "2026-12-07 Citizen Involvement Committee Meeting Agenda",
+          "url": "stream/OREGONCITYOR/12f0028f-2b4e-4b13-9a71-1f4deda8bc95.pdf",
+          "publishOn": "2026-11-30T13:01:12.213Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 9449,
+          "type": "Agenda Packet",
+          "name": "2026-12-07 Citizen Involvement Committee Meeting Agenda Packet",
+          "url": "stream/OREGONCITYOR/129c1981-ae49-4579-8ce7-5b470a6d3f32.pdf",
+          "publishOn": "2026-11-30T13:01:12.213Z",
+          "sort": 2,
+          "fileType": 2
+        }
+      ]
+    }
+  ]
+}
