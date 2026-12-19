@@ -1,0 +1,33 @@
+{
+  "description": "City of Gresham, November 17, 2026: an executive session, a cancelled Redevelopment Commission meeting, a work session and a business meeting with minutes. The year listing is cut to that day's meetings, and the HTML agendas to their agenda-item cells.",
+  "config": {
+    "baseUrl": "https://gresham.primegov.com"
+  },
+  "invalidConfigs": [
+    { "baseUrl": "https://gresham.primegov.com/" },
+    { "baseUrl": "ftp://gresham.primegov.com" }
+  ],
+  "now": "2026-12-19T06:30:00Z",
+  "range": {
+    "from": "2026-11-17",
+    "to": "2026-11-17"
+  },
+  "responses": {
+    "https://gresham.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026": {
+      "file": "responses/archived-2026.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://gresham.primegov.com/api/v2/PublicPortal/ListUpcomingMeetings": {
+      "file": "responses/upcoming.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://gresham.primegov.com/Portal/Meeting?meetingTemplateId=5659": {
+      "file": "responses/meeting-5659.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://gresham.primegov.com/Portal/Meeting?meetingTemplateId=5638": {
+      "file": "responses/meeting-5638.html",
+      "mediaType": "text/html; charset=utf-8"
+    }
+  }
+}

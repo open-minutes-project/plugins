@@ -1,0 +1,535 @@
+{
+  "listing": {
+    "meetings": [
+      {
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "gresham.primegov.com:committee:1"
+          }
+        ],
+        "ref": "2026/928",
+        "start": "2026-11-17T19:30:00.000Z",
+        "title": "Executive Session"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "gresham.primegov.com:committee:2"
+          }
+        ],
+        "ref": "2026/926",
+        "start": "2026-11-17T22:30:00.000Z",
+        "status": "cancelled",
+        "title": "Cancelled Gresham Redevelopment Commission Meeting"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "gresham.primegov.com:committee:1"
+          }
+        ],
+        "ref": "2026/921",
+        "start": "2026-11-18T00:00:00.000Z",
+        "title": "City Council Work Session"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "gresham.primegov.com:committee:1"
+          }
+        ],
+        "ref": "2026/918",
+        "start": "2026-11-18T02:00:00.000Z",
+        "title": "City Council Business Meeting"
+      }
+    ],
+    "raw": [
+      {
+        "body": "[{\"id\":928,\"meetingTypeId\":8,\"committeeId\":1,\"dateTime\":\"2026-11-17T11:30:00\",\"endDateTime\":\"2026-11-17T21:30:00\",\"date\":\"Nov 17, 2026\",\"time\":\"11:30 AM\",\"endTime\":null,\"documentList\":[{\"id\":6752,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-11T00:07:23.023\",\"templateId\":5708,\"meetingId\":928,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/events/50416\",\"swagitId\":\"events/50416\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Executive Session\",\"location\":\"\"},{\"id\":926,\"meetingTypeId\":5,\"committeeId\":2,\"dateTime\":\"2026-11-17T14:30:00\",\"endDateTime\":\"2026-11-17T23:45:00\",\"date\":\"Nov 17, 2026\",\"time\":\"02:30 PM\",\"endTime\":null,\"documentList\":[{\"id\":6782,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-10T23:00:32.037\",\"templateId\":5698,\"meetingId\":926,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Notice of Cancellation\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/events/50409\",\"swagitId\":\"events/50409\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Cancelled Gresham Redevelopment Commission Meeting\",\"location\":\"\"},{\"id\":921,\"meetingTypeId\":7,\"committeeId\":1,\"dateTime\":\"2026-11-17T16:00:00\",\"endDateTime\":\"2026-11-18T01:15:00\",\"date\":\"Nov 17, 2026\",\"time\":\"04:00 PM\",\"endTime\":null,\"documentList\":[{\"id\":6808,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:21:24.253\",\"templateId\":5659,\"meetingId\":921,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Agenda\"},{\"id\":6809,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:21:25.447\",\"templateId\":5659,\"meetingId\":921,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"},{\"id\":6812,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:23:59.767\",\"templateId\":5661,\"meetingId\":921,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/videos/409030\",\"swagitId\":\"videos/409030\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"City Council Work Session\",\"location\":\"\"},{\"id\":918,\"meetingTypeId\":18,\"committeeId\":1,\"dateTime\":\"2026-11-17T18:00:00\",\"endDateTime\":\"2026-11-18T04:00:00\",\"date\":\"Nov 17, 2026\",\"time\":\"06:00 PM\",\"endTime\":null,\"documentList\":[{\"id\":6832,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:28:57.373\",\"templateId\":5638,\"meetingId\":918,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Agenda\"},{\"id\":6833,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:28:59.527\",\"templateId\":5638,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"},{\"id\":6955,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-02T21:50:44.34\",\"templateId\":5639,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":2,\"link\":null,\"templateName\":\"Minutes\"},{\"id\":6836,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:31:43.793\",\"templateId\":5640,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"},{\"id\":6837,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-18T16:52:19.08\",\"templateId\":5643,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":4,\"link\":null,\"templateName\":\"Action Summary\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/videos/409034\",\"swagitId\":\"videos/409034\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"City Council Business Meeting\",\"location\":\"\"}]\n",
+        "mediaType": "application/json; charset=utf-8",
+        "url": "https://gresham.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026"
+      },
+      {
+        "body": "[]\n",
+        "mediaType": "application/json; charset=utf-8",
+        "url": "https://gresham.primegov.com/api/v2/PublicPortal/ListUpcomingMeetings"
+      }
+    ]
+  },
+  "meetings": {
+    "2026/918": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "description": "Move to approve the Business Meeting Minutes for October 20, 2026.\nCity Recorder's Office",
+            "identifiers": [
+              {
+                "scheme": "primegov:gresham.primegov.com:item",
+                "value": "7851"
+              }
+            ],
+            "key": "7851",
+            "title": "Council Meeting Minutes"
+          },
+          {
+            "description": "Move to approve the appointment of Heather Canahai and the reappointments of Harry (Rusty) Allen and Michael Schultze to the Finance Committee.\nOffice of Governance and Management",
+            "identifiers": [
+              {
+                "scheme": "primegov:gresham.primegov.com:item",
+                "value": "7800"
+              }
+            ],
+            "key": "7800",
+            "title": "Finance Committee Appointment and Reappointments"
+          },
+          {
+            "description": "Move to approve the reappointment of Sean Newberry to the Design Commission.\nOffice of Governance and Management",
+            "identifiers": [
+              {
+                "scheme": "primegov:gresham.primegov.com:item",
+                "value": "7801"
+              }
+            ],
+            "key": "7801",
+            "title": "Reappointment to the Design Commission"
+          },
+          {
+            "description": "Move to authorize the City Manager to enter into a contract with DCSE Inc. for an amount not to exceed $160,000 for the purpose of migrating water utility geospatial and vertical asset data to Esri’s Utility Network.\nInformation Technology",
+            "identifiers": [
+              {
+                "scheme": "primegov:gresham.primegov.com:item",
+                "value": "7830"
+              }
+            ],
+            "key": "7830",
+            "title": "Award to Private Business: Utility Migration Project"
+          },
+          {
+            "description": "Move to approve the purchase of a front-end loader from Peterson CAT Machinery in an amount not to exceed $205,615.\nWastewater",
+            "identifiers": [
+              {
+                "scheme": "primegov:gresham.primegov.com:item",
+                "value": "7834"
+              }
+            ],
+            "key": "7834",
+            "title": "Award to Private Business: Purchase of a Front-End Loader"
+          },
+          {
+            "description": "Move to approve Resolution 3728 declaring the public need to acquire real property necessary for construction of the Old Towne Estates Pond Retrofit, authorizing acquisition through negotiation and, if necessary, condemnation.\nWatershed",
+            "identifiers": [
+              {
+                "scheme": "primegov:gresham.primegov.com:item",
+                "value": "7843"
+              }
+            ],
+            "key": "7843",
+            "title": "A resolution declaring the public need to acquire real property for the purpose of constructing a project known as the Old Towne Estates Pond Retrofit"
+          },
+          {
+            "description": "Move to approve Council Order 717 and the enactment reading of Council Bill 11-26.\nCommunity Development",
+            "identifiers": [
+              {
+                "scheme": "primegov:gresham.primegov.com:item",
+                "value": "7849"
+              }
+            ],
+            "key": "7849",
+            "title": "Enactment Reading: Type IV Comprehensive Plan Amendments - Goal 9, Economic Development CPA-25-00645"
+          },
+          {
+            "description": "Staff will provide an update on the first year of implementation of the City’s Three-Year Economic Development Strategy.\nEconomic Development\nJustin Douglas, Economic Development Director\nErika Fitzgerald Senior Economic Development Specialist\n20 minutes",
+            "identifiers": [
+              {
+                "scheme": "primegov:gresham.primegov.com:item",
+                "value": "7864"
+              }
+            ],
+            "key": "7864",
+            "title": "Year 1 Update on the City of Gresham's Three-Year Economic Development Strategy"
+          },
+          {
+            "description": "Teresa Carr, City Manager, will present her monthly report to Council.\n15 minutes",
+            "identifiers": [
+              {
+                "scheme": "primegov:gresham.primegov.com:item",
+                "value": "7850"
+              }
+            ],
+            "key": "7850",
+            "title": "City Manager’s Report"
+          }
+        ],
+        "artifacts": [
+          {
+            "extras": {
+              "documentId": 6833,
+              "templateId": 5638
+            },
+            "mediaType": "application/pdf",
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://gresham.primegov.com/Public/CompiledDocument?meetingTemplateId=5638&compileOutputType=1"
+          },
+          {
+            "extras": {
+              "documentId": 6955,
+              "templateId": 5639
+            },
+            "mediaType": "application/pdf",
+            "title": "Minutes",
+            "type": "minutes",
+            "url": "https://gresham.primegov.com/Public/CompiledDocument?meetingTemplateId=5639&compileOutputType=1"
+          },
+          {
+            "extras": {
+              "documentId": 6836,
+              "templateId": 5640
+            },
+            "mediaType": "application/pdf",
+            "title": "Packet",
+            "type": "packet",
+            "url": "https://gresham.primegov.com/Public/CompiledDocument?meetingTemplateId=5640&compileOutputType=1"
+          },
+          {
+            "extras": {
+              "documentId": 6837,
+              "templateId": 5643
+            },
+            "mediaType": "application/pdf",
+            "title": "Action Summary",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/Public/CompiledDocument?meetingTemplateId=5643&compileOutputType=1"
+          },
+          {
+            "title": "Video",
+            "type": "video",
+            "url": "https://greshamor.new.swagit.com/videos/409034"
+          },
+          {
+            "agendaItemKey": "7851",
+            "title": "Agenda Item",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=91d0df42-c1cb-4a2e-9fae-f85a2b9bd55f"
+          },
+          {
+            "agendaItemKey": "7851",
+            "title": "October 20, 2026 Draft Meeting Minutes",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=8db53269-16a4-4d95-91e5-34c6deb9812a"
+          },
+          {
+            "agendaItemKey": "7800",
+            "title": "Agenda Item",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=07fed21b-eba3-49b6-a2bd-4f4718348ae7"
+          },
+          {
+            "agendaItemKey": "7801",
+            "title": "Agenda Item",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=56937319-4b84-44a8-a3f9-5cf8d03e7bee"
+          },
+          {
+            "agendaItemKey": "7830",
+            "title": "Agenda Item",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=28b48b92-8c9f-4ac7-8acf-77d083bc300f"
+          },
+          {
+            "agendaItemKey": "7830",
+            "title": "Draft DCSE Personal Professional Services Contract",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4abffb80-b031-4530-9755-f1cdd3c21c08"
+          },
+          {
+            "agendaItemKey": "7834",
+            "title": "Agenda Item",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=aaab68da-b6ce-4078-9183-e821893f1835"
+          },
+          {
+            "agendaItemKey": "7843",
+            "title": "Agenda Item",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=9a3dd6b8-7e22-43e4-a643-7c2328b9778f"
+          },
+          {
+            "agendaItemKey": "7843",
+            "title": "RES 3728 OTE Property Resolution DRAFT",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=ca0fafdf-9f37-4da9-a879-15b1acbb1930"
+          },
+          {
+            "agendaItemKey": "7849",
+            "title": "Agenda Item",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=80aed8e8-54a2-40e5-b5f4-bc85d1671ffc"
+          },
+          {
+            "agendaItemKey": "7849",
+            "title": "A. Council Bill 11-26",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=3761b65e-ff3a-4433-94cb-562577300700"
+          },
+          {
+            "agendaItemKey": "7849",
+            "title": "B. Council Order No. 717",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2ada2b36-9d5d-4de4-bd9a-60bd82689fba"
+          },
+          {
+            "agendaItemKey": "7849",
+            "title": "C. Hearing Packet, October 6, 2026",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=43974afd-f82b-4693-a6d8-ea7437fb657e"
+          },
+          {
+            "agendaItemKey": "7849",
+            "title": "D. Signed Planning Commission Recommendation Order",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bc87fec1-540e-4075-8d50-e4169ed2bf7d"
+          },
+          {
+            "agendaItemKey": "7864",
+            "title": "COUNCIL_EcDev Year One Report_2_17Nov2026 1",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=fd177d96-b996-40be-9cb8-e02e0ffdcbc3"
+          },
+          {
+            "agendaItemKey": "7850",
+            "title": "City Manager PowerPoint Presentation",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=aaa620e2-8721-4fe5-844f-6222be021327"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "gresham.primegov.com:committee:1"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "meetingTypeId": 18
+        },
+        "identifiers": [
+          {
+            "scheme": "primegov:gresham.primegov.com:meeting",
+            "value": "918"
+          }
+        ],
+        "ref": "2026/918",
+        "sourceUrl": "https://gresham.primegov.com/public/portal",
+        "start": "2026-11-18T02:00:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "City Council Business Meeting"
+      },
+      "raw": [
+        {
+          "body": "[{\"id\":928,\"meetingTypeId\":8,\"committeeId\":1,\"dateTime\":\"2026-11-17T11:30:00\",\"endDateTime\":\"2026-11-17T21:30:00\",\"date\":\"Nov 17, 2026\",\"time\":\"11:30 AM\",\"endTime\":null,\"documentList\":[{\"id\":6752,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-11T00:07:23.023\",\"templateId\":5708,\"meetingId\":928,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/events/50416\",\"swagitId\":\"events/50416\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Executive Session\",\"location\":\"\"},{\"id\":926,\"meetingTypeId\":5,\"committeeId\":2,\"dateTime\":\"2026-11-17T14:30:00\",\"endDateTime\":\"2026-11-17T23:45:00\",\"date\":\"Nov 17, 2026\",\"time\":\"02:30 PM\",\"endTime\":null,\"documentList\":[{\"id\":6782,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-10T23:00:32.037\",\"templateId\":5698,\"meetingId\":926,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Notice of Cancellation\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/events/50409\",\"swagitId\":\"events/50409\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Cancelled Gresham Redevelopment Commission Meeting\",\"location\":\"\"},{\"id\":921,\"meetingTypeId\":7,\"committeeId\":1,\"dateTime\":\"2026-11-17T16:00:00\",\"endDateTime\":\"2026-11-18T01:15:00\",\"date\":\"Nov 17, 2026\",\"time\":\"04:00 PM\",\"endTime\":null,\"documentList\":[{\"id\":6808,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:21:24.253\",\"templateId\":5659,\"meetingId\":921,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Agenda\"},{\"id\":6809,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:21:25.447\",\"templateId\":5659,\"meetingId\":921,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"},{\"id\":6812,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:23:59.767\",\"templateId\":5661,\"meetingId\":921,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/videos/409030\",\"swagitId\":\"videos/409030\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"City Council Work Session\",\"location\":\"\"},{\"id\":918,\"meetingTypeId\":18,\"committeeId\":1,\"dateTime\":\"2026-11-17T18:00:00\",\"endDateTime\":\"2026-11-18T04:00:00\",\"date\":\"Nov 17, 2026\",\"time\":\"06:00 PM\",\"endTime\":null,\"documentList\":[{\"id\":6832,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:28:57.373\",\"templateId\":5638,\"meetingId\":918,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Agenda\"},{\"id\":6833,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:28:59.527\",\"templateId\":5638,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"},{\"id\":6955,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-02T21:50:44.34\",\"templateId\":5639,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":2,\"link\":null,\"templateName\":\"Minutes\"},{\"id\":6836,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:31:43.793\",\"templateId\":5640,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"},{\"id\":6837,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-18T16:52:19.08\",\"templateId\":5643,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":4,\"link\":null,\"templateName\":\"Action Summary\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/videos/409034\",\"swagitId\":\"videos/409034\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"City Council Business Meeting\",\"location\":\"\"}]\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://gresham.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026"
+        },
+        {
+          "body": "<!DOCTYPE html>\n<html lang=\"en\"><head><title>Meeting</title></head><body>\n<!-- Trimmed fixture: only the agenda-item cells of #MeetingContents are kept. -->\n<div id=\"MeetingContents\"><table class=\"item-table-fromdocx\"><tbody>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_7851\" data-itemid=\"7851\"><p><span>Council Meeting Minutes</span></p><p><span>Move to approve the Business Meeting Minutes for October 20, 2026.</span></p><p><span>City Recorder's Office</span><span></span></p><div class=\"item_contents\" id=\"agenda_item_area_7851\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=91d0df42-c1cb-4a2e-9fae-f85a2b9bd55f\" title=\"Download Agenda Item\"> &nbsp;&nbsp; Agenda Item </a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=8db53269-16a4-4d95-91e5-34c6deb9812a\" title=\"Download October 20, 2026 Draft Meeting Minutes\"> &nbsp;&nbsp;October 20, 2026 Draft Meeting Minutes</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_7800\" data-itemid=\"7800\"><p><span>Finance Committee Appointment and Reappointments</span></p><p><span>Move to approve the appointment of Heather Canahai and the reappointments of Harry (Rusty) Allen and Michael Schultze to the Finance Committee. </span></p><p><span>Office of Governance and Management</span><span></span></p><div class=\"item_contents\" id=\"agenda_item_area_7800\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=07fed21b-eba3-49b6-a2bd-4f4718348ae7\" title=\"Download Agenda Item\"> &nbsp;&nbsp; Agenda Item </a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_7801\" data-itemid=\"7801\"><p><span>Reappointment to the Design Commission</span></p><p><span>Move to approve the reappointment of Sean Newberry to the Design Commission.</span><span>&nbsp;</span></p><p><span>Office of Governance and Management</span><span></span></p><div class=\"item_contents\" id=\"agenda_item_area_7801\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=56937319-4b84-44a8-a3f9-5cf8d03e7bee\" title=\"Download Agenda Item\"> &nbsp;&nbsp; Agenda Item </a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_7830\" data-itemid=\"7830\"><p><span>Award to Private Business: Utility Migration Project</span></p><p><span>Move to authorize the City Manager to enter into a contract with DCSE Inc. for an amount not to exceed $160,000 for the purpose of migrating water utility geospatial and vertical asset data to Esri’s Utility Network.</span></p><p><span>Information Technology</span><span></span></p><div class=\"item_contents\" id=\"agenda_item_area_7830\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=28b48b92-8c9f-4ac7-8acf-77d083bc300f\" title=\"Download Agenda Item\"> &nbsp;&nbsp; Agenda Item </a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=4abffb80-b031-4530-9755-f1cdd3c21c08\" title=\"Download Draft DCSE Personal Professional Services Contract\"> &nbsp;&nbsp;Draft DCSE Personal Professional Services Contract</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_7834\" data-itemid=\"7834\"><p><span>Award to Private Business: Purchase of a Front-End Loader</span></p><p><span>Move to approve the purchase of a front-end loader from Peterson CAT Machinery in an amount not to exceed $205,615.</span></p><p><span>Wastewater</span><span></span></p><div class=\"item_contents\" id=\"agenda_item_area_7834\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=aaab68da-b6ce-4078-9183-e821893f1835\" title=\"Download Agenda Item\"> &nbsp;&nbsp; Agenda Item </a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_7843\" data-itemid=\"7843\"><p><span>A resolution declaring the public need to acquire real property for the purpose of constructing a project known as the Old Towne Estates Pond Retrofit</span></p><p><span>Move to approve Resolution 3728 declaring the public need to acquire real property necessary for construction of the Old Towne Estates Pond Retrofit, authorizing acquisition through negotiation and, if necessary, condemnation. </span></p><p><span>Watershed</span><span></span></p><div class=\"item_contents\" id=\"agenda_item_area_7843\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=9a3dd6b8-7e22-43e4-a643-7c2328b9778f\" title=\"Download Agenda Item\"> &nbsp;&nbsp; Agenda Item </a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=ca0fafdf-9f37-4da9-a879-15b1acbb1930\" title=\"Download RES 3728 OTE Property Resolution DRAFT\"> &nbsp;&nbsp;RES 3728 OTE Property Resolution DRAFT</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_7849\" data-itemid=\"7849\"><p><span>Enactment Reading: Type IV Comprehensive Plan Amendments - Goal 9, Economic Development CPA-25-00645</span></p><p><span>Move to approve Council Order 717 and the enactment reading of Council Bill 11-26.</span></p><p><span>Community Development</span><span></span></p><div class=\"item_contents\" id=\"agenda_item_area_7849\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=80aed8e8-54a2-40e5-b5f4-bc85d1671ffc\" title=\"Download Agenda Item\"> &nbsp;&nbsp; Agenda Item </a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=3761b65e-ff3a-4433-94cb-562577300700\" title=\"Download A. Council Bill 11-26\"> &nbsp;&nbsp;A. Council Bill 11-26</a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=2ada2b36-9d5d-4de4-bd9a-60bd82689fba\" title=\"Download B. Council Order No. 717\"> &nbsp;&nbsp;B. Council Order No. 717</a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=43974afd-f82b-4693-a6d8-ea7437fb657e\" title=\"Download C. Hearing Packet, October 6, 2026\"> &nbsp;&nbsp;C. Hearing Packet, October 6, 2026</a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=bc87fec1-540e-4075-8d50-e4169ed2bf7d\" title=\"Download D. Signed Planning Commission Recommendation Order\"> &nbsp;&nbsp;D. Signed Planning Commission Recommendation Order</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_7864\" data-itemid=\"7864\"><p><span>Year 1 Update on the City of Gresham's Three-Year Economic Development Strategy</span></p><p><span>Staff will provide an update on the first year of implementation of the City’s Three-Year Economic Development Strategy.</span></p><p><span>Economic Development</span></p><p><span>Justin Douglas, Economic Development Director</span><span>&nbsp;</span></p><p><span>Erika Fitzgerald Senior Economic Development Specialist</span><span>&nbsp;</span></p><p><span>20 minutes</span><span></span></p><div class=\"item_contents\" id=\"agenda_item_area_7864\"> <div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=fd177d96-b996-40be-9cb8-e02e0ffdcbc3\" title=\"Download COUNCIL_EcDev Year One Report_2_17Nov2026 1\"> &nbsp;&nbsp;COUNCIL_EcDev Year One Report_2_17Nov2026 1</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_7850\" data-itemid=\"7850\"><p><span>City Manager’s Report</span><span>&nbsp;</span></p><p><span>Teresa Carr, City Manager, will present her monthly report to Council.</span><span>&nbsp;</span></p><p><span>15 minutes</span><span></span></p><div class=\"item_contents\" id=\"agenda_item_area_7850\"> <div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=aaa620e2-8721-4fe5-844f-6222be021327\" title=\"Download City Manager PowerPoint Presentation \"> &nbsp;&nbsp;City Manager PowerPoint Presentation </a> </div></div></td></tr>\n</tbody></table></div>\n</body></html>\n",
+          "mediaType": "text/html; charset=utf-8",
+          "url": "https://gresham.primegov.com/Portal/Meeting?meetingTemplateId=5638"
+        }
+      ]
+    },
+    "2026/921": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "description": "Consideration and discussion to revise the 2011 Council Rules.\nMayor and Council\nCouncil President Keathley\n60 minutes",
+            "identifiers": [
+              {
+                "scheme": "primegov:gresham.primegov.com:item",
+                "value": "7861"
+              }
+            ],
+            "key": "7861",
+            "title": "Council Rules"
+          }
+        ],
+        "artifacts": [
+          {
+            "extras": {
+              "documentId": 6809,
+              "templateId": 5659
+            },
+            "mediaType": "application/pdf",
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://gresham.primegov.com/Public/CompiledDocument?meetingTemplateId=5659&compileOutputType=1"
+          },
+          {
+            "extras": {
+              "documentId": 6812,
+              "templateId": 5661
+            },
+            "mediaType": "application/pdf",
+            "title": "Packet",
+            "type": "packet",
+            "url": "https://gresham.primegov.com/Public/CompiledDocument?meetingTemplateId=5661&compileOutputType=1"
+          },
+          {
+            "title": "Video",
+            "type": "video",
+            "url": "https://greshamor.new.swagit.com/videos/409030"
+          },
+          {
+            "agendaItemKey": "7861",
+            "title": "Council Rule Decision Guide",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=005d2a54-be02-4276-bcb3-9b7eba4145db"
+          },
+          {
+            "agendaItemKey": "7861",
+            "title": "Council Rules Executive Summary",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=00122238-0e44-44a5-8d2e-fd4a52c9f3ac"
+          },
+          {
+            "agendaItemKey": "7861",
+            "title": "Draft Council Rules",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5b8a0580-0463-401e-8a29-28702cead6ff"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "gresham.primegov.com:committee:1"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "meetingTypeId": 7
+        },
+        "identifiers": [
+          {
+            "scheme": "primegov:gresham.primegov.com:meeting",
+            "value": "921"
+          }
+        ],
+        "ref": "2026/921",
+        "sourceUrl": "https://gresham.primegov.com/public/portal",
+        "start": "2026-11-18T00:00:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "City Council Work Session"
+      },
+      "raw": [
+        {
+          "body": "[{\"id\":928,\"meetingTypeId\":8,\"committeeId\":1,\"dateTime\":\"2026-11-17T11:30:00\",\"endDateTime\":\"2026-11-17T21:30:00\",\"date\":\"Nov 17, 2026\",\"time\":\"11:30 AM\",\"endTime\":null,\"documentList\":[{\"id\":6752,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-11T00:07:23.023\",\"templateId\":5708,\"meetingId\":928,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/events/50416\",\"swagitId\":\"events/50416\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Executive Session\",\"location\":\"\"},{\"id\":926,\"meetingTypeId\":5,\"committeeId\":2,\"dateTime\":\"2026-11-17T14:30:00\",\"endDateTime\":\"2026-11-17T23:45:00\",\"date\":\"Nov 17, 2026\",\"time\":\"02:30 PM\",\"endTime\":null,\"documentList\":[{\"id\":6782,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-10T23:00:32.037\",\"templateId\":5698,\"meetingId\":926,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Notice of Cancellation\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/events/50409\",\"swagitId\":\"events/50409\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Cancelled Gresham Redevelopment Commission Meeting\",\"location\":\"\"},{\"id\":921,\"meetingTypeId\":7,\"committeeId\":1,\"dateTime\":\"2026-11-17T16:00:00\",\"endDateTime\":\"2026-11-18T01:15:00\",\"date\":\"Nov 17, 2026\",\"time\":\"04:00 PM\",\"endTime\":null,\"documentList\":[{\"id\":6808,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:21:24.253\",\"templateId\":5659,\"meetingId\":921,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Agenda\"},{\"id\":6809,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:21:25.447\",\"templateId\":5659,\"meetingId\":921,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"},{\"id\":6812,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:23:59.767\",\"templateId\":5661,\"meetingId\":921,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/videos/409030\",\"swagitId\":\"videos/409030\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"City Council Work Session\",\"location\":\"\"},{\"id\":918,\"meetingTypeId\":18,\"committeeId\":1,\"dateTime\":\"2026-11-17T18:00:00\",\"endDateTime\":\"2026-11-18T04:00:00\",\"date\":\"Nov 17, 2026\",\"time\":\"06:00 PM\",\"endTime\":null,\"documentList\":[{\"id\":6832,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:28:57.373\",\"templateId\":5638,\"meetingId\":918,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Agenda\"},{\"id\":6833,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:28:59.527\",\"templateId\":5638,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"},{\"id\":6955,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-02T21:50:44.34\",\"templateId\":5639,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":2,\"link\":null,\"templateName\":\"Minutes\"},{\"id\":6836,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:31:43.793\",\"templateId\":5640,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"},{\"id\":6837,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-18T16:52:19.08\",\"templateId\":5643,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":4,\"link\":null,\"templateName\":\"Action Summary\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/videos/409034\",\"swagitId\":\"videos/409034\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"City Council Business Meeting\",\"location\":\"\"}]\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://gresham.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026"
+        },
+        {
+          "body": "<!DOCTYPE html>\n<html lang=\"en\"><head><title>Meeting</title></head><body>\n<!-- Trimmed fixture: only the agenda-item cells of #MeetingContents are kept. -->\n<div id=\"MeetingContents\"><table class=\"item-table-fromdocx\"><tbody>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_7861\" data-itemid=\"7861\"><p><span>Council Rules</span></p><p><span>Consideration and discussion to revise the 2011 Council Rules.</span></p><p><span>Mayor and Council</span></p><p><span>Council President Keathley</span></p><p><span>60</span><span> minutes</span><span></span></p><div class=\"item_contents\" id=\"agenda_item_area_7861\"> <div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=005d2a54-be02-4276-bcb3-9b7eba4145db\" title=\"Download Council Rule Decision Guide \"> &nbsp;&nbsp;Council Rule Decision Guide </a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=00122238-0e44-44a5-8d2e-fd4a52c9f3ac\" title=\"Download Council Rules Executive Summary \"> &nbsp;&nbsp;Council Rules Executive Summary </a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=5b8a0580-0463-401e-8a29-28702cead6ff\" title=\"Download Draft Council Rules\"> &nbsp;&nbsp;Draft Council Rules</a> </div></div></td></tr>\n</tbody></table></div>\n</body></html>\n",
+          "mediaType": "text/html; charset=utf-8",
+          "url": "https://gresham.primegov.com/Portal/Meeting?meetingTemplateId=5659"
+        }
+      ]
+    },
+    "2026/926": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [
+          {
+            "extras": {
+              "documentId": 6782,
+              "templateId": 5698
+            },
+            "mediaType": "application/pdf",
+            "title": "Notice of Cancellation",
+            "type": "attachment",
+            "url": "https://gresham.primegov.com/Public/CompiledDocument?meetingTemplateId=5698&compileOutputType=1"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "gresham.primegov.com:committee:2"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "meetingTypeId": 5
+        },
+        "identifiers": [
+          {
+            "scheme": "primegov:gresham.primegov.com:meeting",
+            "value": "926"
+          }
+        ],
+        "ref": "2026/926",
+        "sourceUrl": "https://gresham.primegov.com/public/portal",
+        "start": "2026-11-17T22:30:00.000Z",
+        "status": "cancelled",
+        "timeZone": "America/Los_Angeles",
+        "title": "Cancelled Gresham Redevelopment Commission Meeting"
+      },
+      "raw": [
+        {
+          "body": "[{\"id\":928,\"meetingTypeId\":8,\"committeeId\":1,\"dateTime\":\"2026-11-17T11:30:00\",\"endDateTime\":\"2026-11-17T21:30:00\",\"date\":\"Nov 17, 2026\",\"time\":\"11:30 AM\",\"endTime\":null,\"documentList\":[{\"id\":6752,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-11T00:07:23.023\",\"templateId\":5708,\"meetingId\":928,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/events/50416\",\"swagitId\":\"events/50416\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Executive Session\",\"location\":\"\"},{\"id\":926,\"meetingTypeId\":5,\"committeeId\":2,\"dateTime\":\"2026-11-17T14:30:00\",\"endDateTime\":\"2026-11-17T23:45:00\",\"date\":\"Nov 17, 2026\",\"time\":\"02:30 PM\",\"endTime\":null,\"documentList\":[{\"id\":6782,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-10T23:00:32.037\",\"templateId\":5698,\"meetingId\":926,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Notice of Cancellation\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/events/50409\",\"swagitId\":\"events/50409\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Cancelled Gresham Redevelopment Commission Meeting\",\"location\":\"\"},{\"id\":921,\"meetingTypeId\":7,\"committeeId\":1,\"dateTime\":\"2026-11-17T16:00:00\",\"endDateTime\":\"2026-11-18T01:15:00\",\"date\":\"Nov 17, 2026\",\"time\":\"04:00 PM\",\"endTime\":null,\"documentList\":[{\"id\":6808,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:21:24.253\",\"templateId\":5659,\"meetingId\":921,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Agenda\"},{\"id\":6809,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:21:25.447\",\"templateId\":5659,\"meetingId\":921,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"},{\"id\":6812,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:23:59.767\",\"templateId\":5661,\"meetingId\":921,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/videos/409030\",\"swagitId\":\"videos/409030\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"City Council Work Session\",\"location\":\"\"},{\"id\":918,\"meetingTypeId\":18,\"committeeId\":1,\"dateTime\":\"2026-11-17T18:00:00\",\"endDateTime\":\"2026-11-18T04:00:00\",\"date\":\"Nov 17, 2026\",\"time\":\"06:00 PM\",\"endTime\":null,\"documentList\":[{\"id\":6832,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:28:57.373\",\"templateId\":5638,\"meetingId\":918,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Agenda\"},{\"id\":6833,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:28:59.527\",\"templateId\":5638,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"},{\"id\":6955,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-02T21:50:44.34\",\"templateId\":5639,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":2,\"link\":null,\"templateName\":\"Minutes\"},{\"id\":6836,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:31:43.793\",\"templateId\":5640,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"},{\"id\":6837,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-18T16:52:19.08\",\"templateId\":5643,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":4,\"link\":null,\"templateName\":\"Action Summary\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/videos/409034\",\"swagitId\":\"videos/409034\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"City Council Business Meeting\",\"location\":\"\"}]\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://gresham.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026"
+        }
+      ]
+    },
+    "2026/928": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [
+          {
+            "extras": {
+              "documentId": 6752,
+              "templateId": 5708
+            },
+            "mediaType": "application/pdf",
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://gresham.primegov.com/Public/CompiledDocument?meetingTemplateId=5708&compileOutputType=1"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "gresham.primegov.com:committee:1"
+          }
+        ],
+        "closed": true,
+        "extras": {
+          "meetingTypeId": 8
+        },
+        "identifiers": [
+          {
+            "scheme": "primegov:gresham.primegov.com:meeting",
+            "value": "928"
+          }
+        ],
+        "ref": "2026/928",
+        "sourceUrl": "https://gresham.primegov.com/public/portal",
+        "start": "2026-11-17T19:30:00.000Z",
+        "status": "scheduled",
+        "timeZone": "America/Los_Angeles",
+        "title": "Executive Session"
+      },
+      "raw": [
+        {
+          "body": "[{\"id\":928,\"meetingTypeId\":8,\"committeeId\":1,\"dateTime\":\"2026-11-17T11:30:00\",\"endDateTime\":\"2026-11-17T21:30:00\",\"date\":\"Nov 17, 2026\",\"time\":\"11:30 AM\",\"endTime\":null,\"documentList\":[{\"id\":6752,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-11T00:07:23.023\",\"templateId\":5708,\"meetingId\":928,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/events/50416\",\"swagitId\":\"events/50416\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Executive Session\",\"location\":\"\"},{\"id\":926,\"meetingTypeId\":5,\"committeeId\":2,\"dateTime\":\"2026-11-17T14:30:00\",\"endDateTime\":\"2026-11-17T23:45:00\",\"date\":\"Nov 17, 2026\",\"time\":\"02:30 PM\",\"endTime\":null,\"documentList\":[{\"id\":6782,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-10T23:00:32.037\",\"templateId\":5698,\"meetingId\":926,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Notice of Cancellation\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/events/50409\",\"swagitId\":\"events/50409\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Cancelled Gresham Redevelopment Commission Meeting\",\"location\":\"\"},{\"id\":921,\"meetingTypeId\":7,\"committeeId\":1,\"dateTime\":\"2026-11-17T16:00:00\",\"endDateTime\":\"2026-11-18T01:15:00\",\"date\":\"Nov 17, 2026\",\"time\":\"04:00 PM\",\"endTime\":null,\"documentList\":[{\"id\":6808,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:21:24.253\",\"templateId\":5659,\"meetingId\":921,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Agenda\"},{\"id\":6809,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:21:25.447\",\"templateId\":5659,\"meetingId\":921,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"},{\"id\":6812,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-12T17:23:59.767\",\"templateId\":5661,\"meetingId\":921,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/videos/409030\",\"swagitId\":\"videos/409030\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"City Council Work Session\",\"location\":\"\"},{\"id\":918,\"meetingTypeId\":18,\"committeeId\":1,\"dateTime\":\"2026-11-17T18:00:00\",\"endDateTime\":\"2026-11-18T04:00:00\",\"date\":\"Nov 17, 2026\",\"time\":\"06:00 PM\",\"endTime\":null,\"documentList\":[{\"id\":6832,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:28:57.373\",\"templateId\":5638,\"meetingId\":918,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Agenda\"},{\"id\":6833,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:28:59.527\",\"templateId\":5638,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"Agenda\"},{\"id\":6955,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-02T21:50:44.34\",\"templateId\":5639,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":2,\"link\":null,\"templateName\":\"Minutes\"},{\"id\":6836,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-17T16:31:43.793\",\"templateId\":5640,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"},{\"id\":6837,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-11-18T16:52:19.08\",\"templateId\":5643,\"meetingId\":918,\"sortOrder\":2,\"templateSortOrder\":4,\"link\":null,\"templateName\":\"Action Summary\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://greshamor.new.swagit.com/videos/409034\",\"swagitId\":\"videos/409034\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"City Council Business Meeting\",\"location\":\"\"}]\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://gresham.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026"
+        }
+      ]
+    }
+  }
+}

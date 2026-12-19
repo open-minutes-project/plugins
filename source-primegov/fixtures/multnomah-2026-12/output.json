@@ -1,0 +1,356 @@
+{
+  "listing": {
+    "meetings": [
+      {
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "multco.primegov.com:committee:1"
+          }
+        ],
+        "ref": "2026/84",
+        "start": "2026-12-15T17:30:00.000Z",
+        "title": "Board Briefing - 12/15/26"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "multco.primegov.com:committee:1"
+          }
+        ],
+        "ref": "2026/85",
+        "start": "2026-12-17T17:30:00.000Z",
+        "title": "Regular Meeting - 12/17/26"
+      }
+    ],
+    "raw": [
+      {
+        "body": "[{\"id\":84,\"meetingTypeId\":5,\"committeeId\":1,\"dateTime\":\"2026-12-15T09:30:00\",\"endDateTime\":\"2026-12-15T20:00:00\",\"date\":\"Dec 15, 2026\",\"time\":\"09:30 AM\",\"endTime\":null,\"documentList\":[{\"id\":549,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:32:57.483\",\"templateId\":415,\"meetingId\":84,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Minutes\"},{\"id\":550,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:33:19.933\",\"templateId\":415,\"meetingId\":84,\"sortOrder\":2,\"templateSortOrder\":2,\"link\":null,\"templateName\":\"Minutes\"},{\"id\":552,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:32:50.9\",\"templateId\":416,\"meetingId\":84,\"sortOrder\":1,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"HTML Packet\"},{\"id\":553,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:33:15.093\",\"templateId\":416,\"meetingId\":84,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://multcoboard.new.swagit.com/videos/412723\",\"swagitId\":\"videos/412723\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Board Briefing - 12/15/26\",\"location\":\"\"},{\"id\":85,\"meetingTypeId\":2,\"committeeId\":1,\"dateTime\":\"2026-12-17T09:30:00\",\"endDateTime\":\"2026-12-17T20:00:00\",\"date\":\"Dec 17, 2026\",\"time\":\"09:30 AM\",\"endTime\":null,\"documentList\":[{\"id\":582,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:52:56.927\",\"templateId\":420,\"meetingId\":85,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Minutes\"},{\"id\":583,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:53:01.857\",\"templateId\":420,\"meetingId\":85,\"sortOrder\":2,\"templateSortOrder\":2,\"link\":null,\"templateName\":\"Minutes\"},{\"id\":588,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T18:02:18.78\",\"templateId\":421,\"meetingId\":85,\"sortOrder\":1,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"HTML Packet\"},{\"id\":589,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T18:02:25.56\",\"templateId\":421,\"meetingId\":85,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://multcoboard.new.swagit.com/videos/413011\",\"swagitId\":\"videos/413011\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Regular Meeting - 12/17/26\",\"location\":\"\"}]\n",
+        "mediaType": "application/json; charset=utf-8",
+        "url": "https://multco.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026"
+      },
+      {
+        "body": "[]\n",
+        "mediaType": "application/json; charset=utf-8",
+        "url": "https://multco.primegov.com/api/v2/PublicPortal/ListUpcomingMeetings"
+      }
+    ]
+  },
+  "meetings": {
+    "2026/84": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "identifiers": [
+              {
+                "scheme": "primegov:multco.primegov.com:item",
+                "value": "259"
+              }
+            ],
+            "key": "259",
+            "title": "Jail Visits Audit Report"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "primegov:multco.primegov.com:item",
+                "value": "260"
+              }
+            ],
+            "key": "260",
+            "title": "Gift Cards Audit Report"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "primegov:multco.primegov.com:item",
+                "value": "261"
+              }
+            ],
+            "key": "261",
+            "title": "Supportive Housing Services Audit Report"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "primegov:multco.primegov.com:item",
+                "value": "262"
+              }
+            ],
+            "key": "262",
+            "title": "Animal Services Program Updates"
+          }
+        ],
+        "artifacts": [
+          {
+            "extras": {
+              "documentId": 550,
+              "templateId": 415
+            },
+            "mediaType": "application/pdf",
+            "title": "Minutes",
+            "type": "minutes",
+            "url": "https://multco.primegov.com/Public/CompiledDocument?meetingTemplateId=415&compileOutputType=1"
+          },
+          {
+            "extras": {
+              "documentId": 553,
+              "templateId": 416
+            },
+            "mediaType": "application/pdf",
+            "title": "Packet",
+            "type": "packet",
+            "url": "https://multco.primegov.com/Public/CompiledDocument?meetingTemplateId=416&compileOutputType=1"
+          },
+          {
+            "title": "Video",
+            "type": "video",
+            "url": "https://multcoboard.new.swagit.com/videos/412723"
+          },
+          {
+            "agendaItemKey": "259",
+            "title": "APR",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4e55eb4d-9916-475b-844d-c16994c05656"
+          },
+          {
+            "agendaItemKey": "259",
+            "title": "R-15_JailVisitsBoardPresentation",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=2990204b-d29f-45d1-ad75-7ad354473ac8"
+          },
+          {
+            "agendaItemKey": "260",
+            "title": "APR",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=80fd64e6-96d6-4e86-be32-3e08d9981ecb"
+          },
+          {
+            "agendaItemKey": "260",
+            "title": "MultcoAuditorGiftCardsBoardPresentation",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=5b8a7f35-82cc-4e61-97f2-35c0cd99f1e3"
+          },
+          {
+            "agendaItemKey": "261",
+            "title": "APR",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=f5ebef3b-db96-4a07-a581-b5ae83be8406"
+          },
+          {
+            "agendaItemKey": "261",
+            "title": "MultcoAuditorSHS_PSHBoardPresentation",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=dd30c43b-5c6f-49d2-a1fb-d93cb2d8a424"
+          },
+          {
+            "agendaItemKey": "262",
+            "title": "APR",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=89963597-7056-4c1e-a34a-1f7cd8a2f358"
+          },
+          {
+            "agendaItemKey": "262",
+            "title": "Animal Services BOCC Presentation - December 15, 2026.pptx",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=cbc2c144-23f6-4dbe-9e92-2813f16250ef"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "multco.primegov.com:committee:1"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "meetingTypeId": 5
+        },
+        "identifiers": [
+          {
+            "scheme": "primegov:multco.primegov.com:meeting",
+            "value": "84"
+          }
+        ],
+        "ref": "2026/84",
+        "sourceUrl": "https://multco.primegov.com/public/portal",
+        "start": "2026-12-15T17:30:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "Board Briefing - 12/15/26"
+      },
+      "raw": [
+        {
+          "body": "[{\"id\":84,\"meetingTypeId\":5,\"committeeId\":1,\"dateTime\":\"2026-12-15T09:30:00\",\"endDateTime\":\"2026-12-15T20:00:00\",\"date\":\"Dec 15, 2026\",\"time\":\"09:30 AM\",\"endTime\":null,\"documentList\":[{\"id\":549,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:32:57.483\",\"templateId\":415,\"meetingId\":84,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Minutes\"},{\"id\":550,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:33:19.933\",\"templateId\":415,\"meetingId\":84,\"sortOrder\":2,\"templateSortOrder\":2,\"link\":null,\"templateName\":\"Minutes\"},{\"id\":552,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:32:50.9\",\"templateId\":416,\"meetingId\":84,\"sortOrder\":1,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"HTML Packet\"},{\"id\":553,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:33:15.093\",\"templateId\":416,\"meetingId\":84,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://multcoboard.new.swagit.com/videos/412723\",\"swagitId\":\"videos/412723\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Board Briefing - 12/15/26\",\"location\":\"\"},{\"id\":85,\"meetingTypeId\":2,\"committeeId\":1,\"dateTime\":\"2026-12-17T09:30:00\",\"endDateTime\":\"2026-12-17T20:00:00\",\"date\":\"Dec 17, 2026\",\"time\":\"09:30 AM\",\"endTime\":null,\"documentList\":[{\"id\":582,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:52:56.927\",\"templateId\":420,\"meetingId\":85,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Minutes\"},{\"id\":583,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:53:01.857\",\"templateId\":420,\"meetingId\":85,\"sortOrder\":2,\"templateSortOrder\":2,\"link\":null,\"templateName\":\"Minutes\"},{\"id\":588,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T18:02:18.78\",\"templateId\":421,\"meetingId\":85,\"sortOrder\":1,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"HTML Packet\"},{\"id\":589,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T18:02:25.56\",\"templateId\":421,\"meetingId\":85,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://multcoboard.new.swagit.com/videos/413011\",\"swagitId\":\"videos/413011\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Regular Meeting - 12/17/26\",\"location\":\"\"}]\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://multco.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026"
+        },
+        {
+          "body": "<!DOCTYPE html>\n<html lang=\"en\"><head><title>Meeting</title></head><body>\n<!-- Trimmed fixture: only the agenda-item cells of #MeetingContents are kept. -->\n<div id=\"MeetingContents\"><table class=\"item-table-fromdocx\"><tbody>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_259\" data-itemid=\"259\"><p><span>Jail Visits Audit Report</span></p><div class=\"item_contents\" id=\"agenda_item_area_259\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=4e55eb4d-9916-475b-844d-c16994c05656\" title=\"Download APR\"> &nbsp;&nbsp; APR </a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=2990204b-d29f-45d1-ad75-7ad354473ac8\" title=\"Download R-15_JailVisitsBoardPresentation\"> &nbsp;&nbsp;R-15_JailVisitsBoardPresentation</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_260\" data-itemid=\"260\"><p><span>Gift Cards Audit Report</span></p><div class=\"item_contents\" id=\"agenda_item_area_260\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=80fd64e6-96d6-4e86-be32-3e08d9981ecb\" title=\"Download APR\"> &nbsp;&nbsp; APR </a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=5b8a7f35-82cc-4e61-97f2-35c0cd99f1e3\" title=\"Download MultcoAuditorGiftCardsBoardPresentation\"> &nbsp;&nbsp;MultcoAuditorGiftCardsBoardPresentation</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_261\" data-itemid=\"261\"><p><span>Supportive Housing Services Audit Report</span></p><div class=\"item_contents\" id=\"agenda_item_area_261\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=f5ebef3b-db96-4a07-a581-b5ae83be8406\" title=\"Download APR\"> &nbsp;&nbsp; APR </a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=dd30c43b-5c6f-49d2-a1fb-d93cb2d8a424\" title=\"Download MultcoAuditorSHS_PSHBoardPresentation\"> &nbsp;&nbsp;MultcoAuditorSHS_PSHBoardPresentation</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_262\" data-itemid=\"262\"><p><span>Animal Services Program Updates</span></p><div class=\"item_contents\" id=\"agenda_item_area_262\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=89963597-7056-4c1e-a34a-1f7cd8a2f358\" title=\"Download APR\"> &nbsp;&nbsp; APR </a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=cbc2c144-23f6-4dbe-9e92-2813f16250ef\" title=\"Download Animal Services BOCC Presentation - December 15, 2026.pptx\"> &nbsp;&nbsp;Animal Services BOCC Presentation - December 15, 2026.pptx</a> </div></div></td></tr>\n</tbody></table></div>\n</body></html>\n",
+          "mediaType": "text/html; charset=utf-8",
+          "url": "https://multco.primegov.com/Portal/Meeting?meetingTemplateId=416"
+        }
+      ]
+    },
+    "2026/85": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "identifiers": [
+              {
+                "scheme": "primegov:multco.primegov.com:item",
+                "value": "263"
+              }
+            ],
+            "key": "263",
+            "title": "Notice of Intent for the Health Department to apply for up to $500,000 over two years to the Oregon Health Authority"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "primegov:multco.primegov.com:item",
+                "value": "264"
+              }
+            ],
+            "key": "264",
+            "title": "Appointment of one (1) new member to the Library Advisory Board (LAB)"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "primegov:multco.primegov.com:item",
+                "value": "265"
+              }
+            ],
+            "key": "265",
+            "title": "Appointments to LPSCC"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "primegov:multco.primegov.com:item",
+                "value": "258"
+              }
+            ],
+            "key": "258",
+            "title": "Favorable Recommendation of Liquor License Application (Plainview Grocery & Auto Parts 11800 NW Cornelius Pass Road, Portland OR, 97231)"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "primegov:multco.primegov.com:item",
+                "value": "266"
+              }
+            ],
+            "key": "266",
+            "title": "Recognition of Public Service - Multnomah County Chair Vega Pederson"
+          }
+        ],
+        "artifacts": [
+          {
+            "extras": {
+              "documentId": 583,
+              "templateId": 420
+            },
+            "mediaType": "application/pdf",
+            "title": "Minutes",
+            "type": "minutes",
+            "url": "https://multco.primegov.com/Public/CompiledDocument?meetingTemplateId=420&compileOutputType=1"
+          },
+          {
+            "extras": {
+              "documentId": 589,
+              "templateId": 421
+            },
+            "mediaType": "application/pdf",
+            "title": "Packet",
+            "type": "packet",
+            "url": "https://multco.primegov.com/Public/CompiledDocument?meetingTemplateId=421&compileOutputType=1"
+          },
+          {
+            "title": "Video",
+            "type": "video",
+            "url": "https://multcoboard.new.swagit.com/videos/413011"
+          },
+          {
+            "agendaItemKey": "263",
+            "title": "12.17.26 C.1 - Notice of Intent (1) - APPROVED",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=b047c3a7-3ce6-43c0-a36a-fcf930fd4827"
+          },
+          {
+            "agendaItemKey": "264",
+            "title": "12.17.26 C.2 - Appointment of one (1) new member to the Library Advisory Board (LAB)_20261218174105134 - APPROVED",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=205b61bb-9bab-4832-ad27-1ece6721d887"
+          },
+          {
+            "agendaItemKey": "265",
+            "title": "12.17.26 C.3 - Appointments to LPSCC_20261218174114032 - APPROVED",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4788b6be-55bb-4578-aea9-7182868de49d"
+          },
+          {
+            "agendaItemKey": "265",
+            "title": "LPSCC Victim Services Bio for Stephen Fowler 2026",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=4a77abfe-43e2-4765-bd26-294535664ed2"
+          },
+          {
+            "agendaItemKey": "258",
+            "title": "12.17.26 C.4 - Favorable Recommendation of Liquor License Application (Plainview Grocery & Auto_20261218174125833 - APPROVED",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=438d3676-f0f4-4568-a4de-1d32129ed6a7"
+          },
+          {
+            "agendaItemKey": "258",
+            "title": "Letter - Plainview Grocery",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=dcfc024a-c403-4bc8-992a-b46b94e76c0f"
+          },
+          {
+            "agendaItemKey": "266",
+            "title": "APR",
+            "type": "attachment",
+            "url": "https://multco.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=c50108fd-98eb-47da-bdf4-3ab78bb71683"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "primegov:body",
+            "value": "multco.primegov.com:committee:1"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "meetingTypeId": 2
+        },
+        "identifiers": [
+          {
+            "scheme": "primegov:multco.primegov.com:meeting",
+            "value": "85"
+          }
+        ],
+        "ref": "2026/85",
+        "sourceUrl": "https://multco.primegov.com/public/portal",
+        "start": "2026-12-17T17:30:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "Regular Meeting - 12/17/26"
+      },
+      "raw": [
+        {
+          "body": "[{\"id\":84,\"meetingTypeId\":5,\"committeeId\":1,\"dateTime\":\"2026-12-15T09:30:00\",\"endDateTime\":\"2026-12-15T20:00:00\",\"date\":\"Dec 15, 2026\",\"time\":\"09:30 AM\",\"endTime\":null,\"documentList\":[{\"id\":549,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:32:57.483\",\"templateId\":415,\"meetingId\":84,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Minutes\"},{\"id\":550,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:33:19.933\",\"templateId\":415,\"meetingId\":84,\"sortOrder\":2,\"templateSortOrder\":2,\"link\":null,\"templateName\":\"Minutes\"},{\"id\":552,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:32:50.9\",\"templateId\":416,\"meetingId\":84,\"sortOrder\":1,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"HTML Packet\"},{\"id\":553,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:33:15.093\",\"templateId\":416,\"meetingId\":84,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://multcoboard.new.swagit.com/videos/412723\",\"swagitId\":\"videos/412723\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Board Briefing - 12/15/26\",\"location\":\"\"},{\"id\":85,\"meetingTypeId\":2,\"committeeId\":1,\"dateTime\":\"2026-12-17T09:30:00\",\"endDateTime\":\"2026-12-17T20:00:00\",\"date\":\"Dec 17, 2026\",\"time\":\"09:30 AM\",\"endTime\":null,\"documentList\":[{\"id\":582,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:52:56.927\",\"templateId\":420,\"meetingId\":85,\"sortOrder\":1,\"templateSortOrder\":1,\"link\":null,\"templateName\":\"HTML Minutes\"},{\"id\":583,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T17:53:01.857\",\"templateId\":420,\"meetingId\":85,\"sortOrder\":2,\"templateSortOrder\":2,\"link\":null,\"templateName\":\"Minutes\"},{\"id\":588,\"language\":\"en-US\",\"compileOutputType\":3,\"publishStatus\":1,\"publishDate\":\"2026-12-18T18:02:18.78\",\"templateId\":421,\"meetingId\":85,\"sortOrder\":1,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"HTML Packet\"},{\"id\":589,\"language\":\"en-US\",\"compileOutputType\":1,\"publishStatus\":1,\"publishDate\":\"2026-12-18T18:02:25.56\",\"templateId\":421,\"meetingId\":85,\"sortOrder\":2,\"templateSortOrder\":3,\"link\":null,\"templateName\":\"Packet\"}],\"allowPublicSpeaker\":false,\"allowPublicComment\":false,\"isZoomMeeting\":false,\"videoUrl\":\"https://multcoboard.new.swagit.com/videos/413011\",\"swagitId\":\"videos/413011\",\"isMediaManagerVideo\":false,\"externalProviderMeetingId\":null,\"zoomMeetingLink\":null,\"meetingOnline\":false,\"streamCompleted\":true,\"mediaManagerClipPubliclyAvailable\":false,\"meetingState\":3,\"isShowVideoIcon\":true,\"publishDate\":null,\"title\":\"Regular Meeting - 12/17/26\",\"location\":\"\"}]\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://multco.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026"
+        },
+        {
+          "body": "<!DOCTYPE html>\n<html lang=\"en\"><head><title>Meeting</title></head><body>\n<!-- Trimmed fixture: only the agenda-item cells of #MeetingContents are kept. -->\n<div id=\"MeetingContents\"><table class=\"item-table-fromdocx\"><tbody>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_263\" data-itemid=\"263\"><p><span>Notice of Intent for the Health Department to apply for up to $500,000 over two years to the Oregon Health Authority</span></p><div class=\"item_contents\" id=\"agenda_item_area_263\"> <div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=b047c3a7-3ce6-43c0-a36a-fcf930fd4827\" title=\"Download 12.17.26 C.1 - Notice of Intent (1) - APPROVED\"> &nbsp;&nbsp;12.17.26 C.1 - Notice of Intent (1) - APPROVED</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_264\" data-itemid=\"264\"><p><span>Appointment of one (1) new member to the Library Advisory Board (LAB)</span></p><div class=\"item_contents\" id=\"agenda_item_area_264\"> <div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=205b61bb-9bab-4832-ad27-1ece6721d887\" title=\"Download 12.17.26 C.2 - Appointment of one (1) new member to the Library Advisory Board (LAB)_20261218174105134 - APPROVED\"> &nbsp;&nbsp;12.17.26 C.2 - Appointment of one (1) new member to the Library Advisory Board (LAB)_20261218174105134 - APPROVED</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_265\" data-itemid=\"265\"><p><span>Appointments to LPSCC</span></p><div class=\"item_contents\" id=\"agenda_item_area_265\"> <div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=4788b6be-55bb-4578-aea9-7182868de49d\" title=\"Download 12.17.26 C.3 - Appointments to LPSCC_20261218174114032 - APPROVED\"> &nbsp;&nbsp;12.17.26 C.3 - Appointments to LPSCC_20261218174114032 - APPROVED</a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=4a77abfe-43e2-4765-bd26-294535664ed2\" title=\"Download LPSCC Victim Services Bio for Stephen Fowler 2026\"> &nbsp;&nbsp;LPSCC Victim Services Bio for Stephen Fowler 2026</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_258\" data-itemid=\"258\"><p><span>Favorable Recommendation of Liquor License Application (Plainview Grocery &amp; Auto Parts 11800 NW Cornelius Pass Road, Portland OR, 97231)</span></p><div class=\"item_contents\" id=\"agenda_item_area_258\"> <div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=438d3676-f0f4-4568-a4de-1d32129ed6a7\" title=\"Download 12.17.26 C.4 - Favorable Recommendation of Liquor License Application (Plainview Grocery &amp; Auto_20261218174125833 - APPROVED\"> &nbsp;&nbsp;12.17.26 C.4 - Favorable Recommendation of Liquor License Application (Plainview Grocery &amp; Auto_20261218174125833 - APPROVED</a> </div><div class=\"attachment-holder\"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=dcfc024a-c403-4bc8-992a-b46b94e76c0f\" title=\"Download Letter - Plainview Grocery\"> &nbsp;&nbsp;Letter - Plainview Grocery</a> </div></div></td></tr>\n<tr><td class=\"agenda-item\" id=\"AgendaItem_266\" data-itemid=\"266\"><p><span>Recognition of Public Service - Multnomah County Chair Vega Pederson</span></p><div class=\"item_contents\" id=\"agenda_item_area_266\"> <div class=\"attachment-holder \"> &nbsp;&nbsp; <a href=\"/api/compilemeetingattachmenthistory/historyattachment/?historyId=c50108fd-98eb-47da-bdf4-3ab78bb71683\" title=\"Download APR\"> &nbsp;&nbsp; APR </a> </div></div></td></tr>\n</tbody></table></div>\n</body></html>\n",
+          "mediaType": "text/html; charset=utf-8",
+          "url": "https://multco.primegov.com/Portal/Meeting?meetingTemplateId=421"
+        }
+      ]
+    }
+  }
+}
