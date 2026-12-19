@@ -111,6 +111,22 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
+  source-portland-gov:
+    dependencies:
+      '@pma/source-sdk':
+        specifier: workspace:*
+        version: link:../source-sdk
+      node-html-parser:
+        specifier: ^9.0.18
+        version: 9.0.21
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   source-primegov:
     dependencies:
       '@pma/source-sdk':

@@ -13,6 +13,7 @@ kind of site and returns meetings in a common shape.
 | [`source-diligent-community`](source-diligent-community) | Diligent Community (formerly iCompass)          |
 | [`source-civicclerk`](source-civicclerk)                 | CivicClerk portals                              |
 | [`source-clackamas-county`](source-clackamas-county)     | clackamas.us meeting pages                      |
+| [`source-portland-gov`](source-portland-gov)             | portland.gov City Council and committee agendas |
 | [`source-legistar`](source-legistar)                     | Granicus Legistar's Web API                     |
 | [`source-primegov`](source-primegov)                     | PrimeGov public portals                         |
 

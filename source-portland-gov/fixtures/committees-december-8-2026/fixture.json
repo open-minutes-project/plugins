@@ -1,0 +1,30 @@
+{
+  "description": "Committee sessions with a session status, attendance, notes and minutes approvals (December 8), and the cancelled Public Works Committee of November 10, whose items read \"Rescheduled\" and whose notes link its minutes. Pages trimmed to the breadcrumb and main content.",
+  "config": { "baseUrl": "https://www.portland.gov", "maxPages": 5 },
+  "invalidConfigs": [{ "maxPages": 0 }],
+  "now": "2026-12-19T06:30:00Z",
+  "range": { "from": "2026-12-08", "to": "2026-12-08" },
+  "refs": [
+    "/council/agenda/city-life-committee/2026/12/8#26471",
+    "/council/agenda/public-works-committee/2026/12/8#26469",
+    "/council/agenda/public-works-committee/2026/11/10#26188"
+  ],
+  "responses": {
+    "https://www.portland.gov/council/agenda/all?committee=All": {
+      "file": "responses/agenda_all.html",
+      "mediaType": "text/html"
+    },
+    "https://www.portland.gov/council/agenda/city-life-committee/2026/12/8": {
+      "file": "responses/city-life-committee_2026-12-08.html",
+      "mediaType": "text/html"
+    },
+    "https://www.portland.gov/council/agenda/public-works-committee/2026/12/8": {
+      "file": "responses/public-works-committee_2026-12-08.html",
+      "mediaType": "text/html"
+    },
+    "https://www.portland.gov/council/agenda/public-works-committee/2026/11/10": {
+      "file": "responses/public-works-committee_2026-11-10.html",
+      "mediaType": "text/html"
+    }
+  }
+}

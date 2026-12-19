@@ -31,6 +31,7 @@ domhandler
 DTEND
 DTSTAMP
 DTSTART
+efiles
 esbuild
 eventitems
 HACC
@@ -60,6 +61,7 @@ NCPRD
 NCSD
 ncsdtv
 nosniff
+Novick
 nullary
 nums
 nuxt
@@ -72,6 +74,7 @@ otpauth
 oxfmt
 oxlint
 Popolo
+portlandoregon
 primegov
 PRODID
 remoteip
