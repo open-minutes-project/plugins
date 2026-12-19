@@ -12,6 +12,7 @@ kind of site and returns meetings in a common shape.
 | [`source-boardbook`](source-boardbook)                   | BoardBook Premier (school boards)               |
 | [`source-diligent-community`](source-diligent-community) | Diligent Community (formerly iCompass)          |
 | [`source-clackamas-county`](source-clackamas-county)     | clackamas.us meeting pages                      |
+| [`source-primegov`](source-primegov)                     | PrimeGov public portals                         |
 
 Name a plugin `source-<platform>` for a vendor platform (BoardDocs, Legistar) or
 `source-<jurisdiction>` for one government's own site. Start from

@@ -1,0 +1,29 @@
+{
+  "description": "Multnomah County Board of Commissioners, December 2026: the first two meetings on PrimeGov, each with minutes and a packet, read from the HTML packet. The HTML pages are cut to their agenda-item cells.",
+  "config": {
+    "baseUrl": "https://multco.primegov.com"
+  },
+  "now": "2026-12-19T06:30:00Z",
+  "range": {
+    "from": "2026-12-01",
+    "to": "2026-12-31"
+  },
+  "responses": {
+    "https://multco.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2026": {
+      "file": "responses/archived-2026.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://multco.primegov.com/api/v2/PublicPortal/ListUpcomingMeetings": {
+      "file": "responses/upcoming.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://multco.primegov.com/Portal/Meeting?meetingTemplateId=416": {
+      "file": "responses/meeting-416.html",
+      "mediaType": "text/html; charset=utf-8"
+    },
+    "https://multco.primegov.com/Portal/Meeting?meetingTemplateId=421": {
+      "file": "responses/meeting-421.html",
+      "mediaType": "text/html; charset=utf-8"
+    }
+  }
+}

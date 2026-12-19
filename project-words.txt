@@ -14,6 +14,7 @@ CALSCALE
 ccts
 Clackamas
 codebook
+compilemeetingattachmenthistory
 contentinfo
 Councilmatic
 Crockford
@@ -32,6 +33,7 @@ esbuild
 HACC
 happyvalleyor
 highbond
+historyattachment
 hjkmnp
 HSTS
 ical
@@ -47,6 +49,7 @@ lookback
 mediastream
 Milwaukie
 Minutespdf
+multco
 Multnomah
 NCES
 nclack
@@ -64,6 +67,7 @@ otpauth
 oxfmt
 oxlint
 Popolo
+primegov
 PRODID
 remoteip
 sandboxed
@@ -78,6 +82,7 @@ Sparq
 strftime
 Subcomponents
 subrip
+swagit
 TOTP
 TZOFFSETFROM
 TZOFFSETTO
