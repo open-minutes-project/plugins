@@ -44,6 +44,8 @@ interface AgendaResult {
   title: string;
   date: string;
   start: string;
+  /** The heading's words for the time, when more than a clock time. */
+  timeNote?: string;
   closed: boolean;
   closedAuthority?: string;
   agendaItems: AgendaItem[];
@@ -128,6 +130,7 @@ async function readAgenda(ctx: Ctx, id: string): Promise<AgendaResult> {
     title: page.title,
     date: page.date,
     start: zonedToUtc(`${page.date}T${page.time}`, config.timeZone),
+    ...(page.timeNote === undefined ? {} : { timeNote: page.timeNote }),
     closed,
     ...(closedAuthority === undefined ? {} : { closedAuthority }),
     agendaItems,
@@ -186,7 +189,7 @@ function statusOf(
 /** The BoardBook plugin. */
 export default definePlugin<BoardBookConfig>({
   id: PLUGIN_ID,
-  version: "3.0.0",
+  version: "3.1.0",
   configSchema,
   tenant: tenantOf,
 
@@ -269,6 +272,9 @@ export default definePlugin<BoardBookConfig>({
         sourceUrl: agenda.url,
         agendaItems: agenda.agendaItems,
         artifacts,
+        ...(agenda.timeNote === undefined
+          ? {}
+          : { extras: { timeNote: agenda.timeNote } }),
       },
       raw: [agenda.raw, extras.raw, ...minutes.raw],
     };

@@ -24,6 +24,34 @@ describe("parseHeading", () => {
     });
   });
 
+  test("keeps a time written as words, with any clock time in it", () => {
+    expect(
+      parseHeading(
+        "October 14, 2025 5:30 pm OR directly following the preceding Executive Session - Executive Session",
+      ),
+    ).toEqual({
+      date: "2025-10-14",
+      time: "17:30",
+      timeNote: "5:30 pm OR directly following the preceding Executive Session",
+      title: "Executive Session",
+    });
+    expect(
+      parseHeading(
+        "June 23, 2026 Directly After Executive Session - Beaverton School Board Special Meeting",
+      ),
+    ).toEqual({
+      date: "2026-06-23",
+      time: "00:00",
+      timeNote: "Directly After Executive Session",
+      title: "Beaverton School Board Special Meeting",
+    });
+    expect(parseHeading("June 2, 2026 at 6:30 p.m. - Board")).toEqual({
+      date: "2026-06-02",
+      time: "18:30",
+      title: "Board",
+    });
+  });
+
   test("rejects anything else", () => {
     expect(() => parseHeading("Board Meeting")).toThrow(/unrecognized/u);
   });

@@ -41,6 +41,7 @@ const fileSchema = z.object({
 const agendaPage = z.object({
   date: z.iso.date(),
   time: z.string(),
+  timeNote: z.string().min(1).optional(),
   title: z.string().min(1),
   hasPacket: z.boolean(),
   items: z.array(
