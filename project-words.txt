@@ -28,6 +28,7 @@ domhandler
 DTEND
 DTSTAMP
 DTSTART
+efiles
 esbuild
 HACC
 happyvalleyor
@@ -54,6 +55,7 @@ NCPRD
 NCSD
 ncsdtv
 nosniff
+Novick
 nullary
 nums
 nuxt
@@ -64,6 +66,7 @@ otpauth
 oxfmt
 oxlint
 Popolo
+portlandoregon
 PRODID
 remoteip
 sandboxed
