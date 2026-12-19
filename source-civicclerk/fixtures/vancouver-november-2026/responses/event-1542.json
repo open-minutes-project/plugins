@@ -1,0 +1,51 @@
+{
+  "@odata.context": "https://vancouverwa.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 1542,
+      "eventName": "Planning Commission - 2nd Tuesday",
+      "eventDescription": "",
+      "eventDate": "2026-11-10T16:30:00Z",
+      "startDateTime": "2026-11-10T16:30:00Z",
+      "categoryName": "Planning Commission",
+      "eventCategoryId": 30,
+      "agendaId": 1226,
+      "agendaName": "Planning Commission",
+      "hasAgenda": true,
+      "hasMedia": false,
+      "isPublished": "Published",
+      "externalMediaUrl": "",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1100,
+        "eventId": 0,
+        "address1": "Vancouver City Hall, Council Chambers",
+        "address2": "415 West 6th Street",
+        "city": "Vancouver",
+        "state": "WA ",
+        "zipCode": "98660"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 3169,
+          "type": "Agenda",
+          "name": "PC Agenda",
+          "url": "stream/VANCOUVERWA/702832b3-f649-4f05-ba3d-8e937dad5c69.pdf",
+          "publishOn": "2026-11-04T10:36:42.177Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 3166,
+          "type": "Agenda Packet",
+          "name": "PC Agenda Packet",
+          "url": "stream/VANCOUVERWA/b3e863e0-af54-46b4-a03c-18c419964c96.pdf",
+          "publishOn": "2026-11-03T17:21:25.307Z",
+          "sort": 2,
+          "fileType": 2
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ advancedsearch
 agendawatch
 Ahrefs
 apos
+ashx
 Aspose
 autoincrement
 biglocalnews
@@ -12,6 +13,7 @@ CALDESC
 CALNAME
 CALSCALE
 ccts
+civicclerk
 Clackamas
 codebook
 compilemeetingattachmenthistory
@@ -30,6 +32,7 @@ DTEND
 DTSTAMP
 DTSTART
 esbuild
+eventitems
 HACC
 happyvalleyor
 highbond
@@ -63,6 +66,8 @@ nuxt
 oembed
 opencivicdata
 openminutesproject
+oregoncityor
+oregonmetro
 otpauth
 oxfmt
 oxlint
@@ -96,14 +101,18 @@ upserts
 USDS
 ustar
 USWDS
+vancouverwa
 VCALENDAR
 VEVENT
 videolink
 VTIMEZONE
 wayback
 WCAG
+webapi
 webcal
 WEBVTT
+Wilsonville
+wilsonvilleor
 workerd
 youtu
 ysdc

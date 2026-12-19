@@ -1,0 +1,55 @@
+{
+  "description": "Synthetic responses in the Legistar Web API's shape, for a made-up client: a held council meeting with a vote, a consent item, a matter on the agenda twice and an executive session; a scheduled committee meeting; and a cancelled meeting.",
+  "config": {
+    "client": "example"
+  },
+  "invalidConfigs": [
+    {},
+    {
+      "client": "Example"
+    },
+    {
+      "client": "example",
+      "apiBase": "https://webapi.legistar.com/v1/"
+    },
+    {
+      "client": "example",
+      "timeZone": "Mars/Olympus_Mons"
+    }
+  ],
+  "now": "2026-12-12T20:00:00Z",
+  "range": {
+    "from": "2026-12-01",
+    "to": "2026-12-31"
+  },
+  "responses": {
+    "https://webapi.legistar.com/v1/example/events?$filter=EventDate%20ge%20datetime'2026-12-01'%20and%20EventDate%20lt%20datetime'2027-01-01'&$orderby=EventDate%2CEventId&$top=1000&$skip=0": {
+      "file": "responses/events.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://webapi.legistar.com/v1/example/events/1201": {
+      "file": "responses/event-1201.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://webapi.legistar.com/v1/example/events/1201/eventitems?AgendaNote=1&MinutesNote=1&Attachments=1": {
+      "file": "responses/event-1201-items.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://webapi.legistar.com/v1/example/events/1202": {
+      "file": "responses/event-1202.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://webapi.legistar.com/v1/example/events/1202/eventitems?AgendaNote=1&MinutesNote=1&Attachments=1": {
+      "file": "responses/event-1202-items.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://webapi.legistar.com/v1/example/events/1203": {
+      "file": "responses/event-1203.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://webapi.legistar.com/v1/example/events/1203/eventitems?AgendaNote=1&MinutesNote=1&Attachments=1": {
+      "file": "responses/event-1203-items.json",
+      "mediaType": "application/json; charset=utf-8"
+    }
+  }
+}

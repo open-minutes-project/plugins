@@ -1,0 +1,69 @@
+{
+  "@odata.context": "https://vancouverwa.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 1487,
+      "eventName": "City Council Meeting",
+      "eventDescription": "",
+      "eventDate": "2026-11-09T16:00:00Z",
+      "startDateTime": "2026-11-09T16:00:00Z",
+      "categoryName": "City Council",
+      "eventCategoryId": 26,
+      "agendaId": 1092,
+      "agendaName": "City Council Meeting",
+      "hasAgenda": true,
+      "hasMedia": false,
+      "isPublished": "Published",
+      "externalMediaUrl": "",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1045,
+        "eventId": 0,
+        "address1": "Vancouver City Hall, Council Chambers",
+        "address2": "415 West 6th Street",
+        "city": "Vancouver",
+        "state": "WA ",
+        "zipCode": "98660"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 3172,
+          "type": "Agenda",
+          "name": "November 9, 2026 City Council Meeting Agenda",
+          "url": "stream/VANCOUVERWA/b259984c-58e8-4426-877b-ecd4e6005a24.pdf",
+          "publishOn": "2026-11-05T15:20:47.517Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 3173,
+          "type": "Agenda Packet",
+          "name": "November 9, 2026 City Council Meeting Agenda Packet",
+          "url": "stream/VANCOUVERWA/9c3cab7b-2b38-4d08-9ad2-e4286ef390af.pdf",
+          "publishOn": "2026-11-05T15:20:47.517Z",
+          "sort": 2,
+          "fileType": 2
+        },
+        {
+          "fileId": 3242,
+          "type": "Minutes",
+          "name": "November 9, 2026 City Council Meeting Minutes",
+          "url": "stream/VANCOUVERWA/2a4fb068-eee0-4ec5-a18d-4ab05e5abbef.pdf",
+          "publishOn": "2026-12-01T10:25:25.903Z",
+          "sort": 3,
+          "fileType": 4
+        },
+        {
+          "fileId": 3243,
+          "type": "Written Public Testimony",
+          "name": "November 9, 2026 Written Public Testimony",
+          "url": "stream/VANCOUVERWA/a8ab2ce0-2a45-4331-ba13-9f3666770959.pdf",
+          "publishOn": "2026-12-01T10:25:25.903Z",
+          "sort": 5,
+          "fileType": 7
+        }
+      ]
+    }
+  ]
+}

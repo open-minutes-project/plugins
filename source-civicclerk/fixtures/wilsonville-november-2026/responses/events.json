@@ -1,0 +1,106 @@
+{
+  "@odata.context": "https://wilsonvilleor.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 3466,
+      "eventName": "City Council",
+      "eventDescription": "",
+      "eventDate": "2026-11-02T19:00:00Z",
+      "startDateTime": "2026-11-02T19:00:00Z",
+      "categoryName": "City Council",
+      "eventCategoryId": 26,
+      "agendaId": 3257,
+      "agendaName": "City Council",
+      "hasAgenda": true,
+      "hasMedia": true,
+      "isPublished": "Published",
+      "externalMediaUrl": "https://www.youtube.com/live/aXrdgMcd9Yc?si=FkYcTQ1DE2bJ2oXX",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 394,
+        "eventId": 0,
+        "address1": "City Hall",
+        "address2": "29799 SW Town Center Loop E",
+        "city": "Wilsonville",
+        "state": "OR",
+        "zipCode": "97070"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 6186,
+          "type": "Agenda",
+          "name": "Agenda",
+          "url": "stream/WILSONVILLEOR/adb6805a-c5ef-4a2a-8a4e-8044861d2723.pdf",
+          "publishOn": "2026-11-02T16:27:09.367Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 6192,
+          "type": "Agenda Packet",
+          "name": "Packet",
+          "url": "stream/WILSONVILLEOR/44f48670-b9ab-43df-b184-7e2900e38e4b.pdf",
+          "publishOn": "2026-11-02T16:26:48.087Z",
+          "sort": 2,
+          "fileType": 2
+        },
+        {
+          "fileId": 6301,
+          "type": "Minutes",
+          "name": "Minutes",
+          "url": "stream/WILSONVILLEOR/43ba7657-1f09-4daa-acb5-a8970a86fc2d.pdf",
+          "publishOn": "2026-12-10T10:53:16.013Z",
+          "sort": 3,
+          "fileType": 4
+        }
+      ]
+    },
+    {
+      "id": 3562,
+      "eventName": "Tourism Promotion Committee",
+      "eventDescription": "",
+      "eventDate": "2026-11-04T10:30:00Z",
+      "startDateTime": "2026-11-04T10:30:00Z",
+      "categoryName": "Tourism Promotion Committee",
+      "eventCategoryId": 36,
+      "agendaId": 3281,
+      "agendaName": "Tourism Promotion Committee",
+      "hasAgenda": true,
+      "hasMedia": false,
+      "isPublished": "Published",
+      "externalMediaUrl": "",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 491,
+        "eventId": 0,
+        "address1": "City Hall",
+        "address2": "29799 SW Town Center Loop E",
+        "city": "Wilsonville",
+        "state": "OR",
+        "zipCode": "97070"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 6188,
+          "type": "Agenda",
+          "name": "Agenda",
+          "url": "stream/WILSONVILLEOR/9152988b-862b-4ee4-825c-bc8bea40d122.pdf",
+          "publishOn": "2026-10-29T08:32:30.88Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 6189,
+          "type": "Agenda Packet",
+          "name": "Agenda Packet",
+          "url": "stream/WILSONVILLEOR/a707c16a-9578-4352-b229-7ace198ed686.pdf",
+          "publishOn": "2026-10-29T08:32:30.88Z",
+          "sort": 2,
+          "fileType": 2
+        }
+      ]
+    }
+  ]
+}

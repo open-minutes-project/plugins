@@ -1,0 +1,51 @@
+{
+  "@odata.context": "https://oregoncityor.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 3478,
+      "eventName": "Urban Renewal Commission Meeting - June 03, 2026",
+      "eventDescription": "",
+      "eventDate": "2026-06-03T18:00:00Z",
+      "startDateTime": "2026-06-03T18:00:00Z",
+      "categoryName": "Urban Renewal Commission",
+      "eventCategoryId": 28,
+      "agendaId": 3143,
+      "agendaName": "Urban Renewal Commission Meeting - June 03, 2026",
+      "hasAgenda": true,
+      "hasMedia": true,
+      "isPublished": "Published",
+      "externalMediaUrl": "https://www.youtube.com/watch?v=iSX2lKE0nGk",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1107,
+        "eventId": 0,
+        "address1": "1234 Linn Avenue",
+        "address2": null,
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9073,
+          "type": "Agenda",
+          "name": "Agenda V1",
+          "url": "stream/OREGONCITYOR/37c4b649-8346-4c9b-9558-d954f66c2a19.pdf",
+          "publishOn": "2026-05-27T16:54:35.99Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 9074,
+          "type": "Agenda Packet",
+          "name": "Packet V1",
+          "url": "stream/OREGONCITYOR/bf260902-f61f-4cac-abf5-d4a4470080e0.pdf",
+          "publishOn": "2026-05-27T16:54:35.99Z",
+          "sort": 2,
+          "fileType": 2
+        }
+      ]
+    }
+  ]
+}
