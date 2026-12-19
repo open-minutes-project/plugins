@@ -1,0 +1,51 @@
+{
+  "@odata.context": "https://vancouverwa.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 1820,
+      "eventName": "Lodging Tax Advisory Committee",
+      "eventDescription": "",
+      "eventDate": "2026-11-06T12:00:00Z",
+      "startDateTime": "2026-11-06T12:00:00Z",
+      "categoryName": "Lodging Tax Advisory Committee",
+      "eventCategoryId": 38,
+      "agendaId": 1247,
+      "agendaName": "Lodging Tax Advisory Committee Meeting",
+      "hasAgenda": true,
+      "hasMedia": false,
+      "isPublished": "Published",
+      "externalMediaUrl": "",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1378,
+        "eventId": 0,
+        "address1": "Aspen Room, 415 W 6th Street",
+        "address2": null,
+        "city": "Vancouver",
+        "state": "WA",
+        "zipCode": "98660-1995"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 3279,
+          "type": "Agenda",
+          "name": "November 6, 2026 LTAC Agenda",
+          "url": "stream/VANCOUVERWA/ebf177d6-a1bc-48a3-a2dc-38a65e15e5be.pdf",
+          "publishOn": "2026-12-18T13:21:21.883Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 3278,
+          "type": "Minutes",
+          "name": "November 6, 2026 LTAC Minutes - Signed",
+          "url": "stream/VANCOUVERWA/7b69bfd3-7b73-461d-948e-542af3aa1a43.pdf",
+          "publishOn": "2026-12-18T13:20:24.677Z",
+          "sort": 3,
+          "fileType": 4
+        }
+      ]
+    }
+  ]
+}

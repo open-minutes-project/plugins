@@ -1,0 +1,42 @@
+{
+  "@odata.context": "https://oregoncityor.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 3599,
+      "eventName": "Natural Resources Committee - CANCELLED",
+      "eventDescription": "CANCELED",
+      "eventDate": "2026-12-09T18:30:00Z",
+      "startDateTime": "2026-12-09T18:30:00Z",
+      "categoryName": "Natural Resources Committee",
+      "eventCategoryId": 35,
+      "agendaId": 3248,
+      "agendaName": "12-9-2026 Natural Resources Committee - CANCELLED",
+      "hasAgenda": true,
+      "hasMedia": false,
+      "isPublished": "Published",
+      "externalMediaUrl": "",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1228,
+        "eventId": 0,
+        "address1": "695 Warner Parrott Rd",
+        "address2": null,
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9480,
+          "type": "Agenda",
+          "name": "12-9-2026 NRC Agenda - CANCELLED",
+          "url": "stream/OREGONCITYOR/4a41c05f-05d3-43e2-946e-d33901d74423.pdf",
+          "publishOn": "2026-12-08T13:18:44.64Z",
+          "sort": 1,
+          "fileType": 1
+        }
+      ]
+    }
+  ]
+}

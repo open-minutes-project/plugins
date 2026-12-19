@@ -1,0 +1,170 @@
+{
+  "listing": {
+    "meetings": [
+      {
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "26"
+          }
+        ],
+        "ref": "3466",
+        "start": "2026-11-03T03:00:00.000Z",
+        "title": "City Council"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "36"
+          }
+        ],
+        "ref": "3562",
+        "start": "2026-11-04T18:30:00.000Z",
+        "title": "Tourism Promotion Committee"
+      }
+    ],
+    "raw": [
+      {
+        "body": "{\n  \"@odata.context\": \"https://wilsonvilleor.api.civicclerk.com/v1/$metadata#Events\",\n  \"value\": [\n    {\n      \"id\": 3466,\n      \"eventName\": \"City Council\",\n      \"eventDescription\": \"\",\n      \"eventDate\": \"2026-11-02T19:00:00Z\",\n      \"startDateTime\": \"2026-11-02T19:00:00Z\",\n      \"categoryName\": \"City Council\",\n      \"eventCategoryId\": 26,\n      \"agendaId\": 3257,\n      \"agendaName\": \"City Council\",\n      \"hasAgenda\": true,\n      \"hasMedia\": true,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"https://www.youtube.com/live/aXrdgMcd9Yc?si=FkYcTQ1DE2bJ2oXX\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 394,\n        \"eventId\": 0,\n        \"address1\": \"City Hall\",\n        \"address2\": \"29799 SW Town Center Loop E\",\n        \"city\": \"Wilsonville\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97070\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 6186,\n          \"type\": \"Agenda\",\n          \"name\": \"Agenda\",\n          \"url\": \"stream/WILSONVILLEOR/adb6805a-c5ef-4a2a-8a4e-8044861d2723.pdf\",\n          \"publishOn\": \"2026-11-02T16:27:09.367Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        },\n        {\n          \"fileId\": 6192,\n          \"type\": \"Agenda Packet\",\n          \"name\": \"Packet\",\n          \"url\": \"stream/WILSONVILLEOR/44f48670-b9ab-43df-b184-7e2900e38e4b.pdf\",\n          \"publishOn\": \"2026-11-02T16:26:48.087Z\",\n          \"sort\": 2,\n          \"fileType\": 2\n        },\n        {\n          \"fileId\": 6301,\n          \"type\": \"Minutes\",\n          \"name\": \"Minutes\",\n          \"url\": \"stream/WILSONVILLEOR/43ba7657-1f09-4daa-acb5-a8970a86fc2d.pdf\",\n          \"publishOn\": \"2026-12-10T10:53:16.013Z\",\n          \"sort\": 3,\n          \"fileType\": 4\n        }\n      ]\n    },\n    {\n      \"id\": 3562,\n      \"eventName\": \"Tourism Promotion Committee\",\n      \"eventDescription\": \"\",\n      \"eventDate\": \"2026-11-04T10:30:00Z\",\n      \"startDateTime\": \"2026-11-04T10:30:00Z\",\n      \"categoryName\": \"Tourism Promotion Committee\",\n      \"eventCategoryId\": 36,\n      \"agendaId\": 3281,\n      \"agendaName\": \"Tourism Promotion Committee\",\n      \"hasAgenda\": true,\n      \"hasMedia\": false,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 491,\n        \"eventId\": 0,\n        \"address1\": \"City Hall\",\n        \"address2\": \"29799 SW Town Center Loop E\",\n        \"city\": \"Wilsonville\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97070\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 6188,\n          \"type\": \"Agenda\",\n          \"name\": \"Agenda\",\n          \"url\": \"stream/WILSONVILLEOR/9152988b-862b-4ee4-825c-bc8bea40d122.pdf\",\n          \"publishOn\": \"2026-10-29T08:32:30.88Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        },\n        {\n          \"fileId\": 6189,\n          \"type\": \"Agenda Packet\",\n          \"name\": \"Agenda Packet\",\n          \"url\": \"stream/WILSONVILLEOR/a707c16a-9578-4352-b229-7ace198ed686.pdf\",\n          \"publishOn\": \"2026-10-29T08:32:30.88Z\",\n          \"sort\": 2,\n          \"fileType\": 2\n        }\n      ]\n    }\n  ]\n}\n",
+        "mediaType": "application/json",
+        "url": "https://wilsonvilleor.api.civicclerk.com/v1/Events?$filter=startDateTime%20ge%202026-11-01%20and%20startDateTime%20lt%202026-11-08&$orderby=startDateTime"
+      }
+    ]
+  },
+  "meetings": {
+    "3466": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [
+          {
+            "extras": {
+              "fileId": 6186,
+              "fileType": "Agenda"
+            },
+            "mediaType": "application/pdf",
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://wilsonvilleor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6186,plainText=false)"
+          },
+          {
+            "extras": {
+              "fileId": 6192,
+              "fileType": "Agenda Packet"
+            },
+            "mediaType": "application/pdf",
+            "title": "Packet",
+            "type": "packet",
+            "url": "https://wilsonvilleor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6192,plainText=false)"
+          },
+          {
+            "extras": {
+              "fileId": 6301,
+              "fileType": "Minutes"
+            },
+            "mediaType": "application/pdf",
+            "title": "Minutes",
+            "type": "minutes",
+            "url": "https://wilsonvilleor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6301,plainText=false)"
+          },
+          {
+            "title": "Video",
+            "type": "video",
+            "url": "https://www.youtube.com/live/aXrdgMcd9Yc?si=FkYcTQ1DE2bJ2oXX"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "26"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "agendaId": 3257,
+          "categoryId": 26,
+          "categoryName": "City Council"
+        },
+        "identifiers": [
+          {
+            "scheme": "civicclerk:wilsonvilleor:event",
+            "value": "3466"
+          }
+        ],
+        "location": "City Hall, 29799 SW Town Center Loop E, Wilsonville, OR 97070",
+        "ref": "3466",
+        "sourceUrl": "https://wilsonvilleor.portal.civicclerk.com/event/3466/files",
+        "start": "2026-11-03T03:00:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "City Council"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"@odata.context\": \"https://wilsonvilleor.api.civicclerk.com/v1/$metadata#Events\",\n  \"value\": [\n    {\n      \"id\": 3466,\n      \"eventName\": \"City Council\",\n      \"eventDescription\": \"\",\n      \"eventDate\": \"2026-11-02T19:00:00Z\",\n      \"startDateTime\": \"2026-11-02T19:00:00Z\",\n      \"categoryName\": \"City Council\",\n      \"eventCategoryId\": 26,\n      \"agendaId\": 3257,\n      \"agendaName\": \"City Council\",\n      \"hasAgenda\": true,\n      \"hasMedia\": true,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"https://www.youtube.com/live/aXrdgMcd9Yc?si=FkYcTQ1DE2bJ2oXX\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 394,\n        \"eventId\": 0,\n        \"address1\": \"City Hall\",\n        \"address2\": \"29799 SW Town Center Loop E\",\n        \"city\": \"Wilsonville\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97070\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 6186,\n          \"type\": \"Agenda\",\n          \"name\": \"Agenda\",\n          \"url\": \"stream/WILSONVILLEOR/adb6805a-c5ef-4a2a-8a4e-8044861d2723.pdf\",\n          \"publishOn\": \"2026-11-02T16:27:09.367Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        },\n        {\n          \"fileId\": 6192,\n          \"type\": \"Agenda Packet\",\n          \"name\": \"Packet\",\n          \"url\": \"stream/WILSONVILLEOR/44f48670-b9ab-43df-b184-7e2900e38e4b.pdf\",\n          \"publishOn\": \"2026-11-02T16:26:48.087Z\",\n          \"sort\": 2,\n          \"fileType\": 2\n        },\n        {\n          \"fileId\": 6301,\n          \"type\": \"Minutes\",\n          \"name\": \"Minutes\",\n          \"url\": \"stream/WILSONVILLEOR/43ba7657-1f09-4daa-acb5-a8970a86fc2d.pdf\",\n          \"publishOn\": \"2026-12-10T10:53:16.013Z\",\n          \"sort\": 3,\n          \"fileType\": 4\n        }\n      ]\n    }\n  ]\n}\n",
+          "mediaType": "application/json",
+          "url": "https://wilsonvilleor.api.civicclerk.com/v1/Events?$filter=id%20eq%203466&$orderby=startDateTime"
+        }
+      ]
+    },
+    "3562": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [
+          {
+            "extras": {
+              "fileId": 6188,
+              "fileType": "Agenda"
+            },
+            "mediaType": "application/pdf",
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://wilsonvilleor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6188,plainText=false)"
+          },
+          {
+            "extras": {
+              "fileId": 6189,
+              "fileType": "Agenda Packet"
+            },
+            "mediaType": "application/pdf",
+            "title": "Agenda Packet",
+            "type": "packet",
+            "url": "https://wilsonvilleor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6189,plainText=false)"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "36"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "agendaId": 3281,
+          "categoryId": 36,
+          "categoryName": "Tourism Promotion Committee"
+        },
+        "identifiers": [
+          {
+            "scheme": "civicclerk:wilsonvilleor:event",
+            "value": "3562"
+          }
+        ],
+        "location": "City Hall, 29799 SW Town Center Loop E, Wilsonville, OR 97070",
+        "ref": "3562",
+        "sourceUrl": "https://wilsonvilleor.portal.civicclerk.com/event/3562/files",
+        "start": "2026-11-04T18:30:00.000Z",
+        "status": "scheduled",
+        "timeZone": "America/Los_Angeles",
+        "title": "Tourism Promotion Committee"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"@odata.context\": \"https://wilsonvilleor.api.civicclerk.com/v1/$metadata#Events\",\n  \"value\": [\n    {\n      \"id\": 3562,\n      \"eventName\": \"Tourism Promotion Committee\",\n      \"eventDescription\": \"\",\n      \"eventDate\": \"2026-11-04T10:30:00Z\",\n      \"startDateTime\": \"2026-11-04T10:30:00Z\",\n      \"categoryName\": \"Tourism Promotion Committee\",\n      \"eventCategoryId\": 36,\n      \"agendaId\": 3281,\n      \"agendaName\": \"Tourism Promotion Committee\",\n      \"hasAgenda\": true,\n      \"hasMedia\": false,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 491,\n        \"eventId\": 0,\n        \"address1\": \"City Hall\",\n        \"address2\": \"29799 SW Town Center Loop E\",\n        \"city\": \"Wilsonville\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97070\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 6188,\n          \"type\": \"Agenda\",\n          \"name\": \"Agenda\",\n          \"url\": \"stream/WILSONVILLEOR/9152988b-862b-4ee4-825c-bc8bea40d122.pdf\",\n          \"publishOn\": \"2026-10-29T08:32:30.88Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        },\n        {\n          \"fileId\": 6189,\n          \"type\": \"Agenda Packet\",\n          \"name\": \"Agenda Packet\",\n          \"url\": \"stream/WILSONVILLEOR/a707c16a-9578-4352-b229-7ace198ed686.pdf\",\n          \"publishOn\": \"2026-10-29T08:32:30.88Z\",\n          \"sort\": 2,\n          \"fileType\": 2\n        }\n      ]\n    }\n  ]\n}\n",
+          "mediaType": "application/json",
+          "url": "https://wilsonvilleor.api.civicclerk.com/v1/Events?$filter=id%20eq%203562&$orderby=startDateTime"
+        }
+      ]
+    }
+  }
+}

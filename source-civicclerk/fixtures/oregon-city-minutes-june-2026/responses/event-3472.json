@@ -1,0 +1,60 @@
+{
+  "@odata.context": "https://oregoncityor.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 3472,
+      "eventName": "Citizen Involvement Committee",
+      "eventDescription": "",
+      "eventDate": "2026-06-01T19:00:00Z",
+      "startDateTime": "2026-06-01T19:00:00Z",
+      "categoryName": "Citizen Involvement Committee",
+      "eventCategoryId": 34,
+      "agendaId": 3139,
+      "agendaName": "June 1, 2026 Citizen Involvement Committee Meeting",
+      "hasAgenda": true,
+      "hasMedia": true,
+      "isPublished": "Published",
+      "externalMediaUrl": "https://www.youtube.com/watch?v=pw4g2DQqNpM",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1101,
+        "eventId": 0,
+        "address1": "625 Center Street",
+        "address2": null,
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9069,
+          "type": "Agenda",
+          "name": "2026-06-01 Citizen Involvement Committee Agenda",
+          "url": "stream/OREGONCITYOR/6ba4977c-9cfe-4c9c-8080-82d696729932.pdf",
+          "publishOn": "2026-05-26T15:35:25.217Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 9070,
+          "type": "Agenda Packet",
+          "name": "2026-06-01 Citizen Involvement Committee Agenda Packet",
+          "url": "stream/OREGONCITYOR/0c3bc903-9f1c-40c7-9ea2-444f12a7bb09.pdf",
+          "publishOn": "2026-05-26T15:35:25.217Z",
+          "sort": 2,
+          "fileType": 2
+        },
+        {
+          "fileId": 9210,
+          "type": "Minutes",
+          "name": "2026-06-01 Citizen Involvement Committee Meeting Minutes",
+          "url": "stream/OREGONCITYOR/3f4cb071-f034-48b1-b85e-7bf9ddc57fcf.pdf",
+          "publishOn": "2026-08-06T14:43:02.677Z",
+          "sort": 3,
+          "fileType": 4
+        }
+      ]
+    }
+  ]
+}

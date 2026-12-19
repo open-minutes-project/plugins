@@ -1,0 +1,207 @@
+{
+  "@odata.context": "https://oregoncityor.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 3479,
+      "eventName": "Library Board Overdue Fine Committee Mtg - 06/01/2026",
+      "eventDescription": "",
+      "eventDate": "2026-06-01T14:30:00Z",
+      "startDateTime": "2026-06-01T14:30:00Z",
+      "categoryName": "Library Board",
+      "eventCategoryId": 33,
+      "agendaId": 3146,
+      "agendaName": "Library Board Overdue Fine Committee Meting - 06/01/26",
+      "hasAgenda": true,
+      "hasMedia": false,
+      "isPublished": "Published",
+      "externalMediaUrl": "",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1108,
+        "eventId": 0,
+        "address1": "606 John Adams Street",
+        "address2": null,
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9078,
+          "type": "Agenda",
+          "name": "agenda_lib_bd__overdue_fine_comm_2026_06_01",
+          "url": "stream/OREGONCITYOR/b4537bb9-be47-4dd5-8b23-816cb641b555.pdf",
+          "publishOn": "2026-05-28T12:07:44.197Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 9080,
+          "type": "Agenda Packet",
+          "name": "packet_lib_bd_overdue_fine_comm_2026_06_01",
+          "url": "stream/OREGONCITYOR/29388f0a-4063-4bd3-8064-b336f38e7a63.pdf",
+          "publishOn": "2026-05-28T12:07:44.197Z",
+          "sort": 2,
+          "fileType": 2
+        },
+        {
+          "fileId": 9179,
+          "type": "Minutes",
+          "name": "minues_lib_board_overdue_6.1.26",
+          "url": "stream/OREGONCITYOR/3c1eb8e2-b9ba-4f11-aea7-5085e2c9294e.pdf",
+          "publishOn": "2026-07-12T14:18:40.18Z",
+          "sort": 3,
+          "fileType": 4
+        }
+      ]
+    },
+    {
+      "id": 3472,
+      "eventName": "Citizen Involvement Committee",
+      "eventDescription": "",
+      "eventDate": "2026-06-01T19:00:00Z",
+      "startDateTime": "2026-06-01T19:00:00Z",
+      "categoryName": "Citizen Involvement Committee",
+      "eventCategoryId": 34,
+      "agendaId": 3139,
+      "agendaName": "June 1, 2026 Citizen Involvement Committee Meeting",
+      "hasAgenda": true,
+      "hasMedia": true,
+      "isPublished": "Published",
+      "externalMediaUrl": "https://www.youtube.com/watch?v=pw4g2DQqNpM",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1101,
+        "eventId": 0,
+        "address1": "625 Center Street",
+        "address2": null,
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9069,
+          "type": "Agenda",
+          "name": "2026-06-01 Citizen Involvement Committee Agenda",
+          "url": "stream/OREGONCITYOR/6ba4977c-9cfe-4c9c-8080-82d696729932.pdf",
+          "publishOn": "2026-05-26T15:35:25.217Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 9070,
+          "type": "Agenda Packet",
+          "name": "2026-06-01 Citizen Involvement Committee Agenda Packet",
+          "url": "stream/OREGONCITYOR/0c3bc903-9f1c-40c7-9ea2-444f12a7bb09.pdf",
+          "publishOn": "2026-05-26T15:35:25.217Z",
+          "sort": 2,
+          "fileType": 2
+        },
+        {
+          "fileId": 9210,
+          "type": "Minutes",
+          "name": "2026-06-01 Citizen Involvement Committee Meeting Minutes",
+          "url": "stream/OREGONCITYOR/3f4cb071-f034-48b1-b85e-7bf9ddc57fcf.pdf",
+          "publishOn": "2026-08-06T14:43:02.677Z",
+          "sort": 3,
+          "fileType": 4
+        }
+      ]
+    },
+    {
+      "id": 3478,
+      "eventName": "Urban Renewal Commission Meeting - June 03, 2026",
+      "eventDescription": "",
+      "eventDate": "2026-06-03T18:00:00Z",
+      "startDateTime": "2026-06-03T18:00:00Z",
+      "categoryName": "Urban Renewal Commission",
+      "eventCategoryId": 28,
+      "agendaId": 3143,
+      "agendaName": "Urban Renewal Commission Meeting - June 03, 2026",
+      "hasAgenda": true,
+      "hasMedia": true,
+      "isPublished": "Published",
+      "externalMediaUrl": "https://www.youtube.com/watch?v=iSX2lKE0nGk",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1107,
+        "eventId": 0,
+        "address1": "1234 Linn Avenue",
+        "address2": null,
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9073,
+          "type": "Agenda",
+          "name": "Agenda V1",
+          "url": "stream/OREGONCITYOR/37c4b649-8346-4c9b-9558-d954f66c2a19.pdf",
+          "publishOn": "2026-05-27T16:54:35.99Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 9074,
+          "type": "Agenda Packet",
+          "name": "Packet V1",
+          "url": "stream/OREGONCITYOR/bf260902-f61f-4cac-abf5-d4a4470080e0.pdf",
+          "publishOn": "2026-05-27T16:54:35.99Z",
+          "sort": 2,
+          "fileType": 2
+        }
+      ]
+    },
+    {
+      "id": 3232,
+      "eventName": "City Commission Regular Meeting",
+      "eventDescription": "",
+      "eventDate": "2026-06-03T19:00:00Z",
+      "startDateTime": "2026-06-03T19:00:00Z",
+      "categoryName": "City Commission",
+      "eventCategoryId": 26,
+      "agendaId": 3123,
+      "agendaName": "City Commission Regular Meeting - June 03, 2026",
+      "hasAgenda": true,
+      "hasMedia": true,
+      "isPublished": "Published",
+      "externalMediaUrl": "https://www.youtube.com/watch?v=dnmvMXHD3ZE",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 860,
+        "eventId": 0,
+        "address1": "Hanlon Commission Chambers",
+        "address2": " 1234 Linn Ave",
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9071,
+          "type": "Agenda",
+          "name": "Agenda V1",
+          "url": "stream/OREGONCITYOR/314a8ee6-f26e-44b6-9d7b-c022cba9e8d1.pdf",
+          "publishOn": "2026-05-27T16:52:26.177Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 9094,
+          "type": "Agenda Packet",
+          "name": "Packet v3",
+          "url": "stream/OREGONCITYOR/7473028d-7b4c-495d-b6f5-bcfdaf324f13.pdf",
+          "publishOn": "2026-06-03T20:01:16.303Z",
+          "sort": 2,
+          "fileType": 2
+        }
+      ]
+    }
+  ]
+}

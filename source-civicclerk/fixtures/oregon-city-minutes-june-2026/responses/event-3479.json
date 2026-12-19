@@ -1,0 +1,60 @@
+{
+  "@odata.context": "https://oregoncityor.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 3479,
+      "eventName": "Library Board Overdue Fine Committee Mtg - 06/01/2026",
+      "eventDescription": "",
+      "eventDate": "2026-06-01T14:30:00Z",
+      "startDateTime": "2026-06-01T14:30:00Z",
+      "categoryName": "Library Board",
+      "eventCategoryId": 33,
+      "agendaId": 3146,
+      "agendaName": "Library Board Overdue Fine Committee Meting - 06/01/26",
+      "hasAgenda": true,
+      "hasMedia": false,
+      "isPublished": "Published",
+      "externalMediaUrl": "",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1108,
+        "eventId": 0,
+        "address1": "606 John Adams Street",
+        "address2": null,
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9078,
+          "type": "Agenda",
+          "name": "agenda_lib_bd__overdue_fine_comm_2026_06_01",
+          "url": "stream/OREGONCITYOR/b4537bb9-be47-4dd5-8b23-816cb641b555.pdf",
+          "publishOn": "2026-05-28T12:07:44.197Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 9080,
+          "type": "Agenda Packet",
+          "name": "packet_lib_bd_overdue_fine_comm_2026_06_01",
+          "url": "stream/OREGONCITYOR/29388f0a-4063-4bd3-8064-b336f38e7a63.pdf",
+          "publishOn": "2026-05-28T12:07:44.197Z",
+          "sort": 2,
+          "fileType": 2
+        },
+        {
+          "fileId": 9179,
+          "type": "Minutes",
+          "name": "minues_lib_board_overdue_6.1.26",
+          "url": "stream/OREGONCITYOR/3c1eb8e2-b9ba-4f11-aea7-5085e2c9294e.pdf",
+          "publishOn": "2026-07-12T14:18:40.18Z",
+          "sort": 3,
+          "fileType": 4
+        }
+      ]
+    }
+  ]
+}

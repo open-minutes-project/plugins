@@ -1,0 +1,50 @@
+{
+  "description": "Oregon City: meetings whose minutes were published weeks later, one without a recording. Responses keep only the fields the plugin reads, copied from the live API on 2026-12-19.",
+  "config": {
+    "tenant": "oregoncityor"
+  },
+  "invalidConfigs": [
+    {},
+    {
+      "tenant": "Oregon City"
+    },
+    {
+      "tenant": "https://oregoncityor.portal.civicclerk.com"
+    },
+    {
+      "tenant": "oregoncityor",
+      "timeZone": "Mars/Olympus_Mons"
+    },
+    {
+      "tenant": "oregoncityor",
+      "categories": []
+    }
+  ],
+  "now": "2026-12-19T06:00:00Z",
+  "range": {
+    "from": "2026-06-01",
+    "to": "2026-06-04"
+  },
+  "responses": {
+    "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=startDateTime%20ge%202026-06-01%20and%20startDateTime%20lt%202026-06-05&$orderby=startDateTime": {
+      "file": "responses/events.json",
+      "mediaType": "application/json"
+    },
+    "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203479&$orderby=startDateTime": {
+      "file": "responses/event-3479.json",
+      "mediaType": "application/json"
+    },
+    "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203472&$orderby=startDateTime": {
+      "file": "responses/event-3472.json",
+      "mediaType": "application/json"
+    },
+    "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203478&$orderby=startDateTime": {
+      "file": "responses/event-3478.json",
+      "mediaType": "application/json"
+    },
+    "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203232&$orderby=startDateTime": {
+      "file": "responses/event-3232.json",
+      "mediaType": "application/json"
+    }
+  }
+}

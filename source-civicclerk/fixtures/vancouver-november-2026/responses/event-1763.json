@@ -1,0 +1,51 @@
+{
+  "@odata.context": "https://vancouverwa.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 1763,
+      "eventName": "Civil Service Special Meeting",
+      "eventDescription": "",
+      "eventDate": "2026-11-04T08:00:00Z",
+      "startDateTime": "2026-11-04T08:00:00Z",
+      "categoryName": "General",
+      "eventCategoryId": 24,
+      "agendaId": 1227,
+      "agendaName": "Special Civil Service Commission Agenda",
+      "hasAgenda": true,
+      "hasMedia": false,
+      "isPublished": "Published",
+      "externalMediaUrl": "",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1321,
+        "eventId": 0,
+        "address1": "415 West 6th St",
+        "address2": null,
+        "city": "Vancouver ",
+        "state": "Washington",
+        "zipCode": "98660"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 3163,
+          "type": "Agenda",
+          "name": "Agenda 11.4.2026",
+          "url": "stream/VANCOUVERWA/d17cba9b-cb21-428b-8786-03bd6738e253.pdf",
+          "publishOn": "2026-11-03T09:46:48.923Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 3276,
+          "type": "Minutes",
+          "name": "Minutes 11.4.2026",
+          "url": "stream/VANCOUVERWA/8b0e6daf-8283-43e9-a0bc-469e92d3ba80.pdf",
+          "publishOn": "2026-12-17T13:46:03.487Z",
+          "sort": 3,
+          "fileType": 4
+        }
+      ]
+    }
+  ]
+}

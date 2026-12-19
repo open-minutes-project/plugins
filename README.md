@@ -11,6 +11,7 @@ kind of site and returns meetings in a common shape.
 | [`source-example`](source-example)                       | A complete plugin to copy                       |
 | [`source-boardbook`](source-boardbook)                   | BoardBook Premier (school boards)               |
 | [`source-diligent-community`](source-diligent-community) | Diligent Community (formerly iCompass)          |
+| [`source-civicclerk`](source-civicclerk)                 | CivicClerk portals                              |
 | [`source-clackamas-county`](source-clackamas-county)     | clackamas.us meeting pages                      |
 | [`source-legistar`](source-legistar)                     | Granicus Legistar's Web API                     |
 

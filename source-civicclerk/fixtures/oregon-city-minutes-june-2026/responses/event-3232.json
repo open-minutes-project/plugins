@@ -1,0 +1,51 @@
+{
+  "@odata.context": "https://oregoncityor.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 3232,
+      "eventName": "City Commission Regular Meeting",
+      "eventDescription": "",
+      "eventDate": "2026-06-03T19:00:00Z",
+      "startDateTime": "2026-06-03T19:00:00Z",
+      "categoryName": "City Commission",
+      "eventCategoryId": 26,
+      "agendaId": 3123,
+      "agendaName": "City Commission Regular Meeting - June 03, 2026",
+      "hasAgenda": true,
+      "hasMedia": true,
+      "isPublished": "Published",
+      "externalMediaUrl": "https://www.youtube.com/watch?v=dnmvMXHD3ZE",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 860,
+        "eventId": 0,
+        "address1": "Hanlon Commission Chambers",
+        "address2": " 1234 Linn Ave",
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9071,
+          "type": "Agenda",
+          "name": "Agenda V1",
+          "url": "stream/OREGONCITYOR/314a8ee6-f26e-44b6-9d7b-c022cba9e8d1.pdf",
+          "publishOn": "2026-05-27T16:52:26.177Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 9094,
+          "type": "Agenda Packet",
+          "name": "Packet v3",
+          "url": "stream/OREGONCITYOR/7473028d-7b4c-495d-b6f5-bcfdaf324f13.pdf",
+          "publishOn": "2026-06-03T20:01:16.303Z",
+          "sort": 2,
+          "fileType": 2
+        }
+      ]
+    }
+  ]
+}

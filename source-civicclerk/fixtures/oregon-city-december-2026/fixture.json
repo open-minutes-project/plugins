@@ -1,0 +1,50 @@
+{
+  "description": "Oregon City: a commission meeting, a work session and a committee with YouTube recordings, and a cancelled committee meeting. Responses keep only the fields the plugin reads, copied from the live API on 2026-12-19.",
+  "config": {
+    "tenant": "oregoncityor"
+  },
+  "invalidConfigs": [
+    {},
+    {
+      "tenant": "Oregon City"
+    },
+    {
+      "tenant": "https://oregoncityor.portal.civicclerk.com"
+    },
+    {
+      "tenant": "oregoncityor",
+      "timeZone": "Mars/Olympus_Mons"
+    },
+    {
+      "tenant": "oregoncityor",
+      "categories": []
+    }
+  ],
+  "now": "2026-12-19T06:00:00Z",
+  "range": {
+    "from": "2026-12-01",
+    "to": "2026-12-09"
+  },
+  "responses": {
+    "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=startDateTime%20ge%202026-12-01%20and%20startDateTime%20lt%202026-12-10&$orderby=startDateTime": {
+      "file": "responses/events.json",
+      "mediaType": "application/json"
+    },
+    "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203569&$orderby=startDateTime": {
+      "file": "responses/event-3569.json",
+      "mediaType": "application/json"
+    },
+    "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203653&$orderby=startDateTime": {
+      "file": "responses/event-3653.json",
+      "mediaType": "application/json"
+    },
+    "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203538&$orderby=startDateTime": {
+      "file": "responses/event-3538.json",
+      "mediaType": "application/json"
+    },
+    "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203599&$orderby=startDateTime": {
+      "file": "responses/event-3599.json",
+      "mediaType": "application/json"
+    }
+  }
+}
