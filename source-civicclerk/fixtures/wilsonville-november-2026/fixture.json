@@ -1,0 +1,42 @@
+{
+  "description": "Wilsonville: a council meeting with a YouTube live link and minutes, and a committee meeting. Responses keep only the fields the plugin reads, copied from the live API on 2026-12-19.",
+  "config": {
+    "tenant": "wilsonvilleor"
+  },
+  "invalidConfigs": [
+    {},
+    {
+      "tenant": "Oregon City"
+    },
+    {
+      "tenant": "https://wilsonvilleor.portal.civicclerk.com"
+    },
+    {
+      "tenant": "wilsonvilleor",
+      "timeZone": "Mars/Olympus_Mons"
+    },
+    {
+      "tenant": "wilsonvilleor",
+      "categories": []
+    }
+  ],
+  "now": "2026-12-19T06:00:00Z",
+  "range": {
+    "from": "2026-11-01",
+    "to": "2026-11-07"
+  },
+  "responses": {
+    "https://wilsonvilleor.api.civicclerk.com/v1/Events?$filter=startDateTime%20ge%202026-11-01%20and%20startDateTime%20lt%202026-11-08&$orderby=startDateTime": {
+      "file": "responses/events.json",
+      "mediaType": "application/json"
+    },
+    "https://wilsonvilleor.api.civicclerk.com/v1/Events?$filter=id%20eq%203466&$orderby=startDateTime": {
+      "file": "responses/event-3466.json",
+      "mediaType": "application/json"
+    },
+    "https://wilsonvilleor.api.civicclerk.com/v1/Events?$filter=id%20eq%203562&$orderby=startDateTime": {
+      "file": "responses/event-3562.json",
+      "mediaType": "application/json"
+    }
+  }
+}

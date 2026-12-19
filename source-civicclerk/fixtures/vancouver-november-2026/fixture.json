@@ -1,0 +1,62 @@
+{
+  "description": "Vancouver, WA: no recordings in CivicClerk, minutes, written testimony as an attachment, and an empty placeholder event beside the real one (skipped). Responses keep only the fields the plugin reads, copied from the live API on 2026-12-19.",
+  "config": {
+    "tenant": "vancouverwa"
+  },
+  "invalidConfigs": [
+    {},
+    {
+      "tenant": "Oregon City"
+    },
+    {
+      "tenant": "https://vancouverwa.portal.civicclerk.com"
+    },
+    {
+      "tenant": "vancouverwa",
+      "timeZone": "Mars/Olympus_Mons"
+    },
+    {
+      "tenant": "vancouverwa",
+      "categories": []
+    }
+  ],
+  "now": "2026-12-19T06:00:00Z",
+  "range": {
+    "from": "2026-11-01",
+    "to": "2026-11-10"
+  },
+  "responses": {
+    "https://vancouverwa.api.civicclerk.com/v1/Events?$filter=startDateTime%20ge%202026-11-01%20and%20startDateTime%20lt%202026-11-11&$orderby=startDateTime": {
+      "file": "responses/events.json",
+      "mediaType": "application/json"
+    },
+    "https://vancouverwa.api.civicclerk.com/v1/Events?$filter=id%20eq%201474&$orderby=startDateTime": {
+      "file": "responses/event-1474.json",
+      "mediaType": "application/json"
+    },
+    "https://vancouverwa.api.civicclerk.com/v1/Events?$filter=id%20eq%201557&$orderby=startDateTime": {
+      "file": "responses/event-1557.json",
+      "mediaType": "application/json"
+    },
+    "https://vancouverwa.api.civicclerk.com/v1/Events?$filter=id%20eq%201749&$orderby=startDateTime": {
+      "file": "responses/event-1749.json",
+      "mediaType": "application/json"
+    },
+    "https://vancouverwa.api.civicclerk.com/v1/Events?$filter=id%20eq%201763&$orderby=startDateTime": {
+      "file": "responses/event-1763.json",
+      "mediaType": "application/json"
+    },
+    "https://vancouverwa.api.civicclerk.com/v1/Events?$filter=id%20eq%201820&$orderby=startDateTime": {
+      "file": "responses/event-1820.json",
+      "mediaType": "application/json"
+    },
+    "https://vancouverwa.api.civicclerk.com/v1/Events?$filter=id%20eq%201487&$orderby=startDateTime": {
+      "file": "responses/event-1487.json",
+      "mediaType": "application/json"
+    },
+    "https://vancouverwa.api.civicclerk.com/v1/Events?$filter=id%20eq%201542&$orderby=startDateTime": {
+      "file": "responses/event-1542.json",
+      "mediaType": "application/json"
+    }
+  }
+}

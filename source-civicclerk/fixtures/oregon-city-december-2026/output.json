@@ -1,0 +1,301 @@
+{
+  "listing": {
+    "meetings": [
+      {
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "26"
+          }
+        ],
+        "ref": "3569",
+        "start": "2026-12-03T03:00:00.000Z",
+        "title": "City Commission Regular Meeting (first Wednesdays)"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "34"
+          }
+        ],
+        "ref": "3653",
+        "start": "2026-12-08T03:00:00.000Z",
+        "title": "Citizen Involvement Committee"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "26"
+          }
+        ],
+        "ref": "3538",
+        "start": "2026-12-09T02:00:00.000Z",
+        "title": "City Commission Work Session"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "35"
+          }
+        ],
+        "ref": "3599",
+        "start": "2026-12-10T02:30:00.000Z",
+        "status": "cancelled",
+        "title": "Natural Resources Committee"
+      }
+    ],
+    "raw": [
+      {
+        "body": "{\n  \"@odata.context\": \"https://oregoncityor.api.civicclerk.com/v1/$metadata#Events\",\n  \"value\": [\n    {\n      \"id\": 3569,\n      \"eventName\": \"City Commission Regular Meeting (first Wednesdays)\",\n      \"eventDescription\": \"\",\n      \"eventDate\": \"2026-12-02T19:00:00Z\",\n      \"startDateTime\": \"2026-12-02T19:00:00Z\",\n      \"categoryName\": \"City Commission\",\n      \"eventCategoryId\": 26,\n      \"agendaId\": 3227,\n      \"agendaName\": \"City Commission Regular Meeting - December 02, 2026\",\n      \"hasAgenda\": true,\n      \"hasMedia\": true,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"https://www.youtube.com/watch?v=GocIhOksT6g\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 1198,\n        \"eventId\": 0,\n        \"address1\": \"Hanlon Commission Chambers\",\n        \"address2\": \" 1234 Linn Ave\",\n        \"city\": \"Oregon City\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97045\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 9445,\n          \"type\": \"Agenda\",\n          \"name\": \"agenda v1\",\n          \"url\": \"stream/OREGONCITYOR/4b53c52e-51c9-46af-a0cb-5c7d5b8dd955.pdf\",\n          \"publishOn\": \"2026-11-25T15:28:47.993Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        },\n        {\n          \"fileId\": 9447,\n          \"type\": \"Agenda Packet\",\n          \"name\": \"packet v1\",\n          \"url\": \"stream/OREGONCITYOR/27bdeb5e-0068-41bc-8d4c-4ba461d66d84.pdf\",\n          \"publishOn\": \"2026-11-25T15:28:47.993Z\",\n          \"sort\": 2,\n          \"fileType\": 2\n        }\n      ]\n    },\n    {\n      \"id\": 3653,\n      \"eventName\": \"Citizen Involvement Committee\",\n      \"eventDescription\": \"\",\n      \"eventDate\": \"2026-12-07T19:00:00Z\",\n      \"startDateTime\": \"2026-12-07T19:00:00Z\",\n      \"categoryName\": \"Citizen Involvement Committee\",\n      \"eventCategoryId\": 34,\n      \"agendaId\": 3238,\n      \"agendaName\": \"December 7, 2026 Citizen Involvement Committee Meeting\",\n      \"hasAgenda\": true,\n      \"hasMedia\": true,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"https://www.youtube.com/watch?v=CeARfTkNb3U\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 1282,\n        \"eventId\": 0,\n        \"address1\": \"625 Center Street\",\n        \"address2\": null,\n        \"city\": \"Oregon City\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97045\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 9448,\n          \"type\": \"Agenda\",\n          \"name\": \"2026-12-07 Citizen Involvement Committee Meeting Agenda\",\n          \"url\": \"stream/OREGONCITYOR/12f0028f-2b4e-4b13-9a71-1f4deda8bc95.pdf\",\n          \"publishOn\": \"2026-11-30T13:01:12.213Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        },\n        {\n          \"fileId\": 9449,\n          \"type\": \"Agenda Packet\",\n          \"name\": \"2026-12-07 Citizen Involvement Committee Meeting Agenda Packet\",\n          \"url\": \"stream/OREGONCITYOR/129c1981-ae49-4579-8ce7-5b470a6d3f32.pdf\",\n          \"publishOn\": \"2026-11-30T13:01:12.213Z\",\n          \"sort\": 2,\n          \"fileType\": 2\n        }\n      ]\n    },\n    {\n      \"id\": 3538,\n      \"eventName\": \"City Commission Work Session\",\n      \"eventDescription\": \"\",\n      \"eventDate\": \"2026-12-08T18:00:00Z\",\n      \"startDateTime\": \"2026-12-08T18:00:00Z\",\n      \"categoryName\": \"City Commission\",\n      \"eventCategoryId\": 26,\n      \"agendaId\": 3228,\n      \"agendaName\": \"City Commission Work Session - December 08, 2026\",\n      \"hasAgenda\": true,\n      \"hasMedia\": true,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"https://www.youtube.com/watch?v=LHiO_o8fcso\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 1167,\n        \"eventId\": 0,\n        \"address1\": \"Hanlon Commission Chambers\",\n        \"address2\": \"1234 Linn Ave\",\n        \"city\": \"Oregon City\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97045\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 9462,\n          \"type\": \"Agenda\",\n          \"name\": \"agenda v1\",\n          \"url\": \"stream/OREGONCITYOR/39f634b9-cf7a-443c-a046-31a101cf80d7.pdf\",\n          \"publishOn\": \"2026-12-03T16:07:51.357Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        },\n        {\n          \"fileId\": 9463,\n          \"type\": \"Agenda Packet\",\n          \"name\": \"packet v1\",\n          \"url\": \"stream/OREGONCITYOR/8cef8654-fa82-4508-829c-1b15ae0aa800.pdf\",\n          \"publishOn\": \"2026-12-03T16:07:51.357Z\",\n          \"sort\": 2,\n          \"fileType\": 2\n        }\n      ]\n    },\n    {\n      \"id\": 3599,\n      \"eventName\": \"Natural Resources Committee - CANCELLED\",\n      \"eventDescription\": \"CANCELED\",\n      \"eventDate\": \"2026-12-09T18:30:00Z\",\n      \"startDateTime\": \"2026-12-09T18:30:00Z\",\n      \"categoryName\": \"Natural Resources Committee\",\n      \"eventCategoryId\": 35,\n      \"agendaId\": 3248,\n      \"agendaName\": \"12-9-2026 Natural Resources Committee - CANCELLED\",\n      \"hasAgenda\": true,\n      \"hasMedia\": false,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 1228,\n        \"eventId\": 0,\n        \"address1\": \"695 Warner Parrott Rd\",\n        \"address2\": null,\n        \"city\": \"Oregon City\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97045\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 9480,\n          \"type\": \"Agenda\",\n          \"name\": \"12-9-2026 NRC Agenda - CANCELLED\",\n          \"url\": \"stream/OREGONCITYOR/4a41c05f-05d3-43e2-946e-d33901d74423.pdf\",\n          \"publishOn\": \"2026-12-08T13:18:44.64Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        }\n      ]\n    }\n  ]\n}\n",
+        "mediaType": "application/json",
+        "url": "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=startDateTime%20ge%202026-12-01%20and%20startDateTime%20lt%202026-12-10&$orderby=startDateTime"
+      }
+    ]
+  },
+  "meetings": {
+    "3538": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [
+          {
+            "extras": {
+              "fileId": 9462,
+              "fileType": "Agenda"
+            },
+            "mediaType": "application/pdf",
+            "title": "agenda v1",
+            "type": "agenda",
+            "url": "https://oregoncityor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=9462,plainText=false)"
+          },
+          {
+            "extras": {
+              "fileId": 9463,
+              "fileType": "Agenda Packet"
+            },
+            "mediaType": "application/pdf",
+            "title": "packet v1",
+            "type": "packet",
+            "url": "https://oregoncityor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=9463,plainText=false)"
+          },
+          {
+            "title": "Video",
+            "type": "video",
+            "url": "https://www.youtube.com/watch?v=LHiO_o8fcso"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "26"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "agendaId": 3228,
+          "categoryId": 26,
+          "categoryName": "City Commission"
+        },
+        "identifiers": [
+          {
+            "scheme": "civicclerk:oregoncityor:event",
+            "value": "3538"
+          }
+        ],
+        "location": "Hanlon Commission Chambers, 1234 Linn Ave, Oregon City, OR 97045",
+        "ref": "3538",
+        "sourceUrl": "https://oregoncityor.portal.civicclerk.com/event/3538/files",
+        "start": "2026-12-09T02:00:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "City Commission Work Session"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"@odata.context\": \"https://oregoncityor.api.civicclerk.com/v1/$metadata#Events\",\n  \"value\": [\n    {\n      \"id\": 3538,\n      \"eventName\": \"City Commission Work Session\",\n      \"eventDescription\": \"\",\n      \"eventDate\": \"2026-12-08T18:00:00Z\",\n      \"startDateTime\": \"2026-12-08T18:00:00Z\",\n      \"categoryName\": \"City Commission\",\n      \"eventCategoryId\": 26,\n      \"agendaId\": 3228,\n      \"agendaName\": \"City Commission Work Session - December 08, 2026\",\n      \"hasAgenda\": true,\n      \"hasMedia\": true,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"https://www.youtube.com/watch?v=LHiO_o8fcso\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 1167,\n        \"eventId\": 0,\n        \"address1\": \"Hanlon Commission Chambers\",\n        \"address2\": \"1234 Linn Ave\",\n        \"city\": \"Oregon City\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97045\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 9462,\n          \"type\": \"Agenda\",\n          \"name\": \"agenda v1\",\n          \"url\": \"stream/OREGONCITYOR/39f634b9-cf7a-443c-a046-31a101cf80d7.pdf\",\n          \"publishOn\": \"2026-12-03T16:07:51.357Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        },\n        {\n          \"fileId\": 9463,\n          \"type\": \"Agenda Packet\",\n          \"name\": \"packet v1\",\n          \"url\": \"stream/OREGONCITYOR/8cef8654-fa82-4508-829c-1b15ae0aa800.pdf\",\n          \"publishOn\": \"2026-12-03T16:07:51.357Z\",\n          \"sort\": 2,\n          \"fileType\": 2\n        }\n      ]\n    }\n  ]\n}\n",
+          "mediaType": "application/json",
+          "url": "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203538&$orderby=startDateTime"
+        }
+      ]
+    },
+    "3569": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [
+          {
+            "extras": {
+              "fileId": 9445,
+              "fileType": "Agenda"
+            },
+            "mediaType": "application/pdf",
+            "title": "agenda v1",
+            "type": "agenda",
+            "url": "https://oregoncityor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=9445,plainText=false)"
+          },
+          {
+            "extras": {
+              "fileId": 9447,
+              "fileType": "Agenda Packet"
+            },
+            "mediaType": "application/pdf",
+            "title": "packet v1",
+            "type": "packet",
+            "url": "https://oregoncityor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=9447,plainText=false)"
+          },
+          {
+            "title": "Video",
+            "type": "video",
+            "url": "https://www.youtube.com/watch?v=GocIhOksT6g"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "26"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "agendaId": 3227,
+          "categoryId": 26,
+          "categoryName": "City Commission"
+        },
+        "identifiers": [
+          {
+            "scheme": "civicclerk:oregoncityor:event",
+            "value": "3569"
+          }
+        ],
+        "location": "Hanlon Commission Chambers, 1234 Linn Ave, Oregon City, OR 97045",
+        "ref": "3569",
+        "sourceUrl": "https://oregoncityor.portal.civicclerk.com/event/3569/files",
+        "start": "2026-12-03T03:00:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "City Commission Regular Meeting (first Wednesdays)"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"@odata.context\": \"https://oregoncityor.api.civicclerk.com/v1/$metadata#Events\",\n  \"value\": [\n    {\n      \"id\": 3569,\n      \"eventName\": \"City Commission Regular Meeting (first Wednesdays)\",\n      \"eventDescription\": \"\",\n      \"eventDate\": \"2026-12-02T19:00:00Z\",\n      \"startDateTime\": \"2026-12-02T19:00:00Z\",\n      \"categoryName\": \"City Commission\",\n      \"eventCategoryId\": 26,\n      \"agendaId\": 3227,\n      \"agendaName\": \"City Commission Regular Meeting - December 02, 2026\",\n      \"hasAgenda\": true,\n      \"hasMedia\": true,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"https://www.youtube.com/watch?v=GocIhOksT6g\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 1198,\n        \"eventId\": 0,\n        \"address1\": \"Hanlon Commission Chambers\",\n        \"address2\": \" 1234 Linn Ave\",\n        \"city\": \"Oregon City\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97045\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 9445,\n          \"type\": \"Agenda\",\n          \"name\": \"agenda v1\",\n          \"url\": \"stream/OREGONCITYOR/4b53c52e-51c9-46af-a0cb-5c7d5b8dd955.pdf\",\n          \"publishOn\": \"2026-11-25T15:28:47.993Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        },\n        {\n          \"fileId\": 9447,\n          \"type\": \"Agenda Packet\",\n          \"name\": \"packet v1\",\n          \"url\": \"stream/OREGONCITYOR/27bdeb5e-0068-41bc-8d4c-4ba461d66d84.pdf\",\n          \"publishOn\": \"2026-11-25T15:28:47.993Z\",\n          \"sort\": 2,\n          \"fileType\": 2\n        }\n      ]\n    }\n  ]\n}\n",
+          "mediaType": "application/json",
+          "url": "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203569&$orderby=startDateTime"
+        }
+      ]
+    },
+    "3599": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [
+          {
+            "extras": {
+              "fileId": 9480,
+              "fileType": "Agenda"
+            },
+            "mediaType": "application/pdf",
+            "title": "12-9-2026 NRC Agenda - CANCELLED",
+            "type": "agenda",
+            "url": "https://oregoncityor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=9480,plainText=false)"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "35"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "agendaId": 3248,
+          "categoryId": 35,
+          "categoryName": "Natural Resources Committee"
+        },
+        "identifiers": [
+          {
+            "scheme": "civicclerk:oregoncityor:event",
+            "value": "3599"
+          }
+        ],
+        "location": "695 Warner Parrott Rd, Oregon City, OR 97045",
+        "ref": "3599",
+        "sourceUrl": "https://oregoncityor.portal.civicclerk.com/event/3599/files",
+        "start": "2026-12-10T02:30:00.000Z",
+        "status": "cancelled",
+        "timeZone": "America/Los_Angeles",
+        "title": "Natural Resources Committee"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"@odata.context\": \"https://oregoncityor.api.civicclerk.com/v1/$metadata#Events\",\n  \"value\": [\n    {\n      \"id\": 3599,\n      \"eventName\": \"Natural Resources Committee - CANCELLED\",\n      \"eventDescription\": \"CANCELED\",\n      \"eventDate\": \"2026-12-09T18:30:00Z\",\n      \"startDateTime\": \"2026-12-09T18:30:00Z\",\n      \"categoryName\": \"Natural Resources Committee\",\n      \"eventCategoryId\": 35,\n      \"agendaId\": 3248,\n      \"agendaName\": \"12-9-2026 Natural Resources Committee - CANCELLED\",\n      \"hasAgenda\": true,\n      \"hasMedia\": false,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 1228,\n        \"eventId\": 0,\n        \"address1\": \"695 Warner Parrott Rd\",\n        \"address2\": null,\n        \"city\": \"Oregon City\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97045\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 9480,\n          \"type\": \"Agenda\",\n          \"name\": \"12-9-2026 NRC Agenda - CANCELLED\",\n          \"url\": \"stream/OREGONCITYOR/4a41c05f-05d3-43e2-946e-d33901d74423.pdf\",\n          \"publishOn\": \"2026-12-08T13:18:44.64Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        }\n      ]\n    }\n  ]\n}\n",
+          "mediaType": "application/json",
+          "url": "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203599&$orderby=startDateTime"
+        }
+      ]
+    },
+    "3653": {
+      "meeting": {
+        "agendaItems": [],
+        "artifacts": [
+          {
+            "extras": {
+              "fileId": 9448,
+              "fileType": "Agenda"
+            },
+            "mediaType": "application/pdf",
+            "title": "2026-12-07 Citizen Involvement Committee Meeting Agenda",
+            "type": "agenda",
+            "url": "https://oregoncityor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=9448,plainText=false)"
+          },
+          {
+            "extras": {
+              "fileId": 9449,
+              "fileType": "Agenda Packet"
+            },
+            "mediaType": "application/pdf",
+            "title": "2026-12-07 Citizen Involvement Committee Meeting Agenda Packet",
+            "type": "packet",
+            "url": "https://oregoncityor.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=9449,plainText=false)"
+          },
+          {
+            "title": "Video",
+            "type": "video",
+            "url": "https://www.youtube.com/watch?v=CeARfTkNb3U"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "civicclerk:category",
+            "value": "34"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "agendaId": 3238,
+          "categoryId": 34,
+          "categoryName": "Citizen Involvement Committee"
+        },
+        "identifiers": [
+          {
+            "scheme": "civicclerk:oregoncityor:event",
+            "value": "3653"
+          }
+        ],
+        "location": "625 Center Street, Oregon City, OR 97045",
+        "ref": "3653",
+        "sourceUrl": "https://oregoncityor.portal.civicclerk.com/event/3653/files",
+        "start": "2026-12-08T03:00:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "Citizen Involvement Committee"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"@odata.context\": \"https://oregoncityor.api.civicclerk.com/v1/$metadata#Events\",\n  \"value\": [\n    {\n      \"id\": 3653,\n      \"eventName\": \"Citizen Involvement Committee\",\n      \"eventDescription\": \"\",\n      \"eventDate\": \"2026-12-07T19:00:00Z\",\n      \"startDateTime\": \"2026-12-07T19:00:00Z\",\n      \"categoryName\": \"Citizen Involvement Committee\",\n      \"eventCategoryId\": 34,\n      \"agendaId\": 3238,\n      \"agendaName\": \"December 7, 2026 Citizen Involvement Committee Meeting\",\n      \"hasAgenda\": true,\n      \"hasMedia\": true,\n      \"isPublished\": \"Published\",\n      \"externalMediaUrl\": \"https://www.youtube.com/watch?v=CeARfTkNb3U\",\n      \"youtubeVideoId\": \"\",\n      \"mediaSourcePath\": \"\",\n      \"eventLocation\": {\n        \"id\": 1282,\n        \"eventId\": 0,\n        \"address1\": \"625 Center Street\",\n        \"address2\": null,\n        \"city\": \"Oregon City\",\n        \"state\": \"OR\",\n        \"zipCode\": \"97045\"\n      },\n      \"publishedFiles\": [\n        {\n          \"fileId\": 9448,\n          \"type\": \"Agenda\",\n          \"name\": \"2026-12-07 Citizen Involvement Committee Meeting Agenda\",\n          \"url\": \"stream/OREGONCITYOR/12f0028f-2b4e-4b13-9a71-1f4deda8bc95.pdf\",\n          \"publishOn\": \"2026-11-30T13:01:12.213Z\",\n          \"sort\": 1,\n          \"fileType\": 1\n        },\n        {\n          \"fileId\": 9449,\n          \"type\": \"Agenda Packet\",\n          \"name\": \"2026-12-07 Citizen Involvement Committee Meeting Agenda Packet\",\n          \"url\": \"stream/OREGONCITYOR/129c1981-ae49-4579-8ce7-5b470a6d3f32.pdf\",\n          \"publishOn\": \"2026-11-30T13:01:12.213Z\",\n          \"sort\": 2,\n          \"fileType\": 2\n        }\n      ]\n    }\n  ]\n}\n",
+          "mediaType": "application/json",
+          "url": "https://oregoncityor.api.civicclerk.com/v1/Events?$filter=id%20eq%203653&$orderby=startDateTime"
+        }
+      ]
+    }
+  }
+}

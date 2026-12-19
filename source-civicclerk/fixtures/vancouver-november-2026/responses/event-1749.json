@@ -1,0 +1,60 @@
+{
+  "@odata.context": "https://vancouverwa.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 1749,
+      "eventName": "Culture, Arts & Heritage Commission - November Special Meeting",
+      "eventDescription": "",
+      "eventDate": "2026-11-03T17:30:00Z",
+      "startDateTime": "2026-11-03T17:30:00Z",
+      "categoryName": "Culture, Arts and Heritage Commission",
+      "eventCategoryId": 28,
+      "agendaId": 1223,
+      "agendaName": "Culture, Arts & Heritage Commission - November Special Meeting",
+      "hasAgenda": true,
+      "hasMedia": false,
+      "isPublished": "Published",
+      "externalMediaUrl": "",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1307,
+        "eventId": 0,
+        "address1": "415 W 6th St, Vancouver, WA 98660",
+        "address2": null,
+        "city": "Vancouver",
+        "state": "Washington",
+        "zipCode": "98660"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 3164,
+          "type": "Agenda",
+          "name": "CAHC Agenda 11/3",
+          "url": "stream/VANCOUVERWA/cde10202-072e-4475-9847-d2fbd7b2c4d8.pdf",
+          "publishOn": "2026-11-03T12:48:07.273Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 3165,
+          "type": "Agenda Packet",
+          "name": "CAHC Agenda Packet 11/3",
+          "url": "stream/VANCOUVERWA/5b0f176c-f380-4091-a192-eb075e517603.pdf",
+          "publishOn": "2026-11-03T12:48:07.273Z",
+          "sort": 2,
+          "fileType": 2
+        },
+        {
+          "fileId": 3212,
+          "type": "Minutes",
+          "name": "CAHC 11/3 Minutes",
+          "url": "stream/VANCOUVERWA/00ea68ba-96a5-422f-8384-18ba183c46fb.pdf",
+          "publishOn": "2026-11-12T17:23:12.1Z",
+          "sort": 3,
+          "fileType": 4
+        }
+      ]
+    }
+  ]
+}

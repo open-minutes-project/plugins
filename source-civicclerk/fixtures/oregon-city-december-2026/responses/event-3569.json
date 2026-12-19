@@ -1,0 +1,51 @@
+{
+  "@odata.context": "https://oregoncityor.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 3569,
+      "eventName": "City Commission Regular Meeting (first Wednesdays)",
+      "eventDescription": "",
+      "eventDate": "2026-12-02T19:00:00Z",
+      "startDateTime": "2026-12-02T19:00:00Z",
+      "categoryName": "City Commission",
+      "eventCategoryId": 26,
+      "agendaId": 3227,
+      "agendaName": "City Commission Regular Meeting - December 02, 2026",
+      "hasAgenda": true,
+      "hasMedia": true,
+      "isPublished": "Published",
+      "externalMediaUrl": "https://www.youtube.com/watch?v=GocIhOksT6g",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1198,
+        "eventId": 0,
+        "address1": "Hanlon Commission Chambers",
+        "address2": " 1234 Linn Ave",
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9445,
+          "type": "Agenda",
+          "name": "agenda v1",
+          "url": "stream/OREGONCITYOR/4b53c52e-51c9-46af-a0cb-5c7d5b8dd955.pdf",
+          "publishOn": "2026-11-25T15:28:47.993Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 9447,
+          "type": "Agenda Packet",
+          "name": "packet v1",
+          "url": "stream/OREGONCITYOR/27bdeb5e-0068-41bc-8d4c-4ba461d66d84.pdf",
+          "publishOn": "2026-11-25T15:28:47.993Z",
+          "sort": 2,
+          "fileType": 2
+        }
+      ]
+    }
+  ]
+}

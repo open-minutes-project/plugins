@@ -11,8 +11,11 @@ kind of site and returns meetings in a common shape.
 | [`source-example`](source-example)                       | A complete plugin to copy                       |
 | [`source-boardbook`](source-boardbook)                   | BoardBook Premier (school boards)               |
 | [`source-diligent-community`](source-diligent-community) | Diligent Community (formerly iCompass)          |
+| [`source-civicclerk`](source-civicclerk)                 | CivicClerk portals                              |
 | [`source-clackamas-county`](source-clackamas-county)     | clackamas.us meeting pages                      |
 | [`source-portland-gov`](source-portland-gov)             | portland.gov City Council and committee agendas |
+| [`source-legistar`](source-legistar)                     | Granicus Legistar's Web API                     |
+| [`source-primegov`](source-primegov)                     | PrimeGov public portals                         |
 
 Name a plugin `source-<platform>` for a vendor platform (BoardDocs, Legistar) or
 `source-<jurisdiction>` for one government's own site. Start from
@@ -60,4 +63,5 @@ repository.
 
 ## License
 
-[MIT](LICENSE).
+[GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later).
+Versions published before this change remain available under the MIT license.

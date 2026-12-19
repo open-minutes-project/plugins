@@ -1,0 +1,51 @@
+{
+  "@odata.context": "https://oregoncityor.api.civicclerk.com/v1/$metadata#Events",
+  "value": [
+    {
+      "id": 3538,
+      "eventName": "City Commission Work Session",
+      "eventDescription": "",
+      "eventDate": "2026-12-08T18:00:00Z",
+      "startDateTime": "2026-12-08T18:00:00Z",
+      "categoryName": "City Commission",
+      "eventCategoryId": 26,
+      "agendaId": 3228,
+      "agendaName": "City Commission Work Session - December 08, 2026",
+      "hasAgenda": true,
+      "hasMedia": true,
+      "isPublished": "Published",
+      "externalMediaUrl": "https://www.youtube.com/watch?v=LHiO_o8fcso",
+      "youtubeVideoId": "",
+      "mediaSourcePath": "",
+      "eventLocation": {
+        "id": 1167,
+        "eventId": 0,
+        "address1": "Hanlon Commission Chambers",
+        "address2": "1234 Linn Ave",
+        "city": "Oregon City",
+        "state": "OR",
+        "zipCode": "97045"
+      },
+      "publishedFiles": [
+        {
+          "fileId": 9462,
+          "type": "Agenda",
+          "name": "agenda v1",
+          "url": "stream/OREGONCITYOR/39f634b9-cf7a-443c-a046-31a101cf80d7.pdf",
+          "publishOn": "2026-12-03T16:07:51.357Z",
+          "sort": 1,
+          "fileType": 1
+        },
+        {
+          "fileId": 9463,
+          "type": "Agenda Packet",
+          "name": "packet v1",
+          "url": "stream/OREGONCITYOR/8cef8654-fa82-4508-829c-1b15ae0aa800.pdf",
+          "publishOn": "2026-12-03T16:07:51.357Z",
+          "sort": 2,
+          "fileType": 2
+        }
+      ]
+    }
+  ]
+}
