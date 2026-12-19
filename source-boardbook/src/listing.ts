@@ -23,6 +23,7 @@ const listingRow = z.object({
   id: z.string().regex(/^\d+$/u),
   date: z.iso.date(),
   time: z.string().regex(/^\d{2}:\d{2}$/u),
+  timeNote: z.string().min(1).optional(),
   title: z.string().min(1),
   cancelled: z.boolean(),
   unit: z.string().regex(/^\d+$/u).nullable(),

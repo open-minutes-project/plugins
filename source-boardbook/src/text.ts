@@ -31,8 +31,13 @@ export function tidy(text: string): string {
 export interface MeetingHeading {
   /** Local date, `YYYY-MM-DD`. */
   date: string;
-  /** Local time, `HH:MM` (24-hour). */
+  /** Local time, `HH:MM` (24-hour); `00:00` when the heading gives none. */
   time: string;
+  /**
+   * The heading's words for the time when they're more than a clock time,
+   * e.g. "Directly After Executive Session".
+   */
+  timeNote?: string | undefined;
   title: string;
 }
 
@@ -46,12 +51,37 @@ function pad(n: number | string): string {
   return String(n).padStart(2, "0");
 }
 
+// The date, then the time as the district wrote it (usually "at 6:00 PM",
+// sometimes free text such as "Directly After Executive Session"), then the
+// title after the first " - ".
 const headingPattern =
-  /^(?<month>[A-Z][a-z]+) (?<day>\d{1,2}), (?<year>\d{4}) at (?<hour>\d{1,2}):(?<minute>\d{2}) (?<meridiem>AM|PM) - (?<title>.+)$/u;
+  /^(?<month>[A-Z][a-z]+) (?<day>\d{1,2}), (?<year>\d{4})(?: (?<when>.*?))? - (?<title>.+)$/u;
+
+const clockPattern =
+  /(?<hour>\d{1,2}):(?<minute>\d{2}) ?(?<meridiem>[ap])\.?m\.?(?![a-z])/iu;
+
+/**
+ * Reads the first 12-hour clock time in a heading's time words.
+ *
+ * @param when The words, e.g. "at 6:00 PM" or "5:30 pm OR directly following".
+ * @returns `HH:MM` (24-hour), or undefined when there's none.
+ */
+function clockTime(when: string): string | undefined {
+  const groups = clockPattern.exec(when)?.groups;
+  if (groups === undefined) {
+    return undefined;
+  }
+  let hour = Number(groups.hour) % 12;
+  if (groups.meridiem?.toLowerCase() === "p") {
+    hour += 12;
+  }
+  return `${pad(hour)}:${groups.minute ?? ""}`;
+}
 
 /**
  * Splits BoardBook's meeting heading, e.g. "November 19, 2026 at 6:00 PM -
- * North Clackamas School Board".
+ * North Clackamas School Board". Headings whose time is free text keep those
+ * words in `timeNote`; with no clock time at all the time is `00:00`.
  *
  * @param text The heading text, already tidied.
  * @returns Its date, time and title.
@@ -62,13 +92,13 @@ export function parseHeading(text: string): MeetingHeading {
   if (groups === undefined || month === 0) {
     throw new Error(`unrecognized meeting heading "${text}"`);
   }
-  let hour = Number(groups.hour) % 12;
-  if (groups.meridiem === "PM") {
-    hour += 12;
-  }
+  const when = (groups.when ?? "").replace(/^at /iu, "");
+  const time = clockTime(when);
+  const plain = time !== undefined && clockPattern.exec(when)?.[0] === when;
   return {
     date: `${groups.year}-${pad(month)}-${pad(groups.day ?? "")}`,
-    time: `${pad(hour)}:${groups.minute ?? ""}`,
+    time: time ?? "00:00",
+    ...(when === "" || plain ? {} : { timeNote: when }),
     title: groups.title ?? "",
   };
 }

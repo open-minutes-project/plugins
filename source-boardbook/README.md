@@ -102,6 +102,10 @@ The listing in each fixture was then trimmed to the rows of the years it covers.
 
 ## Known gaps
 
+- Some districts write the time as words, e.g. "June 23, 2026 Directly After
+  Executive Session - …". The plugin uses any clock time in those words, else
+  midnight, and keeps the words in the meeting's `extras.timeNote`.
+
 - The agenda page doesn't show the meeting's location, so meetings have none.
 - A stored raw payload set holds only the 200 responses. Replaying it for a
   meeting whose minutes check redirected needs those redirects saved too.
