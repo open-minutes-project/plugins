@@ -61,4 +61,5 @@ repository.
 
 ## License
 
-[MIT](LICENSE).
+[GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later).
+Versions published before this change remain available under the MIT license.
