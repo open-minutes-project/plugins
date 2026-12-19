@@ -11,7 +11,8 @@ Reads Portland City Council and its committees from the city's Drupal site,
 - [`src/items.ts`](src/items.ts) and [`src/fields.ts`](src/fields.ts): a
   session's agenda items, their council documents, actions and votes.
 - [`src/paths.ts`](src/paths.ts): agenda paths, refs and identifiers.
-- [`fixtures/`](fixtures): saved pages from the live site, December 2026.
+- [`fixtures/`](fixtures): saved pages from the live site, December 2026,
+  trimmed to the breadcrumb and `<main>` (the parts the plugin reads).
 
 ## What the site looks like
 

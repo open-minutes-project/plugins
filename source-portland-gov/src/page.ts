@@ -33,6 +33,8 @@ export interface AgendaPage {
   /** City Council, or the committee's name. */
   bodyName: string;
   location?: string;
+  /** Minutes the agenda notes link ("Meeting minutes"), for every session. */
+  minutes: Artifact[];
   sessions: SessionBlock[];
 }
 
@@ -65,6 +67,24 @@ function bodyName(root: HTMLElement, path: AgendaPath, title: string): string {
 }
 
 /**
+ * Minutes the agenda notes link, on the city's records site.
+ *
+ * @param notes The agenda notes field.
+ * @param url The page, for relative links.
+ * @returns `minutes` artifacts.
+ */
+function minutesLinks(notes: HTMLElement, url: string): Artifact[] {
+  return notes
+    .querySelectorAll("a[href]")
+    .filter((a) => /\bminutes\b/iu.test(a.text))
+    .map((a) => ({
+      type: "minutes",
+      title: squash(a.text),
+      url: new URL(a.getAttribute("href") ?? "", url).href,
+    }));
+}
+
+/**
  * Parses an agenda page.
  *
  * @param html The page.
@@ -83,9 +103,8 @@ export function parsePage(
   if (title === "") {
     throw new Error(`${url}: no page title`);
   }
-  const place = root.querySelector(
-    ".field--name-field-council-agenda-notes p strong",
-  );
+  const notes = root.querySelector(".field--name-field-council-agenda-notes");
+  const place = notes?.querySelector("p strong") ?? null;
   const location = place === null ? "" : squash(place.text);
   const sessions = root
     .querySelectorAll(".relation--type-council-session")
@@ -104,6 +123,8 @@ export function parsePage(
     title,
     bodyName: bodyName(root, path, title),
     ...(/\d/u.test(location) ? { location } : {}),
+    minutes:
+      notes === null || notes === undefined ? [] : minutesLinks(notes, url),
     sessions,
   };
 }
@@ -156,8 +177,8 @@ function agenda(el: HTMLElement, url: string): Artifact {
 }
 
 /**
- * The session's status. "Adjourned" or a recorded action proves it was held;
- * a cancelled agenda or session says so; otherwise it's still scheduled.
+ * The session's status. "Adjourned" proves it was held; a cancelled agenda or
+ * session says so; otherwise a recorded action proves it was held.
  *
  * @param page The agenda page.
  * @param sessionStatus The "Session status" field.
@@ -169,13 +190,14 @@ function status(
   sessionStatus: string | undefined,
   acted: boolean,
 ): MeetingStatus {
-  if (cancelledPattern.test(sessionStatus ?? "")) {
-    return "cancelled";
-  }
-  if (/adjourned|recessed|held/iu.test(sessionStatus ?? "") || acted) {
+  if (/adjourned|recessed/iu.test(sessionStatus ?? "")) {
     return "held";
   }
-  return cancelledPattern.test(page.title) ? "cancelled" : "scheduled";
+  // A cancelled agenda's items are marked "Rescheduled": the title wins.
+  if (cancelledPattern.test(`${sessionStatus ?? ""} ${page.title}`)) {
+    return "cancelled";
+  }
+  return acted ? "held" : "scheduled";
 }
 
 /**
@@ -212,6 +234,7 @@ export function sessionMeeting(
     artifacts: [
       agenda(el, `${page.url}#relation-${session.id}`),
       ...(recording === undefined ? [] : [recording]),
+      ...page.minutes,
       ...items.artifacts,
     ],
     extras: {

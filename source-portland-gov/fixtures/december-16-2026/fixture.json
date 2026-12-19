@@ -1,0 +1,30 @@
+{
+  "description": "City Council's December 16-17 agenda (two sessions, the Thursday one past the range) and the Committee of the Whole on December 16, with actions and votes. Pages trimmed to the breadcrumb and main content.",
+  "config": {},
+  "invalidConfigs": [
+    { "baseUrl": "https://www.portland.gov/" },
+    { "baseUrl": "ftp://www.portland.gov" },
+    { "listing": "/council/agenda/all" }
+  ],
+  "now": "2026-12-19T06:30:00Z",
+  "range": { "from": "2026-12-16", "to": "2026-12-16" },
+  "refs": [
+    "/council/agenda/2026/12/16#26617",
+    "/council/agenda/2026/12/16#26618",
+    "/council/agenda/committee-whole/2026/12/16#26613"
+  ],
+  "responses": {
+    "https://www.portland.gov/council/agenda/all?committee=All": {
+      "file": "responses/agenda_all.html",
+      "mediaType": "text/html"
+    },
+    "https://www.portland.gov/council/agenda/2026/12/16": {
+      "file": "responses/council_2026-12-16.html",
+      "mediaType": "text/html"
+    },
+    "https://www.portland.gov/council/agenda/committee-whole/2026/12/16": {
+      "file": "responses/committee-whole_2026-12-16.html",
+      "mediaType": "text/html"
+    }
+  }
+}

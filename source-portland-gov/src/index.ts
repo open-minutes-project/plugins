@@ -50,26 +50,6 @@ export type PortlandGovConfig = z.infer<typeof configSchema>;
 type Ctx = PluginContext<PortlandGovConfig>;
 
 /**
- * Days an agenda page's sessions can run past its path's date: a Wednesday
- * agenda holds the Thursday session after it, and one listed as
- * "September 30-October 1".
- */
-const SPAN_DAYS = 7;
-
-/**
- * A local date some days earlier.
- *
- * @param date `YYYY-MM-DD`.
- * @param days Days to go back.
- * @returns `YYYY-MM-DD`.
- */
-function daysBefore(date: string, days: number): string {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() - days);
-  return d.toISOString().slice(0, 10);
-}
-
-/**
  * Pages back through the listing (newest first) and keeps the agendas whose
  * sessions may fall in the range.
  *
@@ -84,7 +64,6 @@ async function agendasInRange(
   raw: RawPayload[],
 ): Promise<ListingRow[]> {
   const { config } = ctx;
-  const earliest = daysBefore(range.from, SPAN_DAYS);
   const rows = new Map<string, ListingRow>();
   for (let page = 0; page < config.maxPages; page++) {
     const url = listingUrl(config.baseUrl, page);
@@ -94,12 +73,13 @@ async function agendasInRange(
     const listing = parseListing(response.text, url);
     // An agenda added mid-run shifts rows onto the next page: skip repeats.
     for (const row of listing.rows) {
-      if (row.date >= earliest && row.date <= range.to) {
+      if (row.lastDate >= range.from && row.date <= range.to) {
         rows.set(row.path, rows.get(row.path) ?? row);
       }
     }
-    const oldest = listing.rows.map((r) => r.date).toSorted()[0];
-    if (!listing.hasNext || oldest === undefined || oldest < earliest) {
+    // Newest first: once an agenda ends before the range, the rest do too.
+    const oldest = listing.rows.map((r) => r.lastDate).toSorted()[0];
+    if (!listing.hasNext || oldest === undefined || oldest < range.from) {
       break;
     }
     if (page === config.maxPages - 1) {
