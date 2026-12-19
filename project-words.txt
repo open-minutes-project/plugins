@@ -3,6 +3,7 @@ advancedsearch
 agendawatch
 Ahrefs
 apos
+ashx
 Aspose
 autoincrement
 biglocalnews
@@ -29,6 +30,7 @@ DTEND
 DTSTAMP
 DTSTART
 esbuild
+eventitems
 HACC
 happyvalleyor
 highbond
@@ -60,6 +62,7 @@ nuxt
 oembed
 opencivicdata
 openminutesproject
+oregonmetro
 otpauth
 oxfmt
 oxlint
@@ -97,6 +100,7 @@ videolink
 VTIMEZONE
 wayback
 WCAG
+webapi
 webcal
 WEBVTT
 workerd
