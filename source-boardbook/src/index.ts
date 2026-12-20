@@ -189,7 +189,7 @@ function statusOf(
 /** The BoardBook plugin. */
 export default definePlugin<BoardBookConfig>({
   id: PLUGIN_ID,
-  version: "3.1.0",
+  version: "3.1.1",
   configSchema,
   tenant: tenantOf,
 
