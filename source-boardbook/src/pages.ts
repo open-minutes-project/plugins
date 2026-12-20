@@ -130,7 +130,8 @@ export function parseAgenda(html: string, meetingId: string): AgendaPage {
  */
 export function parseExtras(html: string): BoardBookFile[] {
   const root = parse(html);
-  if (root.querySelector("#docType")?.getAttribute("value") !== "Extras") {
+  const docType = root.querySelector("#docType")?.getAttribute("value");
+  if (docType !== "Extras" && docType !== "Supplemental Resources") {
     throw new Error("not an Extras page");
   }
   return z.array(fileSchema).parse(filesIn(root.querySelector("main") ?? root));

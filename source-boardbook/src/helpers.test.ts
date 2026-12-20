@@ -1,8 +1,10 @@
+// cspell:ignore documentid
 import { describe, expect, test } from "vitest";
 
 import { splitItemText } from "./agenda.ts";
 import { bodiesFor, configSchema } from "./config.ts";
 import { parseBodies } from "./listing.ts";
+import { parseExtras } from "./pages.ts";
 import { formatRef, parseRef } from "./ref.ts";
 import { parseHeading } from "./text.ts";
 
@@ -124,5 +126,21 @@ describe("parseBodies", () => {
         name: "Ad Hoc Committee",
       },
     ]);
+  });
+});
+
+describe("parseExtras", () => {
+  test.each(["Extras", "Supplemental Resources"])(
+    "reads attachments from a %s page",
+    (label) => {
+      const html = `<input type="hidden" id="docType" value="${label}" />
+        <main><a data-documentid="123"><span class="fileNameValue">Handout</span></a></main>`;
+      expect(parseExtras(html)).toEqual([{ id: "123", name: "Handout" }]);
+    },
+  );
+
+  test("rejects a different page type", () => {
+    const html = '<input type="hidden" id="docType" value="Agenda" />';
+    expect(() => parseExtras(html)).toThrow(/not an Extras page/u);
   });
 });
