@@ -33,8 +33,9 @@ export function startOf(meeting: PrimeGovMeeting, timeZone: string): string {
 }
 
 /**
- * Whether the portal marks a meeting cancelled: by its title, or by a
- * cancellation notice in place of an agenda.
+ * Whether the portal marks a meeting cancelled: by its title ("Cancelled …",
+ * or "NO MEETING" on a regular date the body skips, as Multnomah County
+ * posts), or by a cancellation notice in place of an agenda.
  *
  * @param meeting The listed meeting.
  * @returns True when cancelled.
@@ -42,6 +43,7 @@ export function startOf(meeting: PrimeGovMeeting, timeZone: string): string {
 export function isCancelled(meeting: PrimeGovMeeting): boolean {
   return (
     /\bcancel+ed\b/iu.test(meeting.title) ||
+    /^\s*no meeting\b/iu.test(meeting.title) ||
     meeting.documentList.some((d) => /cancel/iu.test(d.templateName))
   );
 }

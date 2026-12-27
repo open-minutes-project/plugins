@@ -49,8 +49,9 @@ HTML minutes. These pages run to several hundred KB.
   an attachment. HTML copies of a PDF are left out. Item attachments come from
   the HTML document. Swagit `videos/…` links are recordings; Swagit `events/…`
   links are a stream page without a video and are skipped.
-- **Status** is `cancelled` when the title says so or a cancellation notice is
-  posted, `held` when there are minutes or a recording, else `scheduled`.
+- **Status** is `cancelled` when the title says so ("Cancelled …", or "NO
+  MEETING" on a skipped regular date) or a cancellation notice is posted, `held`
+  when there are minutes or a recording, else `scheduled`.
 - **Closed sessions**: meetings titled "Executive Session" are closed. Their
   agendas are PDFs only, so no authority is read.
 
