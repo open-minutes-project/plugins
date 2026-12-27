@@ -4,6 +4,7 @@ import { parseItems } from "./agenda.ts";
 import { configSchema } from "./config.ts";
 import { documentUrl, typeOf, videoArtifact } from "./documents.ts";
 import plugin from "./index.ts";
+import { isCancelled } from "./meeting.ts";
 import { formatRef, parseRef } from "./ref.ts";
 
 const config = configSchema.parse({ baseUrl: "https://gresham.primegov.com" });
@@ -134,5 +135,29 @@ describe("detect", () => {
 
   test("ignores other sites", () => {
     expect(plugin.detect?.("https://www.greshamoregon.gov/")).toBeUndefined();
+  });
+});
+
+describe("isCancelled", () => {
+  const meeting = {
+    id: 1,
+    committeeId: 1,
+    meetingTypeId: 1,
+    dateTime: "2026-12-22T10:00:00",
+    location: null,
+    videoUrl: null,
+    swagitId: null,
+    streamCompleted: false,
+    documentList: [],
+  };
+
+  test.each([
+    ["Cancelled City Council Business Meeting", true],
+    ["NO MEETING", true],
+    ["No Meeting - Holiday", true],
+    ["Regular Meeting - 12/17/26", false],
+    ["Board Briefing: no meeting room change", false],
+  ])("%s → %s", (title, cancelled) => {
+    expect(isCancelled({ ...meeting, title })).toBe(cancelled);
   });
 });
