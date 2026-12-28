@@ -160,7 +160,13 @@ describe("status and artifacts", () => {
 
 describe("startOf", () => {
   const zone = "America/Los_Angeles";
-  const agenda = { date: clip.date, time: "10:06", items: [], files: [] };
+  const agenda = {
+    date: clip.date,
+    time: "10:06",
+    items: [],
+    files: [],
+    unread: [],
+  };
 
   test("uses the heading's time when no item schedules one", () => {
     expect(startOf(clip, agenda, zone)).toEqual({
@@ -207,10 +213,39 @@ function file(n: number): string {
   return `<div><a href="${SITE}/MetaViewer.php?meta_id=${n}" name="document${n}">F${n}</a></div>`;
 }
 
-describe("parseAgenda", () => {
-  const heading =
-    "<center><div>Agenda<br/>May 2, 2024</div>10:06 a.m.</center>";
+/**
+ * Bold, underlined text without a number.
+ *
+ * @param text The text.
+ * @returns The block.
+ */
+function bold(text: string): string {
+  return `<div><strong><u>${text}</u></strong></div><br/>`;
+}
 
+const heading = "<center><div>Agenda<br/>May 2, 2024</div>10:06 a.m.</center>";
+
+describe("parseAgenda: items without a number", () => {
+  test("reads bold, unnumbered blocks as items, and notes other text", () => {
+    const html = `${heading}${bold("BRIEFINGS @ 10 am")}
+      ${item("IV.", "Agenda")}<blockquote>${item("R.5", "Budget")}
+      <blockquote>${file(1)}</blockquote>
+      ${bold('<a name="agenda8"><em>POSTPONED</em> - R.6 Fund</a>')}
+      <blockquote>${file(2)}</blockquote></blockquote>
+      <p>See <b>note</b></p>`;
+    const { items, files, unread } = parseAgenda(html, SITE);
+    expect(items.map((i) => [i.key, i.order, i.section, i.title])).toEqual([
+      ["item-1", undefined, true, "BRIEFINGS @ 10 am"],
+      ["item-2", "IV", true, "Agenda"],
+      ["item-3", "R.5", undefined, "Budget"],
+      ["8", undefined, undefined, "POSTPONED - R.6 Fund"],
+    ]);
+    expect(files.map((f) => f.itemKey)).toEqual(["item-3", "8"]);
+    expect(unread).toEqual(["See note"]);
+  });
+});
+
+describe("parseAgenda", () => {
   test("ties sub-items and files to the item before their blockquote", () => {
     const html = `${heading}${file(1)}${item("I.", '<a name="agenda7">Call</a>')}
       <blockquote>${item("a.", "Notes")}<blockquote>${file(2)}</blockquote>
@@ -218,7 +253,7 @@ describe("parseAgenda", () => {
     const { date, time, items, files } = parseAgenda(html, SITE);
     expect([date, time]).toEqual(["2024-05-02", "10:06"]);
     expect(items).toEqual([
-      { key: "7", metaId: "7", order: "I", title: "Call" },
+      { key: "7", metaId: "7", order: "I", title: "Call", section: true },
       { key: "item-2", order: "I.a", title: "Notes" },
     ]);
     expect(files.map((f) => [f.title, f.itemKey])).toEqual([

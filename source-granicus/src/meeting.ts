@@ -20,7 +20,7 @@ import {
   type Ctx,
   type GranicusConfig,
 } from "./config.ts";
-import { scheduledTime } from "./text.ts";
+import { scheduledTime, sectionTime } from "./text.ts";
 import type { Clip } from "./view.ts";
 
 /** Where a start time came from, kept in the meeting's extras. */
@@ -38,8 +38,48 @@ export function midnight(date: string, timeZone: string): string {
 }
 
 /**
- * When a meeting starts: the time an agenda item schedules for its date, else
- * the time in the agenda's heading, which can be when the recording started.
+ * The time the agenda's heading gives. One before 6 a.m. isn't used: it can
+ * be wrong by 12 hours, as in "01:00 a.m." for a 1 p.m. meeting.
+ *
+ * @param clip The meeting's row.
+ * @param agenda Its agenda.
+ * @returns `HH:mm`, or undefined.
+ */
+function headingTime(clip: Clip, agenda: Agenda): string | undefined {
+  const { date, time } = agenda;
+  return time !== undefined && time >= "06:00" && date === clip.date
+    ? time
+    : undefined;
+}
+
+/**
+ * The time an agenda's items schedule the meeting for: beside its date, else
+ * in a section's heading.
+ *
+ * @param clip The meeting's row.
+ * @param agenda Its agenda.
+ * @returns `HH:mm`, or undefined.
+ */
+function itemsTime(clip: Clip, agenda: Agenda): string | undefined {
+  for (const { title, section } of agenda.items) {
+    const time = scheduledTime(title, clip.date, section);
+    if (time !== undefined) {
+      return time;
+    }
+  }
+  const started = headingTime(clip, agenda);
+  if (started === undefined) {
+    return undefined;
+  }
+  return agenda.items
+    .filter((item) => item.section)
+    .map((item) => sectionTime(item.title, clip.date, started))
+    .find((time) => time !== undefined);
+}
+
+/**
+ * When a meeting starts: the time the agenda's items schedule, else the time in
+ * the agenda's heading, which can be when the recording started.
  *
  * @param clip The meeting's row. Its date always counts.
  * @param agenda Its agenda, if it has one.
@@ -53,15 +93,14 @@ export function startOf(
 ): { start: string; source: StartSource } {
   const at = (time: string): string =>
     zonedToUtc(`${clip.date}T${time}`, timeZone);
-  for (const item of agenda?.items ?? []) {
-    const time = scheduledTime(item.title, clip.date);
-    if (time !== undefined) {
-      return { start: at(time), source: "scheduled" };
-    }
+  const scheduled = agenda && itemsTime(clip, agenda);
+  if (scheduled !== undefined) {
+    return { start: at(scheduled), source: "scheduled" };
   }
-  return agenda?.time !== undefined && agenda.date === clip.date
-    ? { start: at(agenda.time), source: "agenda-heading" }
-    : { start: midnight(clip.date, timeZone), source: "unknown" };
+  const heading = agenda && headingTime(clip, agenda);
+  return heading === undefined
+    ? { start: midnight(clip.date, timeZone), source: "unknown" }
+    : { start: at(heading), source: "agenda-heading" };
 }
 
 /**
@@ -168,6 +207,13 @@ async function readAgenda(
       clipId: clip.clipId,
       listed: clip.date,
       agenda: agenda.date,
+    });
+  }
+  if (agenda.unread.length > 0) {
+    ctx.log.warn("some of the agenda's text wasn't read", {
+      clipId: clip.clipId,
+      count: agenda.unread.length,
+      text: agenda.unread.join(" | ").slice(0, 300),
     });
   }
   return { agenda, raw: [raw] };
