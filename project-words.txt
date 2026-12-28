@@ -93,6 +93,7 @@ Subcomponents
 subrip
 swagit
 TOTP
+TSCC
 TZOFFSETFROM
 TZOFFSETTO
 UCDZICB
