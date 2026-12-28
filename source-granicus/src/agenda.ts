@@ -1,10 +1,11 @@
 /**
  * Reads a generated agenda (`GeneratedAgendaViewer.php`): a centered heading
- * with the date and a time, then items as small tables. What belongs to an
- * item (sub-items and attachments) is in the `blockquote` after it.
+ * with the date and a time, then items as small tables, or as bold, underlined
+ * text when they have no number. What belongs to an item (sub-items and
+ * attachments) is in the `blockquote` after it.
  */
 import { z } from "@pma/source-sdk";
-import { HTMLElement, parse } from "node-html-parser";
+import { HTMLElement, parse, TextNode } from "node-html-parser";
 
 import { parseDate, parseTime, tidy } from "./text.ts";
 
@@ -16,6 +17,8 @@ const itemSchema = z.object({
   /** e.g. `R.1`, or `III.a` for a lettered sub-item. */
   order: z.string().min(1).optional(),
   title: z.string().min(1),
+  /** Set on a section's heading: at the top level, and `II` or unnumbered. */
+  section: z.literal(true).optional(),
 });
 
 const fileSchema = z.object({
@@ -35,6 +38,8 @@ const agendaSchema = z.object({
     .optional(),
   items: z.array(itemSchema),
   files: z.array(fileSchema),
+  /** Text after the heading that is neither an item nor a file. */
+  unread: z.array(z.string().min(1)),
 });
 
 /** One agenda item. */
@@ -46,11 +51,12 @@ export type AgendaFile = z.infer<typeof fileSchema>;
 /** What a generated agenda says. */
 export type Agenda = z.infer<typeof agendaSchema>;
 
-/** Items and files found so far. */
+/** What was found so far. */
 interface Found {
   baseUrl: string;
   items: AgendaEntry[];
   files: AgendaFile[];
+  unread: string[];
 }
 
 /**
@@ -75,6 +81,54 @@ export function orderOf(
 }
 
 /**
+ * Notes text that isn't read, if there is any.
+ *
+ * @param text The text.
+ * @param found Where it's noted.
+ */
+function leaveUnread(text: string, found: Found): void {
+  const rest = tidy(text);
+  if (rest !== "") {
+    found.unread.push(rest);
+  }
+}
+
+/**
+ * Adds an item.
+ *
+ * @param cell What holds its title.
+ * @param order Its number, if it has one.
+ * @param parent The item it's under.
+ * @param found Where it goes.
+ * @returns The item.
+ */
+function addItem(
+  cell: HTMLElement,
+  order: string | undefined,
+  parent: AgendaEntry | undefined,
+  found: Found,
+): AgendaEntry {
+  const name = cell.querySelector("a[name]")?.getAttribute("name") ?? "";
+  const metaId = /^agenda(\d+)$/u.exec(name)?.[1];
+  const item: AgendaEntry = {
+    key: metaId ?? `item-${found.items.length + 1}`,
+    title: tidy(cell.text),
+  };
+  if (metaId !== undefined) {
+    item.metaId = metaId;
+  }
+  if (order !== undefined) {
+    item.order = order;
+  }
+  // cspell:ignore IVXL
+  if (parent === undefined && /^[IVXL]*$/u.test(order ?? "")) {
+    item.section = true;
+  }
+  found.items.push(item);
+  return item;
+}
+
+/**
  * Reads an item's table.
  *
  * @param table The table.
@@ -89,22 +143,56 @@ function readItem(
 ): AgendaEntry | undefined {
   const label = table.querySelector("td.numberspace");
   const cell = label?.nextElementSibling;
-  const title = tidy(cell?.text ?? "");
-  if (!label || !cell || title === "") {
+  if (!label || !cell || tidy(cell.text) === "") {
+    leaveUnread(table.text, found);
     return undefined;
   }
-  const name = cell.querySelector("a[name]")?.getAttribute("name") ?? "";
-  const metaId = /^agenda(\d+)$/u.exec(name)?.[1];
-  const order = orderOf(label.text, parent);
-  const item: AgendaEntry = {
-    key: metaId ?? `item-${found.items.length + 1}`,
-    title,
-    ...(metaId === undefined ? {} : { metaId }),
-    ...(order === undefined ? {} : { order }),
-  };
-  found.items.push(item);
-  return item;
+  const rest = tidy(table.text)
+    .replace(tidy(label.text), "")
+    .replace(tidy(cell.text), "");
+  leaveUnread(rest, found);
+  return addItem(cell, orderOf(label.text, parent), parent, found);
 }
+
+/**
+ * Reads a block that isn't a table: attached files, or an item without a
+ * number, which is all bold and underlined.
+ *
+ * @param block The block.
+ * @param parent The item it's under.
+ * @param found Where files and the item go.
+ * @returns The item, or undefined when the block isn't one.
+ */
+function readBlock(
+  block: HTMLElement,
+  parent: AgendaEntry | undefined,
+  found: Found,
+): AgendaEntry | undefined {
+  const links = block.querySelectorAll('a[name^="document"]');
+  const text = tidy(block.text);
+  if (links.length === 0) {
+    const bold = block.querySelector("strong u, b u, u strong, u b");
+    if (text !== "" && bold && tidy(bold.text) === text) {
+      return addItem(block, undefined, parent, found);
+    }
+    leaveUnread(text, found);
+    return undefined;
+  }
+  let rest = text;
+  for (const a of links) {
+    rest = rest.replace(tidy(a.text), "");
+    found.files.push({
+      title: tidy(a.text) || "Attachment",
+      url: new URL(a.getAttribute("href") ?? "", found.baseUrl).href,
+      ...(parent === undefined ? {} : { itemKey: parent.key }),
+    });
+  }
+  leaveUnread(rest, found);
+  return undefined;
+}
+
+/** What's around an agenda's items: the heading is read on its own. */
+const around = new Set(["CENTER", "SCRIPT", "STYLE"]);
 
 /**
  * Reads the items and files directly under a node, and what's under each.
@@ -119,19 +207,17 @@ function walk(
   found: Found,
 ): void {
   let last = parent;
-  for (const child of node.children) {
-    if (child.tagName === "TABLE") {
+  for (const child of node.childNodes) {
+    if (!(child instanceof HTMLElement)) {
+      if (child instanceof TextNode) {
+        leaveUnread(child.text, found);
+      }
+    } else if (child.tagName === "TABLE") {
       last = readItem(child, parent, found) ?? last;
     } else if (child.tagName === "BLOCKQUOTE") {
       walk(child, last, found);
-    } else {
-      for (const a of child.querySelectorAll('a[name^="document"]')) {
-        found.files.push({
-          title: tidy(a.text) || "Attachment",
-          url: new URL(a.getAttribute("href") ?? "", found.baseUrl).href,
-          ...(parent === undefined ? {} : { itemKey: parent.key }),
-        });
-      }
+    } else if (!around.has(child.tagName)) {
+      last = readBlock(child, parent, found) ?? last;
     }
   }
 }
@@ -141,13 +227,13 @@ function walk(
  *
  * @param html The page.
  * @param baseUrl The site's origin.
- * @returns Its date, time, items and attached files.
+ * @returns Its date, time, items and attached files, and any text left unread.
  */
 export function parseAgenda(html: string, baseUrl: string): Agenda {
   const root = parse(html);
   const heading = root.querySelector("center");
   const lines = (heading?.structuredText ?? "").split("\n");
-  const found: Found = { baseUrl, items: [], files: [] };
+  const found: Found = { baseUrl, items: [], files: [], unread: [] };
   walk(root, undefined, found);
   const itemTables = root.querySelectorAll("td.numberspace").length;
   const links = root.querySelectorAll('a[name^="document"]').length;
@@ -162,5 +248,6 @@ export function parseAgenda(html: string, baseUrl: string): Agenda {
     time: lines.map((l) => parseTime(l)).find((t) => t !== undefined),
     items: found.items,
     files: found.files,
+    unread: found.unread,
   });
 }

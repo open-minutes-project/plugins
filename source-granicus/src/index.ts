@@ -23,7 +23,7 @@ export { PLUGIN_ID, type GranicusConfig } from "./config.ts";
 /** The Granicus plugin. */
 export default definePlugin<GranicusConfig>({
   id: PLUGIN_ID,
-  version: "1.0.0",
+  version: "1.1.0",
   configSchema,
   tenant: tenantOf,
 

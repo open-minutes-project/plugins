@@ -51,13 +51,23 @@ agenda feed often differ from the meeting's.
 - **Times**: rows give only a date. `getMeeting` takes the time from the agenda,
   and says where it came from in `extras.startTime`:
   - `scheduled`: an item gives the meeting's date and time, such as "REGULAR
-    MEETING - Thursday, July 18, 2019 @ 9:30 a.m.".
+    MEETING - Thursday, July 18, 2019 @ 9:30 a.m.". In a section's heading,
+    words may come between them ("May 29, 2018 - Budget Work Session #15 @ 10:00
+    a.m."). A section's heading with a time but no date ("Time: 3:30 - 5:00
+    p.m.") counts when it's in the hour up to the agenda heading's time. Times
+    of single items, sign-up deadlines and times beside another date don't
+    count.
   - `agenda-heading`: the time at the top of the agenda. It can be when the
     recording started, a few minutes after the scheduled time.
-  - `unknown`: no agenda, or no time on it. The start is local midnight.
+  - `unknown`: no agenda, no time on it, or only a heading time before 6 a.m.,
+    which can be wrong by 12 hours. The start is local midnight.
 
   `listMeetings` always gives local midnight.
 
+- **Agenda items** are the agenda's numbered rows, and its bold, underlined
+  lines, which have no number of their own (`order`). Attachments belong to the
+  item before them. Text that is neither is logged as a warning with the clip
+  ID, and the rest of the meeting is still imported.
 - **Artifacts**: the agenda, minutes, recording (the player page, with the MP4's
   address in `extras.mp4Url`), its MP3, and files attached to agenda items. The
   minutes link is Granicus's `MinutesViewer.php`, which redirects to a Google
