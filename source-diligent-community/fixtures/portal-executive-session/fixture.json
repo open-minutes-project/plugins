@@ -1,0 +1,29 @@
+{
+  "description": "A Seattle board meeting that is only an executive session, with draft minutes and no date in its name. Shortened from the live portal on 2026-12-28: agenda styling, preamble and unused fields removed.",
+  "config": {
+    "baseUrl": "https://seattlepublicschools.community.diligentoneplatform.com",
+    "meetingTypes": [
+      10,
+      16
+    ]
+  },
+  "now": "2026-12-28T20:00:00Z",
+  "range": {
+    "from": "2026-11-18",
+    "to": "2026-11-18"
+  },
+  "responses": {
+    "https://seattlepublicschools.community.diligentoneplatform.com/Services/MeetingsService.svc/meetings?from=2026-11-18&to=2026-11-18&loadall=true": {
+      "file": "responses/meetings-2026-11-18.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://seattlepublicschools.community.diligentoneplatform.com/Services/MeetingsService.svc/meetings/84/meetingData": {
+      "file": "responses/meetings-84-meetingData.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://seattlepublicschools.community.diligentoneplatform.com/Services/MeetingsService.svc/meetings/84/meetingDocuments": {
+      "file": "responses/meetings-84-meetingDocuments.json",
+      "mediaType": "application/json; charset=utf-8"
+    }
+  }
+}

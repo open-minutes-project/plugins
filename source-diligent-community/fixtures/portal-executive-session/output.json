@@ -1,0 +1,124 @@
+{
+  "listing": {
+    "meetings": [
+      {
+        "bodies": [
+          {
+            "scheme": "diligent-community:meeting-type",
+            "value": "10"
+          }
+        ],
+        "ref": "meeting:84",
+        "start": "2026-11-19T00:00:00.000Z",
+        "title": "Board Special Meeting: Executive Session"
+      }
+    ],
+    "raw": [
+      {
+        "body": "[\n  {\n    \"CleanName\": \"Board Special Meeting: Executive Session\",\n    \"Id\": 84,\n    \"MeetingDate\": \"2026-11-18\",\n    \"MeetingDateTime\": \"2026-11-18 16:00\",\n    \"MeetingLocation\": \"Auditorium, John Stanford Center\",\n    \"MeetingTime\": \"04:00 PM\",\n    \"MeetingTypeId\": 10,\n    \"MeetingTypeName\": \"Board Special Meeting\",\n    \"Name\": \"Board Special Meeting: Executive Session\",\n    \"Published\": true,\n    \"TypeId\": 10\n  }\n]\n",
+        "mediaType": "application/json; charset=utf-8",
+        "url": "https://seattlepublicschools.community.diligentoneplatform.com/Services/MeetingsService.svc/meetings?from=2026-11-18&to=2026-11-18&loadall=true"
+      }
+    ]
+  },
+  "meetings": {
+    "meeting:84": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "identifiers": [
+              {
+                "scheme": "diligent-community:seattlepublicschools.community.diligentoneplatform.com:agenda-heading",
+                "value": "5889"
+              }
+            ],
+            "key": "h5889",
+            "order": "1",
+            "title": "Call to Order"
+          },
+          {
+            "closed": true,
+            "closedAuthority": "Executive Session: To discuss with legal counsel representing the agency matters relating to agency enforcement actions, or to discuss with legal counsel representing the agency litigation or potential litigation to which the agency, the governing body, or a member acting in an official capacity is,…",
+            "identifiers": [
+              {
+                "scheme": "diligent-community:seattlepublicschools.community.diligentoneplatform.com:agenda-heading",
+                "value": "5891"
+              }
+            ],
+            "key": "h5891",
+            "order": "2",
+            "title": "Executive Session: To discuss with legal counsel representing the agency matters relating to agency enforcement actions, or to discuss with legal counsel representing the agency litigation or potential litigation to which the agency, the governing body, or a member acting in an official capacity is, or is likely to become, a party, when public knowledge regarding the discussion is likely to result in an adverse legal or financial consequence to the agency. RCW 42.30.110(1)(i)."
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "diligent-community:seattlepublicschools.community.diligentoneplatform.com:agenda-heading",
+                "value": "5893"
+              }
+            ],
+            "key": "h5893",
+            "order": "3",
+            "title": "Adjourn"
+          }
+        ],
+        "artifacts": [
+          {
+            "mediaType": "text/html",
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://seattlepublicschools.community.diligentoneplatform.com/document/5902/"
+          },
+          {
+            "mediaType": "application/pdf",
+            "title": "Agenda Packet",
+            "type": "packet",
+            "url": "https://seattlepublicschools.community.diligentoneplatform.com/document/5904/"
+          },
+          {
+            "mediaType": "application/pdf",
+            "stage": "draft",
+            "title": "Draft minutes",
+            "type": "minutes",
+            "url": "https://seattlepublicschools.community.diligentoneplatform.com/document/6450/"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "diligent-community:meeting-type",
+            "value": "10"
+          }
+        ],
+        "closed": true,
+        "closedAuthority": "Executive Session: To discuss with legal counsel representing the agency matters relating to agency enforcement actions, or to discuss with legal counsel representing the agency litigation or potential litigation to which the agency, the governing body, or a member acting in an official capacity is,…",
+        "extras": {
+          "meetingTypeId": 10
+        },
+        "identifiers": [
+          {
+            "scheme": "diligent-community:seattlepublicschools.community.diligentoneplatform.com:meeting",
+            "value": "84"
+          }
+        ],
+        "location": "Auditorium, John Stanford Center",
+        "ref": "meeting:84",
+        "sourceUrl": "https://seattlepublicschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Id=84",
+        "start": "2026-11-19T00:00:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "Board Special Meeting: Executive Session"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"Historic\": false,\n  \"Id\": 84,\n  \"InPast\": true,\n  \"Live\": false,\n  \"Location\": \"Auditorium, John Stanford Center\",\n  \"Name\": \"Board Special Meeting: Executive Session\",\n  \"Time\": \"04:00 PM\",\n  \"TypeId\": 10\n}\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://seattlepublicschools.community.diligentoneplatform.com/Services/MeetingsService.svc/meetings/84/meetingData"
+        },
+        {
+          "body": "{\n  \"Documents\": [\n    {\n      \"DocumentType\": 1,\n      \"Format\": \"docx\",\n      \"Html\": \"<!DOCTYPE html><html lang=\\\"en-US\\\"><body><ol><li><p aria-hidden=\\\"true\\\"><a target=\\\"AgendaAttachment\\\" name=\\\"AgendaHeading5889\\\"></a><span>&nbsp;</span></p><table cellspacing=\\\"0\\\" cellpadding=\\\"0\\\" role=\\\"presentation\\\"><tr><td><p><span>1.</span></p></td><td><h2><span>Call to Order</span></h2></td></tr></table></li><li><p aria-hidden=\\\"true\\\"><a target=\\\"AgendaAttachment\\\" name=\\\"AgendaHeading5891\\\"></a><span>&nbsp;</span></p><table cellspacing=\\\"0\\\" cellpadding=\\\"0\\\" role=\\\"presentation\\\"><tr><td><p><span>2.</span></p></td><td><h2><span>Executive Session: To discuss with legal counsel representing the agency matters relating to agency enforcement actions, or to discuss with legal counsel representing the agency litigation or potential litigation to which the agency, the governing body, or a member acting in an official capacity is, or is likely to become, a party, when public knowledge regarding the discussion is likely to result in an adverse legal or financial consequence to the agency. RCW 42.30.110(1)(i).</span></h2></td></tr></table></li><li><p aria-hidden=\\\"true\\\"><a target=\\\"AgendaAttachment\\\" name=\\\"AgendaHeading5893\\\"></a><span>&nbsp;</span></p><table cellspacing=\\\"0\\\" cellpadding=\\\"0\\\" role=\\\"presentation\\\"><tr><td><p><span>3.</span></p></td><td><h2><span>Adjourn</span></h2></td></tr></table></li></ol></body></html>\",\n      \"Id\": 5902,\n      \"MeetingId\": 84,\n      \"Name\": \"Board Special Meeting: Executive Session\",\n      \"Type\": 1\n    },\n    {\n      \"DocumentType\": 4,\n      \"Format\": \"pdf\",\n      \"Html\": \"\",\n      \"Id\": 5904,\n      \"MeetingId\": 84,\n      \"Name\": \"Board Special Meeting: Executive Session\",\n      \"Type\": 1\n    },\n    {\n      \"DocumentType\": 10,\n      \"Format\": \"pdf\",\n      \"Html\": \"\",\n      \"Id\": 6450,\n      \"MeetingId\": 84,\n      \"Name\": \"Board Special Meeting: Executive Session\",\n      \"Type\": 2\n    }\n  ]\n}\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://seattlepublicschools.community.diligentoneplatform.com/Services/MeetingsService.svc/meetings/84/meetingDocuments"
+        }
+      ]
+    }
+  }
+}

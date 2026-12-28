@@ -18,7 +18,8 @@ import { findRecordingLinks, type RecordingLink } from "./recordings.ts";
 
 /**
  * Document types seen on the portal: 1 the HTML agenda, 4 the agenda packet,
- * 53 the minutes. `Html` on minutes is the ID of their HTML rendering.
+ * 53 the approved minutes, 10 the minutes before approval. `Html` on approved
+ * minutes is the ID of their HTML rendering.
  */
 export const apiDocuments = z.object({
   Documents: z.array(
@@ -88,7 +89,7 @@ async function minutesArtifacts(
   raw: RawPayload[],
 ): Promise<Artifact[]> {
   const { baseUrl } = ctx.config;
-  // Minutes reach the portal only after approval.
+  // Type 53 reaches the portal only after approval.
   const minutes: Artifact = {
     type: "minutes",
     title: "Minutes",
@@ -113,6 +114,27 @@ async function minutesArtifacts(
 }
 
 /**
+ * The minutes before approval, until the approved ones replace them.
+ *
+ * @param docs The `meetingDocuments` list.
+ * @param url The draft's URL.
+ * @returns The draft minutes, or nothing once approved ones exist.
+ */
+function draftMinutes(docs: ApiDocument[], url: string): Artifact[] {
+  return docs.some((d) => d.DocumentType === 53)
+    ? []
+    : [
+        {
+          type: "minutes",
+          title: "Draft minutes",
+          url,
+          mediaType: "application/pdf",
+          stage: "draft",
+        },
+      ];
+}
+
+/**
  * Reads a portal meeting's documents.
  *
  * @param ctx Plugin context.
@@ -132,26 +154,26 @@ export async function readDocuments(
   for (const doc of docs) {
     const url = documentUrl(baseUrl, doc.Id);
     if (doc.DocumentType === 1) {
-      artifacts.push({
-        type: "agenda",
-        title: "Agenda",
-        url,
-        mediaType: "text/html",
-      });
+      const mediaType = "text/html";
+      artifacts.push({ type: "agenda", title: "Agenda", url, mediaType });
       agenda = agendaRecords(parseAgendaHtml(doc.Html ?? "", baseUrl), (kind) =>
         scheme(ctx.config, kind),
       );
     } else if (doc.DocumentType === 4) {
+      const mediaType = "application/pdf";
       artifacts.push({
         type: "packet",
         title: "Agenda Packet",
         url,
-        mediaType: "application/pdf",
+        mediaType,
       });
     } else if (doc.DocumentType === 53) {
       hasMinutes = true;
       // oxlint-disable-next-line no-await-in-loop -- at most one minutes document
       artifacts.push(...(await minutesArtifacts(ctx, doc, raw)));
+    } else if (doc.DocumentType === 10) {
+      hasMinutes = true;
+      artifacts.push(...draftMinutes(docs, url));
     } else {
       ctx.log.warn("unknown document type; kept as an attachment", {
         document: doc.Id,

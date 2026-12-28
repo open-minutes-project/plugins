@@ -47,3 +47,29 @@ describe("parseAgendaHtml", () => {
     ]);
   });
 });
+
+describe("public speakers", () => {
+  test("leaves out the names in a testimony list", () => {
+    const html = `<ol><li>
+      <p aria-hidden="true"><a name="AgendaItem3"></a>&nbsp;</p>
+      <table><tr><td><p>1</p></td><td>
+        <h3>Testimony List</h3>
+        <p>Speakers have two minutes.</p>
+        <div><table>
+          <tr><td><p>Order</p></td><td><p>Name</p></td><td><p>Topic</p></td></tr>
+          <tr><td><p>1</p></td><td><p>Private Person</p></td><td><p>Mergers</p></td></tr>
+        </table></div>
+      </td></tr></table>
+    </li></ol>`;
+    expect(parseAgendaHtml(html, base)).toEqual([
+      {
+        kind: "item",
+        id: "3",
+        order: "1",
+        title: "Testimony List",
+        description: "Speakers have two minutes.",
+        links: [],
+      },
+    ]);
+  });
+});

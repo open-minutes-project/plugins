@@ -97,6 +97,23 @@ function documentLinks(cell: Element, baseUrl: string): AgendaLink[] {
 }
 
 /**
+ * Whether a block is in a sign-up list of public speakers. Those tables name
+ * private people, whom the archive never names, so they're left out; the
+ * agenda document still has them.
+ *
+ * @param block A paragraph or heading.
+ * @param cell The entry's body cell.
+ * @param title The entry's title, e.g. `Testimony List`.
+ * @returns True when the block should be left out.
+ */
+function isSpeakerList(block: Element, cell: Element, title: string): boolean {
+  return (
+    /testimony|public comment|speaker/iu.test(title) &&
+    ancestor(block, "td") !== cell
+  );
+}
+
+/**
  * Title, description and links from an entry's body cell.
  *
  * @param cell The cell after the number.
@@ -118,7 +135,10 @@ function readBody(
   // Paragraphs that are only an attachment link are listed as links, not
   // repeated in the description.
   const description = rest
-    .filter((b) => !isOnlyDocumentLinks(b))
+    .filter(
+      (b) =>
+        !isOnlyDocumentLinks(b) && !isSpeakerList(b, cell, text(titleBlock)),
+    )
     .map((b) => text(b));
   return {
     title: text(titleBlock),

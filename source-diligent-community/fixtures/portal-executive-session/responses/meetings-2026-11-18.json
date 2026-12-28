@@ -1,0 +1,15 @@
+[
+  {
+    "CleanName": "Board Special Meeting: Executive Session",
+    "Id": 84,
+    "MeetingDate": "2026-11-18",
+    "MeetingDateTime": "2026-11-18 16:00",
+    "MeetingLocation": "Auditorium, John Stanford Center",
+    "MeetingTime": "04:00 PM",
+    "MeetingTypeId": 10,
+    "MeetingTypeName": "Board Special Meeting",
+    "Name": "Board Special Meeting: Executive Session",
+    "Published": true,
+    "TypeId": 10
+  }
+]

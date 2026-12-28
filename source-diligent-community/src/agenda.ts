@@ -21,6 +21,17 @@ export function isExecutiveSession(title: string): boolean {
 }
 
 /**
+ * Whether an agenda entry only opens or closes a meeting, so it doesn't make
+ * a meeting that is otherwise an executive session an open one.
+ *
+ * @param title The entry's title.
+ * @returns True for "Call to Order", "Roll Call" and "Adjourn".
+ */
+function isProcedural(title: string): boolean {
+  return /^(?:call to order|roll call|adjourn|adjournment)[.:]?$/iu.test(title);
+}
+
+/**
  * The words an executive session uses to cite its authority, for the host to
  * read in the meeting's state style (e.g. `ORS 192.660(2)(e)`).
  *
@@ -43,8 +54,8 @@ export interface AgendaRecords {
   items: AgendaItem[];
   attachments: Artifact[];
   /**
-   * Statutes cited when every top-level section is an executive session, so
-   * the meeting as a whole is closed. Undefined for an open meeting.
+   * Statutes cited when every top-level section is an executive session (apart
+   * from calling to order and adjourning), so the meeting as a whole is closed. Undefined for an open meeting.
    */
   wholeMeetingClosed?: string[];
 }
@@ -103,7 +114,7 @@ export function agendaRecords(
     if (closed !== undefined) {
       closedIds.set(e.id, closed);
     }
-    if (e.parentId === undefined) {
+    if (e.parentId === undefined && !isProcedural(e.title)) {
       topLevel.push(own);
     }
     const item = toItem(schemeOf, e, closed, own !== undefined);

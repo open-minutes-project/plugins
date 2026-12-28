@@ -1,0 +1,28 @@
+[
+  {
+    "CleanName": "Board Special Meeting: Public Hearing",
+    "Id": 93,
+    "MeetingDate": "2027-01-09",
+    "MeetingDateTime": "2027-01-09 10:30",
+    "MeetingLocation": "Licton Springs K-8 School",
+    "MeetingTime": "10:30 AM",
+    "MeetingTypeId": 10,
+    "MeetingTypeName": "Board Special Meeting",
+    "Name": "Board Special Meeting: Public Hearing",
+    "Published": true,
+    "TypeId": 10
+  },
+  {
+    "CleanName": "Board Special Meeting: Public Hearing",
+    "Id": 94,
+    "MeetingDate": "2027-01-09",
+    "MeetingDateTime": "2027-01-09 16:00",
+    "MeetingLocation": "Queen Anne Elementary School",
+    "MeetingTime": "04:00 PM",
+    "MeetingTypeId": 10,
+    "MeetingTypeName": "Board Special Meeting",
+    "Name": "Board Special Meeting: Public Hearing",
+    "Published": true,
+    "TypeId": 10
+  }
+]

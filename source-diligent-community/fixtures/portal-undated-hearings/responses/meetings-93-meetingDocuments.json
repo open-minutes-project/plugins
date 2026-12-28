@@ -1,0 +1,22 @@
+{
+  "Documents": [
+    {
+      "DocumentType": 1,
+      "Format": "docx",
+      "Html": "<!DOCTYPE html><html lang=\"en-US\"><body><ol><li><p aria-hidden=\"true\"><a target=\"AgendaAttachment\" name=\"AgendaHeading6354\"></a><span>&nbsp;</span></p><table cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td><p><span>1.</span></p></td><td><h2><span>Call to Order</span></h2></td></tr></table><ol><li><p aria-hidden=\"true\"><a target=\"AgendaAttachment\" name=\"AgendaItem6536\"></a><span>&nbsp;</span></p><table cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td><p><span>a</span></p></td><td><h3><span>Roll Call</span></h3></td></tr></table></li></ol></li><li><p aria-hidden=\"true\"><a target=\"AgendaAttachment\" name=\"AgendaHeading6356\"></a><span>&nbsp;</span></p><table cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td><p><span>2.</span></p></td><td><h2><span>Superintendent Recommendation for Closure of Licton Springs K-8 School</span></h2></td></tr></table></li><li><p aria-hidden=\"true\"><a target=\"AgendaAttachment\" name=\"AgendaHeading6540\"></a><span>&nbsp;</span></p><table cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td><p><span>3.</span></p></td><td><h2><span>Public Hearing</span></h2></td></tr></table><ol><li><p aria-hidden=\"true\"><a target=\"AgendaAttachment\" name=\"AgendaItem6542\"></a><span>&nbsp;</span></p><table cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td><p><span>a</span></p></td><td><h3><span>Outline of Hearing Process</span></h3></td></tr></table></li><li><p aria-hidden=\"true\"><a target=\"AgendaAttachment\" name=\"AgendaItem6544\"></a><span>&nbsp;</span></p><table cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td><p><span>b</span></p></td><td><h3><span>Public Testimony on Superintendent's Recommendation to Close Licton Springs K-8 School</span></h3><p><span>The Superintendent has proposed that Licton Springs K-8 School be closed for instructional purposes and that the school be merged with Salmon Bay K-8 School effective for the 2027-2028 School Year.</span></p><p><span>The purpose of this public hearing is to accept testimony from the public on any issues related to the recommended closure of the school for instructional purposes.</span></p></td></tr></table></li></ol></li><li><p aria-hidden=\"true\"><a target=\"AgendaAttachment\" name=\"AgendaHeading6358\"></a><span>&nbsp;</span></p><table cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td><p><span>4.</span></p></td><td><h2><span>Adjourn</span></h2></td></tr></table></li></ol></body></html>",
+      "Id": 6614,
+      "MeetingId": 93,
+      "Name": "Board Special Meeting: Public Hearing",
+      "Type": 1
+    },
+    {
+      "DocumentType": 4,
+      "Format": "pdf",
+      "Html": "",
+      "Id": 6615,
+      "MeetingId": 93,
+      "Name": "Board Special Meeting: Public Hearing",
+      "Type": 1
+    }
+  ]
+}

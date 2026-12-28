@@ -24,8 +24,12 @@ The portal's own pages call a JSON API with no key:
   (which ends with the date), time and location.
 - `GET /Services/MeetingsService.svc/meetings/{id}/meetingDocuments` lists the
   documents: `DocumentType` 1 is the agenda, with its HTML inline; 4 the agenda
-  packet PDF; 53 the minutes PDF, whose `Html` field is the ID of an HTML
-  rendering.
+  packet PDF; 53 the approved minutes PDF, whose `Html` field is the ID of an
+  HTML rendering; 10 the minutes PDF before approval.
+
+`meetingData` has no date of its own. Most names end with one, but some don't
+(Seattle's `Board Special Meeting: Public Hearing`), so listing keeps the dates
+of those meetings in the source's cache for `getMeeting`.
 
 From those it returns:
 
@@ -36,9 +40,13 @@ From those it returns:
   marked `closed` with the statutes it cites as `closedAuthority` (e.g.
   `ORS 192.660(2)(e), ORS 192.660(2)(p)`), and items under it are `closed` too.
   The meeting is closed as a whole only if every section is an executive
-  session.
-- **Agenda, packet and minutes** artifacts. Minutes appear only after approval,
-  so they're `approved`, and they mark the meeting `held`.
+  session, apart from calling to order and adjourning.
+- **Public speakers' names** are left out: tables under testimony, public
+  comment and speaker headings (Seattle's `Testimony List`) aren't put in the
+  item's description. The agenda document has them.
+- **Agenda, packet and minutes** artifacts. Type 53 minutes are `approved`; type
+  10 are `draft`, and are dropped once approved ones exist. Either marks the
+  meeting `held`.
 - **Recording and transcript.** The minutes end with a Zoom cloud recording link
   (`…zoom.us/rec/share/…`), read from the minutes' HTML rendering. It becomes a
   `video` artifact and a `transcript` artifact (`platform_captions`, WebVTT)
