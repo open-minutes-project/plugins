@@ -33,7 +33,7 @@ import {
 } from "./robots.ts";
 
 /** The app's User-Agent. No web address: some vendors' firewalls refuse one. */
-export const defaultUserAgent = "OpenMinutesBot/1.0 (open-minutes-project)";
+export const defaultUserAgent = "OpenMinutes/1.0 (open-minutes-project)";
 
 /** Settings for {@link createPoliteFetch}. All but `userAgent` have defaults. */
 export interface PoliteFetchOptions {
