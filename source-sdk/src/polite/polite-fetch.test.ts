@@ -23,7 +23,7 @@ describe("identity", () => {
     const fetch = createPoliteFetch({ fetch: net.fetch, clock: net.clock });
     await fetch(`${site}/a`, { headers: { "user-agent": "spoofed" } });
     expect(defaultUserAgent).toMatch(
-      /^OpenMinutesBot\/[\d.]+ \(open-minutes-project\)$/u,
+      /^OpenMinutes\/[\d.]+ \(open-minutes-project\)$/u,
     );
     expect(net.seen.map((r) => r.headers.get("user-agent"))).toEqual([
       defaultUserAgent,
@@ -36,7 +36,7 @@ describe("robots.txt", () => {
   test("is read once per origin and refuses disallowed paths", async () => {
     const net = testNetwork({
       [robotsUrl]: reply(
-        "User-agent: *\nDisallow: /\n\nUser-agent: OpenMinutesBot\nDisallow: /admin",
+        "User-agent: *\nDisallow: /\n\nUser-agent: OpenMinutes\nDisallow: /admin",
         200,
         { "content-type": "text/plain" },
       ),

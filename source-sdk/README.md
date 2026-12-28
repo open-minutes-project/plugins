@@ -206,15 +206,15 @@ const fetch = createPoliteFetch({ store: responseCache });
 ```
 
 - **Identifies itself**: every request carries `defaultUserAgent`,
-  `OpenMinutesBot/1.0 (open-minutes-project)`, overriding any User-Agent a
-  plugin sets. Keep web addresses out of it: some vendors' firewalls refuse a
+  `OpenMinutes/1.0 (open-minutes-project)`, overriding any User-Agent a plugin
+  sets. Keep web addresses out of it: some vendors' firewalls refuse a
   User-Agent that contains one.
 - **Obeys robots.txt** (RFC 9309), read once per origin per 24 hours. Groups
-  naming `OpenMinutesBot` win over `*`; the longest rule wins. A 4xx for
-  robots.txt allows everything; a 5xx, 429 or network error forbids everything.
-  A refused URL throws `RobotsDisallowedError`, so the run logs it rather than
-  importing a gap silently. The ingest Worker runs in `robots: "public-records"`
-  mode instead (ADR 0010): meeting records are fetched even where robots.txt
+  naming `OpenMinutes` win over `*`; the longest rule wins. A 4xx for robots.txt
+  allows everything; a 5xx, 429 or network error forbids everything. A refused
+  URL throws `RobotsDisallowedError`, so the run logs it rather than importing a
+  gap silently. The ingest Worker runs in `robots: "public-records"` mode
+  instead (ADR 0010): meeting records are fetched even where robots.txt
   disallows them, still identified and rate-limited, and each override is
   logged. Plugins don't choose the mode, and must only request meeting records
   and the listings that lead to them.

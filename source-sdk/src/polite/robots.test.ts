@@ -1,9 +1,9 @@
-// cspell:ignore openminutesbot Ejoe
+// cspell:ignore openminutes Ejoe
 import { describe, expect, test } from "vitest";
 
 import { allowAll, disallowAll, isAllowed, parseRobots } from "./robots.ts";
 
-const allowed = (text: string, path: string, token = "OpenMinutesBot") =>
+const allowed = (text: string, path: string, token = "OpenMinutes") =>
   isAllowed(parseRobots(text, token), new URL(path, "https://example.gov"));
 
 describe("parseRobots", () => {
@@ -12,7 +12,7 @@ describe("parseRobots", () => {
       "User-agent: *",
       "Disallow: /",
       "",
-      "User-agent: openminutesbot # case-insensitive",
+      "User-agent: openminutes # case-insensitive",
       "Disallow: /private",
     ].join("\n");
     expect(allowed(text, "/agendas")).toBe(true);
