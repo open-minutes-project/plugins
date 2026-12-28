@@ -37,8 +37,8 @@ const apiListing = z.array(
 const apiMeetingData = z.object({
   Id: z.int(),
   TypeId: z.int(),
-  /** Ends with the date, e.g. `City Council - Nov 03 2026`. */
-  Name: z.string().regex(/ [A-Z][a-z]{2} \d{2} \d{4}\s*$/u),
+  /** Usually ends with the date, e.g. `City Council - Nov 03 2026`. */
+  Name: z.string().min(1),
   /** e.g. `06:00 PM`. */
   Time: z.string().regex(/^\d{1,2}:\d{2} [AP]M$/u),
   Location: z.string().nullable().optional(),
@@ -70,24 +70,62 @@ function pad(n: number): string {
 }
 
 /**
- * Local start of a meeting from `meetingData`, whose `Name` ends with the
- * date and whose `Time` is 12-hour. (The listing has an ISO date, but
- * `getMeeting` only has the ID.)
+ * The date a meeting's name ends with.
  *
+ * @param name The portal's name, e.g. `City Council - Nov 03 2026`.
+ * @returns `YYYY-MM-DD`, or undefined when the name has no date.
+ */
+function dateInName(name: string): string | undefined {
+  const [, mon = "", day = "", year = ""] =
+    / ([A-Z][a-z]{2}) (\d{2}) (\d{4})\s*$/u.exec(name) ?? [];
+  const month = months.indexOf(mon) + 1;
+  return month === 0 ? undefined : `${year}-${pad(month)}-${day}`;
+}
+
+/**
+ * A meeting's name without the cancelled prefix or doubled spaces.
+ *
+ * @param name The portal's name.
+ * @returns The title to show.
+ */
+function cleanTitle(name: string): string {
+  return name.replace(cancelledPrefix, "").replaceAll(/\s+/gu, " ").trim();
+}
+
+/**
+ * Cache key for the date of a meeting whose name has none.
+ *
+ * @param id The portal's meeting ID.
+ * @returns The key.
+ */
+function dateKey(id: number): string {
+  return `meeting-date:${id}`;
+}
+
+/**
+ * Local start of a meeting from `meetingData`, which has a 12-hour `Time` but
+ * no date except the one most names end with. For other names (such as
+ * `Board Special Meeting: Public Hearing`) the date is the one the listing
+ * gave, which `listPortalMeetings` keeps in the cache.
+ *
+ * @param ctx Plugin context.
  * @param data The parsed `meetingData` response.
  * @returns Local `YYYY-MM-DDTHH:MM`.
  */
-function localStart(data: z.infer<typeof apiMeetingData>): string {
-  const [, mon = "", day = "", year = ""] =
-    / ([A-Z][a-z]{2}) (\d{2}) (\d{4})\s*$/u.exec(data.Name) ?? [];
-  const month = months.indexOf(mon) + 1;
-  if (month === 0) {
-    throw new Error(`meeting ${data.Id}: no date in name "${data.Name}"`);
+async function localStart(
+  ctx: PluginContext<DiligentConfig>,
+  data: z.infer<typeof apiMeetingData>,
+): Promise<string> {
+  const date = dateInName(data.Name) ?? (await ctx.cache.get(dateKey(data.Id)));
+  if (date === undefined) {
+    throw new Error(
+      `meeting ${data.Id}: no date in name "${data.Name}", and it hasn't been listed`,
+    );
   }
   const [, hh = "", mm = "", meridiem = ""] =
     /^(\d{1,2}):(\d{2}) ([AP])M$/u.exec(data.Time) ?? [];
   const hour = (Number(hh) % 12) + (meridiem === "P" ? 12 : 0);
-  return `${year}-${pad(month)}-${day}T${pad(hour)}:${mm}`;
+  return `${date}T${pad(hour)}:${mm}`;
 }
 
 /**
@@ -131,7 +169,7 @@ export async function listPortalMeetings(
   const { baseUrl, meetingTypes, timeZone } = ctx.config;
   const url = `${baseUrl}/Services/MeetingsService.svc/meetings?from=${range.from}&to=${range.to}&loadall=true`;
   const { data, raw } = await fetchJson(ctx, url);
-  const meetings = apiListing
+  const listed = apiListing
     .parse(data)
     .filter(
       (m) =>
@@ -139,20 +177,25 @@ export async function listPortalMeetings(
         m.MeetingDate >= range.from &&
         m.MeetingDate <= range.to,
     )
-    .toSorted((a, b) => a.MeetingDateTime.localeCompare(b.MeetingDateTime))
-    .map((m) => {
-      const listing: MeetingListing = {
-        ref: `${MEETING_REF}${m.Id}`,
-        title: m.Name.replace(cancelledPrefix, ""),
-        start: zonedToUtc(m.MeetingDateTime.replace(" ", "T"), timeZone),
-        bodies: [meetingTypeBody(m.MeetingTypeId)],
-      };
-      // Only cancellation shows in the listing; getMeeting decides "held".
-      if (cancelledPrefix.test(m.Name)) {
-        listing.status = "cancelled";
-      }
-      return listing;
-    });
+    .toSorted((a, b) => a.MeetingDateTime.localeCompare(b.MeetingDateTime));
+  await Promise.all(
+    listed
+      .filter((m) => dateInName(m.Name) === undefined)
+      .map((m) => ctx.cache.put(dateKey(m.Id), m.MeetingDate)),
+  );
+  const meetings = listed.map((m) => {
+    const listing: MeetingListing = {
+      ref: `${MEETING_REF}${m.Id}`,
+      title: cleanTitle(m.Name),
+      start: zonedToUtc(m.MeetingDateTime.replace(" ", "T"), timeZone),
+      bodies: [meetingTypeBody(m.MeetingTypeId)],
+    };
+    // Only cancellation shows in the listing; getMeeting decides "held".
+    if (cancelledPrefix.test(m.Name)) {
+      listing.status = "cancelled";
+    }
+    return listing;
+  });
   return { meetings, raw: [raw] };
 }
 
@@ -194,9 +237,9 @@ export async function getPortalMeeting(
       ref,
       identifiers: [{ scheme: scheme(ctx.config, "meeting"), value: id }],
       bodies: [meetingTypeBody(data.TypeId)],
-      title: data.Name.replace(cancelledPrefix, "").trim(),
+      title: cleanTitle(data.Name),
       status,
-      start: zonedToUtc(localStart(data), timeZone),
+      start: zonedToUtc(await localStart(ctx, data), timeZone),
       timeZone,
       ...(location === "" ? {} : { location }),
       closed: closedBy !== undefined,
