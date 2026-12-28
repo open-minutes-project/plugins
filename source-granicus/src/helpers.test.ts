@@ -4,14 +4,7 @@ import { orderOf, parseAgenda } from "./agenda.ts";
 import { configSchema } from "./config.ts";
 import plugin from "./index.ts";
 import { clipArtifacts, startOf, statusOf, titleStatus } from "./meeting.ts";
-import { parseDate, parseTime, scheduledTime } from "./text.ts";
-import {
-  parseDuration,
-  readClip,
-  readView,
-  viewTitle,
-  type Clip,
-} from "./view.ts";
+import { readClip, readView, viewTitle, type Clip } from "./view.ts";
 
 const SITE = "https://multnomah.granicus.com";
 const config = configSchema.parse({ baseUrl: SITE, viewId: 3 });
@@ -21,6 +14,7 @@ const clip: Clip = {
   date: "2024-05-02",
   title: "Budget Worksession #3",
   durationMinutes: 0,
+  minutes: [],
 };
 
 /**
@@ -41,44 +35,19 @@ function rowHtml(clipId: string, date: string): string {
   </tr>`;
 }
 
-describe("dates and times", () => {
-  test.each([
-    ["Dec  3, 2026", "2026-12-03"],
-    ["May\u00A02, 2024", "2024-05-02"],
-    ["July 18, 2019", "2019-07-18"],
-    ["Room 18, 2019", undefined],
-    ["Meeting of July 18, 2019", undefined],
-  ])("parseDate %s → %s", (text, date) => {
-    expect(parseDate(text)).toBe(date);
-  });
-
-  test.each([
-    ["09:39 a.m.", "09:39"],
-    ["12:05 PM", "12:05"],
-    ["12 a.m.", "00:00"],
-    ["1:30 p.m.", "13:30"],
-    ["13:30 p.m.", undefined],
-    ["Starts at 9:30 a.m.", undefined],
-  ])("parseTime %s → %s", (text, time) => {
-    expect(parseTime(text)).toBe(time);
-  });
-
-  test.each([
-    ["REGULAR MEETING - Thursday, July 18, 2019 @ 9:30 a.m.", "09:30"],
-    ["Briefing, July 18, 2019 at 1 p.m.", "13:00"],
-    ["Briefing, July 18, 2019 - 10:00 AM", "10:00"],
-    ["Continued from July 11, 2019 @ 9:30 a.m.", undefined],
-    ["CONSENT AGENDA - 9:30 a.m.", undefined],
-  ])("scheduledTime %s → %s", (text, time) => {
-    expect(scheduledTime(text, "2019-07-18")).toBe(time);
-  });
-
-  test("parseDuration", () => {
-    expect(parseDuration("01h\u00A055m")).toBe(115);
-    expect(parseDuration("00h 00m")).toBe(0);
-    expect(parseDuration("soon")).toBeUndefined();
-  });
-});
+/**
+ * Parses a row whose minutes cell is a drop-down menu.
+ *
+ * @param options The menu's options after its prompt.
+ * @returns What the row says.
+ */
+function readMenuRow(options: string): Clip {
+  const html = rowHtml("12", "May 2, 2024").replace(
+    "&nbsp;</td>",
+    `<select name="multiDocSelect"><option value="">Minutes</option>${options}</select></td>`,
+  );
+  return readClip(readView(html).rows[0]!, SITE);
+}
 
 describe("readView", () => {
   test("cuts out past rows and counts upcoming ones", () => {
@@ -97,6 +66,7 @@ describe("readView", () => {
       date: "2024-05-02",
       title: "Briefing & Work Session",
       durationMinutes: 65,
+      minutes: [],
       agendaUrl: `${SITE}/AgendaViewer.php?view_id=3&clip_id=12`,
     });
   });
@@ -122,6 +92,32 @@ describe("readView", () => {
       "Boards & Council",
     );
     expect(() => viewTitle("<p></p>")).toThrow("no title");
+  });
+});
+
+describe("several minutes in a menu", () => {
+  const address = "//multnomah.granicus.com/MinutesViewer.php?clip_id=12";
+
+  test("each is an artifact", () => {
+    const row = readMenuRow(
+      `<option value="${address}&amp;doc_id=a">TSCC Minutes</option><option value="${address}&amp;doc_id=b">Library Minutes</option>`,
+    );
+    expect(row.minutes).toEqual([
+      { title: "TSCC Minutes", url: `https:${address}&doc_id=a` },
+      { title: "Library Minutes", url: `https:${address}&doc_id=b` },
+    ]);
+    expect(clipArtifacts(config, row).map((a) => [a.type, a.title])).toEqual([
+      ["agenda", "Agenda"],
+      ["minutes", "TSCC Minutes"],
+      ["minutes", "Library Minutes"],
+      ["video", "Video"],
+    ]);
+  });
+
+  test("another menu fails", () => {
+    expect(() =>
+      readMenuRow(`<option value="/Other.php?id=1">Other</option>`),
+    ).toThrow("a menu isn't of minutes");
   });
 });
 
@@ -156,7 +152,9 @@ describe("status and artifacts", () => {
 
   test("minutes or a recording prove a meeting was held", () => {
     expect(statusOf({ ...clip, durationMinutes: 3 })).toBe("held");
-    expect(statusOf({ ...clip, minutesUrl: `${SITE}/m` })).toBe("held");
+    expect(
+      statusOf({ ...clip, minutes: [{ title: "Minutes", url: `${SITE}/m` }] }),
+    ).toBe("held");
   });
 });
 

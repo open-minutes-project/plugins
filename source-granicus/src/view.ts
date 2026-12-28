@@ -23,6 +23,14 @@ export interface ViewPage {
   upcoming: number;
 }
 
+const documentSchema = z.object({
+  title: z.string().min(1),
+  url: z.url(),
+});
+
+/** One of a meeting's minutes. */
+export type MinutesDocument = z.infer<typeof documentSchema>;
+
 const clipSchema = z.object({
   clipId: z.string().regex(/^\d+$/u),
   date: z.iso.date(),
@@ -30,7 +38,8 @@ const clipSchema = z.object({
   /** Whole minutes; 0 for a recording under a minute or none at all. */
   durationMinutes: z.int().nonnegative(),
   agendaUrl: z.url().optional(),
-  minutesUrl: z.url().optional(),
+  /** Usually one; a joint hearing can have one per body. */
+  minutes: z.array(documentSchema),
   mp3Url: z.url().optional(),
   mp4Url: z.url().optional(),
 });
@@ -147,6 +156,42 @@ function link(
   return href === undefined ? undefined : new URL(href, baseUrl).href;
 }
 
+const minutesPattern = /\/MinutesViewer\.php\?/u;
+
+/**
+ * A row's minutes. One document is a link; several are the options of a
+ * drop-down menu, labelled with each document's name.
+ *
+ * @param row The row.
+ * @param baseUrl The site, to complete `//host/…` addresses.
+ * @returns Each document, in page order.
+ */
+function minutesOf(row: HTMLElement, baseUrl: string): MinutesDocument[] {
+  const single = link(row, minutesPattern, baseUrl);
+  const documents =
+    single === undefined ? [] : [{ title: "Minutes", url: single }];
+  for (const menu of row.querySelectorAll("select")) {
+    const options = menu
+      .querySelectorAll("option")
+      .map((o) => ({
+        title: tidy(o.text) || "Minutes",
+        value: tidy(o.getAttribute("value") ?? ""),
+      }))
+      // A prompt such as "Select a document" has no address.
+      .filter((o) => o.value.includes("/"));
+    if (
+      options.length === 0 ||
+      options.some((o) => !minutesPattern.test(o.value))
+    ) {
+      throw new Error("view page layout changed: a menu isn't of minutes");
+    }
+    for (const { title, value } of options) {
+      documents.push({ title, url: new URL(value, baseUrl).href });
+    }
+  }
+  return documents;
+}
+
 /**
  * Parses one row.
  *
@@ -164,7 +209,7 @@ export function readClip(row: ArchiveRow, baseUrl: string): Clip {
     title: tidy(cell("Name")),
     durationMinutes: parseDuration(cell("Duration")),
     agendaUrl: link(tr, /\/AgendaViewer\.php\?/u, baseUrl),
-    minutesUrl: link(tr, /\/MinutesViewer\.php\?/u, baseUrl),
+    minutes: minutesOf(tr, baseUrl),
     mp3Url: link(tr, /\.mp3$/iu, baseUrl),
     mp4Url: link(tr, /\.mp4$/iu, baseUrl),
   });

@@ -61,7 +61,9 @@ agenda feed often differ from the meeting's.
 - **Artifacts**: the agenda, minutes, recording (the player page, with the MP4's
   address in `extras.mp4Url`), its MP3, and files attached to agenda items. The
   minutes link is Granicus's `MinutesViewer.php`, which redirects to a Google
-  Docs viewer showing the PDF. The PDF's own address is only in that redirect.
+  Docs viewer showing the PDF. The PDF's own address is only in that redirect. A
+  row with several minutes lists them in a drop-down menu; each is an artifact
+  titled with its label.
 - **Status** is `cancelled` or `rescheduled` when the title says so, `held` when
   there are minutes or a recording of a minute or more, else `scheduled`. Every
   row links a player, even when there's nothing to play: a row with no MP4 and a

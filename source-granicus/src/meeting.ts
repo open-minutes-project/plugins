@@ -86,7 +86,7 @@ export function titleStatus(title: string): MeetingStatus | undefined {
  * @returns The status.
  */
 export function statusOf(clip: Clip): MeetingStatus {
-  const proof = clip.minutesUrl !== undefined || clip.durationMinutes > 0;
+  const proof = clip.minutes.length > 0 || clip.durationMinutes > 0;
   return titleStatus(clip.title) ?? (proof ? "held" : "scheduled");
 }
 
@@ -98,13 +98,13 @@ export function statusOf(clip: Clip): MeetingStatus {
  * @returns One artifact each. A player with nothing to play is left out.
  */
 export function clipArtifacts(config: GranicusConfig, clip: Clip): Artifact[] {
-  const { agendaUrl, minutesUrl, mp3Url, mp4Url } = clip;
+  const { agendaUrl, minutes, mp3Url, mp4Url } = clip;
   const artifacts: Artifact[] = [];
   if (agendaUrl !== undefined) {
     artifacts.push({ type: "agenda", title: "Agenda", url: agendaUrl });
   }
-  if (minutesUrl !== undefined) {
-    artifacts.push({ type: "minutes", title: "Minutes", url: minutesUrl });
+  for (const { title, url } of minutes) {
+    artifacts.push({ type: "minutes", title, url });
   }
   if (clip.durationMinutes > 0 || mp4Url !== undefined) {
     artifacts.push({
