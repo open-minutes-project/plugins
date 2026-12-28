@@ -18,13 +18,12 @@ function robots(delay: number): Response {
 }
 
 describe("identity", () => {
-  test("sends the User-Agent with a contact URL on every request", async () => {
+  test("sends the User-Agent, without a web address, on every request", async () => {
     const net = testNetwork({ [`${site}/a`]: reply("a") });
     const fetch = createPoliteFetch({ fetch: net.fetch, clock: net.clock });
     await fetch(`${site}/a`, { headers: { "user-agent": "spoofed" } });
-    expect(defaultUserAgent).toMatch(/^OpenMinutesBot\/[\d.]+ \(\+https:/u);
-    expect(defaultUserAgent).toContain(
-      "https://github.com/htunnicliff/public-meetings-app)",
+    expect(defaultUserAgent).toMatch(
+      /^OpenMinutesBot\/[\d.]+ \(open-minutes-project\)$/u,
     );
     expect(net.seen.map((r) => r.headers.get("user-agent"))).toEqual([
       defaultUserAgent,

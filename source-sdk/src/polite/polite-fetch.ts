@@ -32,9 +32,8 @@ import {
   type RobotsPolicy,
 } from "./robots.ts";
 
-/** The app's User-Agent: a product token and a contact URL. */
-export const defaultUserAgent =
-  "OpenMinutesBot/1.0 (+https://github.com/htunnicliff/public-meetings-app)";
+/** The app's User-Agent. No web address: some vendors' firewalls refuse one. */
+export const defaultUserAgent = "OpenMinutesBot/1.0 (open-minutes-project)";
 
 /** Settings for {@link createPoliteFetch}. All but `userAgent` have defaults. */
 export interface PoliteFetchOptions {

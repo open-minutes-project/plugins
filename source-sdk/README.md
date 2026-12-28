@@ -206,8 +206,9 @@ const fetch = createPoliteFetch({ store: responseCache });
 ```
 
 - **Identifies itself**: every request carries `defaultUserAgent`,
-  `OpenMinutesBot/1.0 (+https://github.com/htunnicliff/public-meetings-app)`,
-  overriding any User-Agent a plugin sets.
+  `OpenMinutesBot/1.0 (open-minutes-project)`, overriding any User-Agent a
+  plugin sets. Keep web addresses out of it: some vendors' firewalls refuse a
+  User-Agent that contains one.
 - **Obeys robots.txt** (RFC 9309), read once per origin per 24 hours. Groups
   naming `OpenMinutesBot` win over `*`; the longest rule wins. A 4xx for
   robots.txt allows everything; a 5xx, 429 or network error forbids everything.
