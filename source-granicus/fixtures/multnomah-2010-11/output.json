@@ -1,0 +1,187 @@
+{
+  "listing": {
+    "meetings": [
+      {
+        "bodies": [
+          {
+            "scheme": "granicus:body",
+            "value": "multnomah.granicus.com:view:3"
+          }
+        ],
+        "ref": "16",
+        "start": "2010-11-23T08:00:00.000Z",
+        "title": "Board of Commissioners Briefings"
+      }
+    ],
+    "raw": [
+      {
+        "body": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n<html>\n<head>\n<title>Board Meetings | Multnomah County</title>\n</head>\n<body>\n<!-- Trimmed fixture: the title, the heading, and a few of the 1,565 rows are kept. -->\n<h1 class=\"title\" id=\"page-title\">Board Meetings</h1>\n<div id=\"granicus\">\n<div class=\"TabbedPanelsContentGroup\">\n<div class=\"TabbedPanelsContent\">\n<div class=\"archive\">\n<table class=\"listingTable\" id=\"archive\" summary=\"This table lists the details of, and links to view the Video and Documents related to Archived Videos as published by the Multnomah County.  There is one item per table row.\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<thead>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Name\" scope=\"col\">Name</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Date\" scope=\"col\" width=\"80\">Date</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Duration\" scope=\"col\">Duration</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Agenda\" scope=\"col\">Agenda</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Minutes\" scope=\"col\">Minutes</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Video\" scope=\"col\">Video</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th class=\"MP3Link\" scope=\"col\">MP3</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th class=\"MP4Link\" scope=\"col\">MP4</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</tr>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</thead>\n<tbody>\n<tr>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Name\" id=\"Board-of-Commissioners-Briefings\" scope=\"row\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tBoard of Commissioners Briefings\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Date Board-of-Commissioners-Briefings\"><span style=\"display:none;\">1291104000</span>Nov 30, 2010</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Duration Board-of-Commissioners-Briefings\">01h&nbsp;37m</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"//multnomah.granicus.com/AgendaViewer.php?view_id=3&clip_id=19\" target=\"_blank\">Agenda</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"//multnomah.granicus.com/MinutesViewer.php?view_id=3&clip_id=19&doc_id=cc282091-b04f-102e-bfd0-5f1650509f30\" target=\"_blank\">Minutes</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"VideoLink Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"javascript:void(0);\" onclick=\"window.open('//multnomah.granicus.com/MediaPlayer.php?view_id=3&clip_id=19','player','toolbar=no,directories=no,status=yes,scrollbars=yes,resizable=yes,menubar=no')\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tVideo\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a style=\"display:none\" href=\"//multnomah.granicus.com/ASX.php?view_id=3&clip_id=19&sn=multnomah.granicus.com\" title=\"Video Only link\">Open\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tVideo\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tOnly in Windows Media Player\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"MP3Link Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"https://archive-video.granicus.com/multnomah/multnomah_a0e423ed-bb47-46d3-8637-2c97cd3c08e5.mp3\" style=\"white-space:nowrap;\">MP3</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"MP4Link Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"https://archive-video.granicus.com/multnomah/multnomah_a0e423ed-bb47-46d3-8637-2c97cd3c08e5.mp4\" style=\"white-space:nowrap;\">MP4</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</tr>\n<tr>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Name\" id=\"Board-of-Commissioners-Briefings\" scope=\"row\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tBoard of Commissioners Briefings\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Date Board-of-Commissioners-Briefings\"><span style=\"display:none;\">1290499200</span>Nov 23, 2010</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Duration Board-of-Commissioners-Briefings\">01h&nbsp;38m</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"//multnomah.granicus.com/AgendaViewer.php?view_id=3&clip_id=16\" target=\"_blank\">Agenda</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"//multnomah.granicus.com/MinutesViewer.php?view_id=3&clip_id=16&doc_id=aa5096f4-1310-4f25-8790-cc89dfd79cb8\" target=\"_blank\">Minutes</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"VideoLink Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"javascript:void(0);\" onclick=\"window.open('//multnomah.granicus.com/MediaPlayer.php?view_id=3&clip_id=16','player','toolbar=no,directories=no,status=yes,scrollbars=yes,resizable=yes,menubar=no')\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tVideo\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a style=\"display:none\" href=\"//multnomah.granicus.com/ASX.php?view_id=3&clip_id=16&sn=multnomah.granicus.com\" title=\"Video Only link\">Open\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tVideo\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tOnly in Windows Media Player\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"MP3Link Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"https://archive-video.granicus.com/multnomah/multnomah_30739d6c-65a6-4055-861f-86ad5ea7ea23.mp3\" style=\"white-space:nowrap;\">MP3</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"MP4Link Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"https://archive-video.granicus.com/multnomah/multnomah_30739d6c-65a6-4055-861f-86ad5ea7ea23.mp4\" style=\"white-space:nowrap;\">MP4</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</tr>\n</tbody>\n</table>\n</div>\n</div>\n</div>\n</div>\n</body>\n</html>\n",
+        "mediaType": "text/html; charset=utf-8",
+        "url": "https://multnomah.granicus.com/ViewPublisher.php?view_id=3"
+      }
+    ]
+  },
+  "meetings": {
+    "16": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "identifiers": [
+              {
+                "scheme": "granicus:multnomah.granicus.com:item",
+                "value": "606"
+              }
+            ],
+            "key": "606",
+            "order": "B-1",
+            "title": "Informational Board Briefing on DCHS Mental Health Accomplishments and Innovations. Presenters: Joanne Fuller, DCHS Director and Karl Brimner, Mental Health Director & Other Invited Guests (45 min)"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "granicus:multnomah.granicus.com:item",
+                "value": "619"
+              }
+            ],
+            "key": "619",
+            "order": "B-2",
+            "title": "Board Briefing on the Findings of the 2009 Corrections Grand Jury Workgroup. Sponsor: Commissioner Judy Shiprack, D-3. Presenter: Captain Drew Brosh (60 min)"
+          }
+        ],
+        "artifacts": [
+          {
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://multnomah.granicus.com/AgendaViewer.php?view_id=3&clip_id=16"
+          },
+          {
+            "title": "Minutes",
+            "type": "minutes",
+            "url": "https://multnomah.granicus.com/MinutesViewer.php?view_id=3&clip_id=16&doc_id=aa5096f4-1310-4f25-8790-cc89dfd79cb8"
+          },
+          {
+            "extras": {
+              "mp4Url": "https://archive-video.granicus.com/multnomah/multnomah_30739d6c-65a6-4055-861f-86ad5ea7ea23.mp4"
+            },
+            "title": "Video",
+            "type": "video",
+            "url": "https://multnomah.granicus.com/MediaPlayer.php?view_id=3&clip_id=16"
+          },
+          {
+            "mediaType": "audio/mpeg",
+            "title": "MP3",
+            "type": "audio",
+            "url": "https://archive-video.granicus.com/multnomah/multnomah_30739d6c-65a6-4055-861f-86ad5ea7ea23.mp3"
+          },
+          {
+            "agendaItemKey": "606",
+            "title": "1-What is EASA",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=607"
+          },
+          {
+            "agendaItemKey": "606",
+            "title": "2-Newsletter6.10final",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=608"
+          },
+          {
+            "agendaItemKey": "606",
+            "title": "3-Verity Outreach Engagement",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=609"
+          },
+          {
+            "agendaItemKey": "606",
+            "title": "4-ACORN Pilot Narr Summ 111010",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=610"
+          },
+          {
+            "agendaItemKey": "606",
+            "title": "5-P4P VIBHS Summary 5-10",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=611"
+          },
+          {
+            "agendaItemKey": "606",
+            "title": "APR-MH Innovations Brief",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=612"
+          },
+          {
+            "agendaItemKey": "606",
+            "title": "MHInnovations Presentation",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=613"
+          },
+          {
+            "agendaItemKey": "619",
+            "title": "APR_Corrections Grand Jury Work Group Briefing",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=620"
+          },
+          {
+            "agendaItemKey": "619",
+            "title": "Jail bed costs Model July 6 2010A",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=621"
+          },
+          {
+            "agendaItemKey": "619",
+            "title": "Memo US Marshal Costing",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=622"
+          },
+          {
+            "agendaItemKey": "619",
+            "title": "OSJCC Stats 2009 Modified 032510",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=623"
+          },
+          {
+            "agendaItemKey": "619",
+            "title": "2009 Corr Grand Jury Report",
+            "type": "attachment",
+            "url": "https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=624"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "granicus:body",
+            "value": "multnomah.granicus.com:view:3"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "durationMinutes": 98,
+          "startTime": "agenda-heading"
+        },
+        "identifiers": [
+          {
+            "scheme": "granicus:multnomah.granicus.com:meeting",
+            "value": "16"
+          }
+        ],
+        "ref": "16",
+        "sourceUrl": "https://multnomah.granicus.com/MediaPlayer.php?view_id=3&clip_id=16",
+        "start": "2010-11-23T18:06:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "Board of Commissioners Briefings"
+      },
+      "raw": [
+        {
+          "body": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n<html>\n<head>\n<title>Board Meetings | Multnomah County</title>\n</head>\n<body>\n<!-- Trimmed fixture: the title, the heading, and a few of the 1,565 rows are kept. -->\n<h1 class=\"title\" id=\"page-title\">Board Meetings</h1>\n<div id=\"granicus\">\n<div class=\"TabbedPanelsContentGroup\">\n<div class=\"TabbedPanelsContent\">\n<div class=\"archive\">\n<table class=\"listingTable\" id=\"archive\" summary=\"This table lists the details of, and links to view the Video and Documents related to Archived Videos as published by the Multnomah County.  There is one item per table row.\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<thead>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Name\" scope=\"col\">Name</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Date\" scope=\"col\" width=\"80\">Date</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Duration\" scope=\"col\">Duration</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Agenda\" scope=\"col\">Agenda</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Minutes\" scope=\"col\">Minutes</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th id=\"Video\" scope=\"col\">Video</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th class=\"MP3Link\" scope=\"col\">MP3</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<th class=\"MP4Link\" scope=\"col\">MP4</th>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</tr>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</thead>\n<tbody>\n<tr>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Name\" id=\"Board-of-Commissioners-Briefings\" scope=\"row\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tBoard of Commissioners Briefings\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Date Board-of-Commissioners-Briefings\"><span style=\"display:none;\">1291104000</span>Nov 30, 2010</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Duration Board-of-Commissioners-Briefings\">01h&nbsp;37m</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"//multnomah.granicus.com/AgendaViewer.php?view_id=3&clip_id=19\" target=\"_blank\">Agenda</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"//multnomah.granicus.com/MinutesViewer.php?view_id=3&clip_id=19&doc_id=cc282091-b04f-102e-bfd0-5f1650509f30\" target=\"_blank\">Minutes</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"VideoLink Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"javascript:void(0);\" onclick=\"window.open('//multnomah.granicus.com/MediaPlayer.php?view_id=3&clip_id=19','player','toolbar=no,directories=no,status=yes,scrollbars=yes,resizable=yes,menubar=no')\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tVideo\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a style=\"display:none\" href=\"//multnomah.granicus.com/ASX.php?view_id=3&clip_id=19&sn=multnomah.granicus.com\" title=\"Video Only link\">Open\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tVideo\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tOnly in Windows Media Player\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"MP3Link Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"https://archive-video.granicus.com/multnomah/multnomah_a0e423ed-bb47-46d3-8637-2c97cd3c08e5.mp3\" style=\"white-space:nowrap;\">MP3</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"MP4Link Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"https://archive-video.granicus.com/multnomah/multnomah_a0e423ed-bb47-46d3-8637-2c97cd3c08e5.mp4\" style=\"white-space:nowrap;\">MP4</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</tr>\n<tr>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Name\" id=\"Board-of-Commissioners-Briefings\" scope=\"row\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tBoard of Commissioners Briefings\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Date Board-of-Commissioners-Briefings\"><span style=\"display:none;\">1290499200</span>Nov 23, 2010</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"Duration Board-of-Commissioners-Briefings\">01h&nbsp;38m</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"//multnomah.granicus.com/AgendaViewer.php?view_id=3&clip_id=16\" target=\"_blank\">Agenda</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"//multnomah.granicus.com/MinutesViewer.php?view_id=3&clip_id=16&doc_id=aa5096f4-1310-4f25-8790-cc89dfd79cb8\" target=\"_blank\">Minutes</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"VideoLink Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"javascript:void(0);\" onclick=\"window.open('//multnomah.granicus.com/MediaPlayer.php?view_id=3&clip_id=16','player','toolbar=no,directories=no,status=yes,scrollbars=yes,resizable=yes,menubar=no')\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tVideo\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a style=\"display:none\" href=\"//multnomah.granicus.com/ASX.php?view_id=3&clip_id=16&sn=multnomah.granicus.com\" title=\"Video Only link\">Open\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tVideo\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tOnly in Windows Media Player\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"MP3Link Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"https://archive-video.granicus.com/multnomah/multnomah_30739d6c-65a6-4055-861f-86ad5ea7ea23.mp3\" style=\"white-space:nowrap;\">MP3</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<td class=\"listItem\" headers=\"MP4Link Board-of-Commissioners-Briefings\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"https://archive-video.granicus.com/multnomah/multnomah_30739d6c-65a6-4055-861f-86ad5ea7ea23.mp4\" style=\"white-space:nowrap;\">MP4</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</tr>\n</tbody>\n</table>\n</div>\n</div>\n</div>\n</div>\n</body>\n</html>\n",
+          "mediaType": "text/html; charset=utf-8",
+          "url": "https://multnomah.granicus.com/ViewPublisher.php?view_id=3"
+        },
+        {
+          "body": "<style>\n\tbody{ \n\t   margin-top: .5in; \n\t   margin-bottom: .5in; \n\t   margin-right: .5in ; \n\t   margin-left: .5in;\n\t   text-align: justify;\n                   font-family: Verdana;\n\t   }\n\t\n\ttable{\n\t   text-align: justify;\n\t   border-spacing: 5px;\n\t   padding: 0;\n\t   }\n\n\ttd{\n\t   text-align: justify;\n\t   vertical-align:top;\n\t   } \n          .numberspace\n           {width: 30px}\n\n     \t</style>\n   \n<div>\n\n<img src = \"http://webcontent.granicusops.com/content/multnomah/images/newlogo.jpg\">\n</div><center>\n<br/><br/>\n\n<div>\n<span style = \"font-weight: bold; font-size: 12pt\">Agenda\n<br/>\nMeeting of the Board of Commissioners\n</span>\n<br/>\nMultnomah County\n</span>\n<br/>\n501 SE Hawthorne, Portland, OR\n</span>\n<br/>\nNovember 23, 2010\n</span>\n</div>\n10:06 a.m.<br/>\n<br/></center>\n\n\n<style>blockquote { margin-left: 40px; margin-right: 0px; margin-top: 0px; margin-bottom: 0px; }@media print { a { color: black; } }</style>   <table><tbody>\n\t<tr>\n\t<td class = \"numberspace\">B-1</td>\n\t<td><a name=\"agenda606\" class=\"Agenda Agenda\" href=\"https://multnomah.granicus.com/MediaPlayer.php?view_id=3&clip_id=16&meta_id=606\" onclick=\"\">Informational Board Briefing on DCHS Mental Health Accomplishments and Innovations.&nbsp; Presenters:&nbsp; Joanne Fuller, DCHS Director and Karl Brimner, Mental Health Director &amp; Other Invited Guests (45 min) </a>\n\t</td>\n\t</tr>\n   </tbody></table><br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\">   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=607\"  name=\"document607\" class=\"Document Document1\" onclick=\"\">1-What is EASA</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=608\"  name=\"document608\" class=\"Document Document1\" onclick=\"\">2-Newsletter6.10final</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=609\"  name=\"document609\" class=\"Document Document1\" onclick=\"\">3-Verity Outreach Engagement</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=610\"  name=\"document610\" class=\"Document Document1\" onclick=\"\">4-ACORN Pilot Narr Summ 111010</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=611\"  name=\"document611\" class=\"Document Document1\" onclick=\"\">5-P4P VIBHS Summary 5-10</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=612\"  name=\"document612\" class=\"Document Document1\" onclick=\"\">APR-MH Innovations Brief</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=613\"  name=\"document613\" class=\"Document Document1\" onclick=\"\">MHInnovations Presentation</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote></blockquote>   <table><tbody>\n\t<tr>\n\t<td class = \"numberspace\">B-2</td>\n\t<td><a name=\"agenda619\" class=\"Agenda Agenda0\" href=\"https://multnomah.granicus.com/MediaPlayer.php?view_id=3&clip_id=16&meta_id=619\" onclick=\"\">Board Briefing on the Findings of the 2009 Corrections Grand Jury Workgroup.&nbsp; Sponsor:&nbsp; Commissioner Judy Shiprack, D-3.&nbsp; Presenter:&nbsp; Captain Drew Brosh&nbsp; (60 min) </a>\n\t</td>\n\t</tr>\n   </tbody></table><br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\">   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=620\"  name=\"document620\" class=\"Document Document1\" onclick=\"\">APR_Corrections Grand Jury Work Group Briefing</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=621\"  name=\"document621\" class=\"Document Document1\" onclick=\"\">Jail bed costs Model July 6 2010A</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=622\"  name=\"document622\" class=\"Document Document1\" onclick=\"\">Memo US Marshal Costing</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=623\"  name=\"document623\" class=\"Document Document1\" onclick=\"\">OSJCC Stats 2009 Modified 032510</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>   <div><img src = \"http://webcontent.granicusops.com/content/design/expresstemplate_resources/gchrome/attchicon.png\"><a href=\"https://multnomah.granicus.com/MetaViewer.php?view_id=3&clip_id=16&meta_id=624\"  name=\"document624\" class=\"Document Document1\" onclick=\"\">2009 Corr Grand Jury Report</a></div>\n<br/>\n\n\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote></blockquote>\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>\n<blockquote dir=\"ltr\" style=\"MARGIN-RIGHT=0px;\"></blockquote>\n\n",
+          "mediaType": "text/html; charset=utf-8",
+          "url": "https://multnomah.granicus.com/GeneratedAgendaViewer.php?view_id=3&clip_id=16"
+        }
+      ]
+    }
+  }
+}

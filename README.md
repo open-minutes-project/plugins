@@ -16,6 +16,7 @@ kind of site and returns meetings in a common shape.
 | [`source-portland-gov`](source-portland-gov)             | portland.gov City Council and committee agendas |
 | [`source-legistar`](source-legistar)                     | Granicus Legistar's Web API                     |
 | [`source-primegov`](source-primegov)                     | PrimeGov public portals                         |
+| [`source-granicus`](source-granicus)                     | Granicus meeting archives (ViewPublisher pages) |
 
 Name a plugin `source-<platform>` for a vendor platform (BoardDocs, Legistar) or
 `source-<jurisdiction>` for one government's own site. Start from

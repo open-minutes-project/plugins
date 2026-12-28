@@ -63,6 +63,7 @@ ncsdtv
 nosniff
 Novick
 nullary
+numberspace
 nums
 nuxt
 oembed
@@ -92,6 +93,7 @@ Subcomponents
 subrip
 swagit
 TOTP
+TSCC
 TZOFFSETFROM
 TZOFFSETTO
 UCDZICB
@@ -117,6 +119,7 @@ WEBVTT
 Wilsonville
 wilsonvilleor
 workerd
+Worksession
 youtu
 ysdc
 YYYYMMDDHHMM
