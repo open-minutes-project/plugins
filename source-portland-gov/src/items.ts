@@ -227,5 +227,8 @@ export function parseItems(
       result.acted ||= parsed.acted;
     }
   }
+  if (view && result.agendaItems.length === 0 && squash(view.text) !== "") {
+    throw new Error(`${pageUrl}: agenda layout changed: no items read`);
+  }
   return result;
 }

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { parseAgendaHtml } from "./agenda-html.ts";
+import { parseAgendaHtml, requirePortalDocument } from "./agenda-html.ts";
 
 const base = "https://portal.example.gov";
 
@@ -71,5 +71,16 @@ describe("public speakers", () => {
         links: [],
       },
     ]);
+  });
+});
+
+describe("requirePortalDocument", () => {
+  test("accepts what the portal makes and refuses an error page", () => {
+    expect(() => {
+      requirePortalDocument('<a name="AgendaItem2"></a>', "agenda");
+    }).not.toThrow();
+    expect(() => {
+      requirePortalDocument("<h1>Not found</h1>", "agenda 1");
+    }).toThrow("agenda 1 isn't a portal document");
   });
 });

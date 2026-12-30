@@ -11,7 +11,7 @@ import {
   type RawPayload,
 } from "@pma/source-sdk";
 
-import { parseAgendaHtml } from "./agenda-html.ts";
+import { parseAgendaHtml, requirePortalDocument } from "./agenda-html.ts";
 import { agendaRecords, type AgendaRecords } from "./agenda.ts";
 import { documentUrl, scheme, type DiligentConfig } from "./config.ts";
 import { findRecordingLinks, type RecordingLink } from "./recordings.ts";
@@ -104,6 +104,7 @@ async function minutesArtifacts(
     return [minutes];
   }
   const html = await fetchText(ctx, documentUrl(baseUrl, doc.Html));
+  requirePortalDocument(html.text, `minutes ${doc.Html}`);
   raw.push(html.raw);
   return [
     minutes,
@@ -135,6 +136,28 @@ function draftMinutes(docs: ApiDocument[], url: string): Artifact[] {
 }
 
 /**
+ * Reads the items of the HTML agenda.
+ *
+ * @param ctx Plugin context.
+ * @param doc The agenda document.
+ * @returns Its items and attachments.
+ */
+function readAgenda(
+  ctx: PluginContext<DiligentConfig>,
+  doc: ApiDocument,
+): AgendaRecords {
+  const html = doc.Html ?? "";
+  if (html !== "") {
+    requirePortalDocument(html, `agenda ${doc.Id}`);
+  }
+  const entries = parseAgendaHtml(html, ctx.config.baseUrl);
+  if (entries.length === 0) {
+    ctx.log.warn("agenda has no entries to read", { document: doc.Id });
+  }
+  return agendaRecords(entries, (kind) => scheme(ctx.config, kind));
+}
+
+/**
  * Reads a portal meeting's documents.
  *
  * @param ctx Plugin context.
@@ -156,9 +179,7 @@ export async function readDocuments(
     if (doc.DocumentType === 1) {
       const mediaType = "text/html";
       artifacts.push({ type: "agenda", title: "Agenda", url, mediaType });
-      agenda = agendaRecords(parseAgendaHtml(doc.Html ?? "", baseUrl), (kind) =>
-        scheme(ctx.config, kind),
-      );
+      agenda = readAgenda(ctx, doc);
     } else if (doc.DocumentType === 4) {
       const mediaType = "application/pdf";
       artifacts.push({

@@ -8,7 +8,7 @@
             "value": "10"
           }
         ],
-        "ref": "meeting:84",
+        "ref": "meeting:84:2026-11-18",
         "start": "2026-11-19T00:00:00.000Z",
         "title": "Board Special Meeting: Executive Session"
       }
@@ -22,7 +22,7 @@
     ]
   },
   "meetings": {
-    "meeting:84": {
+    "meeting:84:2026-11-18": {
       "meeting": {
         "agendaItems": [
           {
@@ -100,7 +100,7 @@
           }
         ],
         "location": "Auditorium, John Stanford Center",
-        "ref": "meeting:84",
+        "ref": "meeting:84:2026-11-18",
         "sourceUrl": "https://seattlepublicschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Id=84",
         "start": "2026-11-19T00:00:00.000Z",
         "status": "held",

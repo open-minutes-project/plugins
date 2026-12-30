@@ -79,12 +79,27 @@ function parseTime(text: string): string | undefined {
   return `${String(hour).padStart(2, "0")}:${min}`;
 }
 
-/** Thrown when a listing page has no meeting list: the markup changed. */
+/** Thrown when a listing page has no meetings to read: the markup changed. */
 class ListingFormatError extends Error {
   /** @param url The listing page. */
   constructor(url: string) {
-    super(`${url}: no meeting list found`);
+    super(`${url}: listing layout changed: no meetings found`);
     this.name = "ListingFormatError";
+  }
+}
+
+/**
+ * Checks that a page's meetings were read. Listings go back years, so a first
+ * page always has some; and rows that can't be read mean the markup changed.
+ *
+ * @param url The page's URL.
+ * @param read How many meetings were read.
+ * @param found How many rows the page has.
+ * @throws {ListingFormatError} When they weren't.
+ */
+function requireRows(url: string, read: number, found: number): void {
+  if (read === 0 && (found > 0 || !/[?&]page=/u.test(url))) {
+    throw new ListingFormatError(url);
   }
 }
 
@@ -140,6 +155,7 @@ export function parseListing(
       ...(time === undefined ? {} : { time }),
     });
   }
+  requireRows(url, rows.length, view.querySelectorAll(".views-row").length);
   const hasNext = view.querySelector(".pager__item--next a[href]") !== null;
   return { rows, hasNext };
 }

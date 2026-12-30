@@ -168,6 +168,20 @@ function parentEntryId(
 }
 
 /**
+ * Checks that HTML is a document the portal made, not an error page: it marks
+ * its documents in their keywords, and an agenda's entries with anchors.
+ *
+ * @param html The HTML.
+ * @param what What it should be, for the error.
+ * @throws {Error} When it's something else.
+ */
+export function requirePortalDocument(html: string, what: string): void {
+  if (!/iCompass-Open-Document|name="Agenda(?:Heading|Item)\d/u.test(html)) {
+    throw new Error(`${what} isn't a portal document`);
+  }
+}
+
+/**
  * Parses a portal agenda's HTML into its numbered entries.
  *
  * @param html The agenda's HTML.
@@ -206,6 +220,9 @@ export function parseAgendaHtml(
       ...body,
       ...(parentId === undefined ? {} : { parentId }),
     });
+  }
+  if (anchors.length > 0 && entries.length === 0) {
+    throw new Error("agenda layout changed: entries found, none read");
   }
   return entries;
 }

@@ -161,3 +161,14 @@ describe("isCancelled", () => {
     expect(isCancelled({ ...meeting, title })).toBe(cancelled);
   });
 });
+
+describe("parseItems: pages without items", () => {
+  test("a notice has none", () => {
+    const html = `<div id="MeetingContents"><p>NO MEETING</p></div>`;
+    expect(parseItems(html)).toEqual([]);
+  });
+
+  test("an error page is refused", () => {
+    expect(() => parseItems("<h1>Not found</h1>")).toThrow("MeetingContents");
+  });
+});

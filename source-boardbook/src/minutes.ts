@@ -12,26 +12,26 @@ import { hasGeneratedMinutes, parseCustomMinutes } from "./pages.ts";
  *
  * @param ctx Context.
  * @param href The URL.
- * @returns The page and its raw payload, or undefined on a redirect.
+ * @returns The page, or no text on a redirect, and its raw payload.
  */
 async function fetchUnlessRedirected(
   ctx: Ctx,
   href: string,
-): Promise<{ text: string; raw: RawPayload } | undefined> {
+): Promise<{ text?: string; raw: RawPayload }> {
   const response = await ctx.fetch(href, { redirect: "manual" });
-  if (
-    (response.type as string) === "opaqueredirect" ||
-    (response.status >= 300 && response.status < 400)
-  ) {
+  const mediaType =
+    response.headers.get("content-type") ?? "application/octet-stream";
+  // A browser-style fetch hides a redirect's status and says 0.
+  const status = response.status === 0 ? 302 : response.status;
+  if (status >= 300 && status < 400) {
     await response.body?.cancel();
-    return undefined;
+    // Kept, so a replay sees that there were no minutes.
+    return { raw: { url: href, mediaType, status, body: "" } };
   }
   if (!response.ok) {
     throw new HttpError(href, response.status);
   }
   const text = await response.text();
-  const mediaType =
-    response.headers.get("content-type") ?? "application/octet-stream";
   return { text, raw: { url: href, mediaType, body: text } };
 }
 
@@ -71,7 +71,7 @@ export async function findMinutes(
     ctx,
     url(config, `/Documents/CustomMinutesForMeeting/{org}?meeting=${id}`),
   );
-  if (custom !== undefined) {
+  if (custom.text !== undefined) {
     const fileId = parseCustomMinutes(custom.text);
     return {
       artifact: minutes(fileUrl(config, { id: fileId, name: "Minutes" })),
@@ -82,13 +82,18 @@ export async function findMinutes(
     ctx,
     url(config, `/Public/Minutes/{org}?meeting=${id}`),
   );
-  if (generated === undefined || !hasGeneratedMinutes(generated.text, id)) {
-    return { raw: generated === undefined ? [] : [generated.raw] };
+  const raw = [custom.raw, generated.raw];
+  if (generated.text === undefined) {
+    return { raw };
+  }
+  if (!hasGeneratedMinutes(generated.text, id)) {
+    ctx.log.warn("minutes page has no download", { meeting: id });
+    return { raw };
   }
   return {
     artifact: minutes(
       url(config, `/Public/DownloadMinutes/{org}?meeting=${id}`),
     ),
-    raw: [generated.raw],
+    raw,
   };
 }

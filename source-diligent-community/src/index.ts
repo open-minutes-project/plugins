@@ -2,7 +2,7 @@
  * Diligent Community (formerly iCompass) source plugin. Reads a portal such
  * as `https://happyvalleyor.community.highbond.com` two ways:
  *
- * - **Portal meetings** (`meeting:{Id}`): structured meetings from the
+ * - **Portal meetings** (`meeting:{Id}`, or `meeting:{Id}:{date}`): structured meetings from the
  *   portal's JSON API, with the HTML agenda's items and attachments, the
  *   agenda packet, the minutes, and the Zoom recording (and its transcript)
  *   linked from the minutes.
@@ -48,7 +48,7 @@ const portalHost =
 /** The Diligent Community plugin. */
 export default definePlugin<DiligentConfig>({
   id: PLUGIN_ID,
-  version: "2.2.0",
+  version: "2.3.0",
   configSchema,
   tenant: tenantOf,
 

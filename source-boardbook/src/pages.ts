@@ -96,6 +96,10 @@ export function parseAgenda(html: string, meetingId: string): AgendaPage {
   if (heading === null) {
     throw new Error("agenda page has no #MeetingHeader");
   }
+  const table = root.querySelector(".agenda-items-section");
+  if (table === null) {
+    throw new Error("agenda page has no .agenda-items-section");
+  }
   const items = root
     .querySelectorAll("tr.agenda-item-information[data-agendaitemid]")
     .map((tr): AgendaEntry => {
@@ -113,6 +117,10 @@ export function parseAgenda(html: string, meetingId: string): AgendaPage {
         files: filesIn(tr),
       };
     });
+  // An empty agenda still has two rows: the heading, and a blank one.
+  if (items.length === 0 && table.querySelectorAll("tr").length > 2) {
+    throw new Error("agenda layout changed: rows found, no items read");
+  }
   const hasPacket = linksTo(root, "/Public/DownloadAgenda/", meetingId);
   return agendaPage.parse({
     ...parseHeading(tidy(heading.text)),
@@ -155,12 +163,18 @@ export function parseCustomMinutes(html: string): string {
 }
 
 /**
- * Checks that a page is BoardBook's generated minutes for the meeting.
+ * Checks whether a page of BoardBook's generated minutes has a download.
  *
  * @param html `/Public/Minutes/{org}?meeting={id}` when it answers directly.
  * @param meetingId The meeting.
  * @returns True when the page offers the minutes download.
+ * @throws {Error} When it isn't a minutes page.
  */
 export function hasGeneratedMinutes(html: string, meetingId: string): boolean {
-  return linksTo(parse(html), "/Public/DownloadMinutes/", meetingId);
+  const root = parse(html);
+  const title = tidy(root.querySelector("title")?.text ?? "");
+  if (!title.startsWith("Public Meeting Minutes")) {
+    throw new Error(`not a minutes page: "${title}"`);
+  }
+  return linksTo(root, "/Public/DownloadMinutes/", meetingId);
 }
