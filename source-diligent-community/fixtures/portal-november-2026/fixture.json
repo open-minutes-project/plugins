@@ -6,7 +6,8 @@
       22,
       23,
       50
-    ]
+    ],
+    "timeZone": "America/Los_Angeles"
   },
   "invalidConfigs": [
     {},
@@ -14,11 +15,13 @@
       "baseUrl": "https://happyvalleyor.community.highbond.com/",
       "meetingTypes": [
         22
-      ]
+      ],
+      "timeZone": "America/Los_Angeles"
     },
     {
       "baseUrl": "https://happyvalleyor.community.highbond.com",
-      "meetingTypes": []
+      "meetingTypes": [],
+      "timeZone": "America/Los_Angeles"
     },
     {
       "baseUrl": "https://happyvalleyor.community.highbond.com",
@@ -27,7 +30,8 @@
           "path": "/2024/City Council",
           "meetingType": 22
         }
-      ]
+      ],
+      "timeZone": "America/Los_Angeles"
     },
     {
       "baseUrl": "https://happyvalleyor.community.highbond.com",
@@ -39,6 +43,15 @@
             "default": "6:00 PM"
           }
         }
+      ],
+      "timeZone": "America/Los_Angeles"
+    },
+    {
+      "baseUrl": "https://happyvalleyor.community.highbond.com",
+      "meetingTypes": [
+        22,
+        23,
+        50
       ]
     }
   ],

@@ -43,7 +43,6 @@ describe("parseHeading", () => {
       ),
     ).toEqual({
       date: "2026-06-23",
-      time: "00:00",
       timeNote: "Directly After Executive Session",
       title: "Beaverton School Board Special Meeting",
     });
@@ -95,7 +94,10 @@ describe("splitItemText", () => {
 });
 
 describe("bodiesFor", () => {
-  const config = configSchema.parse({ organization: 1564 });
+  const config = configSchema.parse({
+    organization: 1564,
+    timeZone: "America/Los_Angeles",
+  });
 
   test("is the board or the committee", () => {
     expect(bodiesFor(config, null)).toEqual([
@@ -115,7 +117,13 @@ describe("parseBodies", () => {
         <option value='4986' >Ad Hoc Committee
       </select>`;
     expect(
-      parseBodies(html, configSchema.parse({ organization: 1564 })),
+      parseBodies(
+        html,
+        configSchema.parse({
+          organization: 1564,
+          timeZone: "America/Los_Angeles",
+        }),
+      ),
     ).toEqual([
       {
         identifier: { scheme: "boardbook:body", value: "1564" },

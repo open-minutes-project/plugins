@@ -1,0 +1,38 @@
+{
+  "description": "Real responses for Oregon Metro, from the app's saved imports: a held council meeting with a resolution, its vote and attachments, and a cancelled work session. The list is cut to three events, and the minutes notes, which the plugin doesn't read, are left out.",
+  "config": {
+    "client": "oregonmetro",
+    "timeZone": "America/Los_Angeles"
+  },
+  "now": "2026-12-28T18:54:04Z",
+  "range": {
+    "from": "2026-10-14",
+    "to": "2026-11-27"
+  },
+  "refs": [
+    "3748",
+    "3753"
+  ],
+  "responses": {
+    "https://webapi.legistar.com/v1/oregonmetro/events?$filter=EventDate%20ge%20datetime'2026-10-14'%20and%20EventDate%20lt%20datetime'2026-11-28'&$orderby=EventDate%2CEventId&$top=1000&$skip=0": {
+      "file": "responses/events.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://webapi.legistar.com/v1/oregonmetro/events/3748": {
+      "file": "responses/event-3748.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://webapi.legistar.com/v1/oregonmetro/events/3748/eventitems?AgendaNote=1&MinutesNote=1&Attachments=1": {
+      "file": "responses/event-3748-items.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://webapi.legistar.com/v1/oregonmetro/events/3753": {
+      "file": "responses/event-3753.json",
+      "mediaType": "application/json; charset=utf-8"
+    },
+    "https://webapi.legistar.com/v1/oregonmetro/events/3753/eventitems?AgendaNote=1&MinutesNote=1&Attachments=1": {
+      "file": "responses/event-3753-items.json",
+      "mediaType": "application/json; charset=utf-8"
+    }
+  }
+}

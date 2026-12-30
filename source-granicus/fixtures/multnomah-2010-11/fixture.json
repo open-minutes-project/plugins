@@ -2,7 +2,8 @@
   "description": "Multnomah County, Board Meetings view. The oldest meeting in the archive, a briefing whose agenda gives a time only in its heading. The view page is cut to a few rows.",
   "config": {
     "baseUrl": "https://multnomah.granicus.com",
-    "viewId": 3
+    "viewId": 3,
+    "timeZone": "America/Los_Angeles"
   },
   "now": "2026-12-28T20:00:00Z",
   "range": {

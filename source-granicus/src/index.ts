@@ -4,7 +4,12 @@
  * listing every meeting with links to its agenda, minutes and recording. Read
  * README.md alongside it.
  */
-import { definePlugin, fetchText, type MeetingListing } from "@pma/source-sdk";
+import {
+  definePlugin,
+  fetchText,
+  startAt,
+  type MeetingListing,
+} from "@pma/source-sdk";
 
 import {
   bodyOf,
@@ -15,15 +20,34 @@ import {
   viewUrl,
   type GranicusConfig,
 } from "./config.ts";
-import { buildMeeting, midnight, titleStatus } from "./meeting.ts";
-import { readClip, readView, viewTitle } from "./view.ts";
+import { buildMeeting, titleStatus } from "./meeting.ts";
+import { readClip, readView, viewTitle, type Clip } from "./view.ts";
 
 export { PLUGIN_ID, type GranicusConfig } from "./config.ts";
+
+/**
+ * The listing of one row. Rows have no time; `getMeeting` reads it from the
+ * agenda.
+ *
+ * @param clip The row.
+ * @param config Settings.
+ * @returns The listing.
+ */
+function listingOf(clip: Clip, config: GranicusConfig): MeetingListing {
+  const status = titleStatus(clip.title);
+  return {
+    ref: clip.clipId,
+    title: clip.title,
+    ...startAt(clip.date, undefined, config.timeZone),
+    bodies: [bodyOf(config)],
+    ...(status === undefined ? {} : { status }),
+  };
+}
 
 /** The Granicus plugin. */
 export default definePlugin<GranicusConfig>({
   id: PLUGIN_ID,
-  version: "1.1.0",
+  version: "2.0.0",
   configSchema,
   tenant: tenantOf,
 
@@ -37,21 +61,7 @@ export default definePlugin<GranicusConfig>({
         (a, b) =>
           a.date.localeCompare(b.date) || Number(a.clipId) - Number(b.clipId),
       )
-      .map((row) => {
-        const { clipId, date, title } = readClip(row, config.baseUrl);
-        const listing: MeetingListing = {
-          ref: clipId,
-          title,
-          // Rows have no time; getMeeting reads it from the agenda.
-          start: midnight(date, config.timeZone),
-          bodies: [bodyOf(config)],
-        };
-        const status = titleStatus(title);
-        if (status !== undefined) {
-          listing.status = status;
-        }
-        return listing;
-      });
+      .map((row) => listingOf(readClip(row, config.baseUrl), config));
     if (upcoming > 0) {
       ctx.log.info("skipped upcoming meetings, which have no ID yet", {
         count: upcoming,

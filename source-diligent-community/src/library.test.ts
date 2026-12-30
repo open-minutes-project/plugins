@@ -72,6 +72,7 @@ function contextWithOddFiles(logs: LogLine[]): PluginContext<DiligentConfig> {
   return {
     config: parseConfig(plugin, {
       baseUrl: base,
+      timeZone: "America/Los_Angeles",
       library: [
         {
           path: "2024/City Council",

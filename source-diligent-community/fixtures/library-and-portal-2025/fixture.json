@@ -34,7 +34,8 @@
           "default": "19:00"
         }
       }
-    ]
+    ],
+    "timeZone": "America/Los_Angeles"
   },
   "now": "2026-12-12T20:00:00Z",
   "range": {

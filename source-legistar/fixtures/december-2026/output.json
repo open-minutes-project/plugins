@@ -105,8 +105,7 @@
                   "scheme": "legistar:example:matter",
                   "value": "4402"
                 }
-              ],
-              "title": "November 19 minutes"
+              ]
             },
             "order": "3.1",
             "title": "Consideration of the November 19, 2026 Minutes"
@@ -135,8 +134,7 @@
                   "scheme": "legistar:example:matter",
                   "value": "4410"
                 }
-              ],
-              "title": "2027 Transportation Improvement Program"
+              ]
             },
             "order": "4.1",
             "title": "Resolution No. 26-5501, For the Purpose of Adopting the 2027 Transportation Improvement Program"
@@ -318,8 +316,7 @@
                   "scheme": "legistar:example:matter",
                   "value": "4420"
                 }
-              ],
-              "title": "Flexible funds draft project list"
+              ]
             },
             "order": "2.",
             "title": "Regional Flexible Funds Allocation: Draft Project List"

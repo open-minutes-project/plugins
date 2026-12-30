@@ -2,22 +2,12 @@
  * Small helpers over node-html-parser for reading portland.gov's Drupal
  * markup.
  */
+import { tidyText } from "@pma/source-sdk";
 import { parse, type HTMLElement } from "node-html-parser";
 
 /**
- * Collapses runs of whitespace (including no-break spaces) to one space and
- * trims.
- *
- * @param text Text to tidy.
- * @returns The tidied text.
- */
-export function squash(text: string): string {
-  return text.replaceAll(/[\s\u00A0]+/gu, " ").trim();
-}
-
-/**
  * An element's text with `<br>` and block ends as line breaks, each line
- * squashed, blank lines dropped.
+ * tidied, blank lines dropped.
  *
  * @param el The element.
  * @returns Its text, one line per block.
@@ -31,7 +21,7 @@ export function blockText(el: HTMLElement): string {
   // Parse again so entities decode the way the rest of the page's text does.
   return parse(html)
     .text.split("\n")
-    .map((line) => squash(line))
+    .map((line) => tidyText(line))
     .filter((line) => line !== "")
     .join("\n");
 }
@@ -48,9 +38,9 @@ export function fieldText(el: HTMLElement, name: string): string | undefined {
   if (field === null) {
     return undefined;
   }
-  const label = squash(field.querySelector(".field__label")?.text ?? "");
-  const text = squash(field.text);
-  const value = squash(
+  const label = tidyText(field.querySelector(".field__label")?.text ?? "");
+  const text = tidyText(field.text);
+  const value = tidyText(
     text.startsWith(label) ? text.slice(label.length) : text,
   );
   return value === "" ? undefined : value;
@@ -66,6 +56,6 @@ export function fieldText(el: HTMLElement, name: string): string | undefined {
 export function fieldItems(el: HTMLElement, name: string): string[] {
   const field = el.querySelector(`.field--name-${name}`);
   return (field?.querySelectorAll(".field__item") ?? [])
-    .map((item) => squash(item.text))
+    .map((item) => tidyText(item.text))
     .filter((t) => t !== "");
 }

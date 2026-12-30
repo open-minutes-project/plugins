@@ -1,0 +1,326 @@
+{
+  "listing": {
+    "meetings": [
+      {
+        "bodies": [
+          {
+            "scheme": "legistar:body",
+            "value": "oregonmetro:185"
+          },
+          {
+            "scheme": "legistar:body-name",
+            "value": "oregonmetro:Council work session"
+          }
+        ],
+        "ref": "3747",
+        "start": "2026-11-05T18:00:00.000Z",
+        "title": "Council work session"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "legistar:body",
+            "value": "oregonmetro:138"
+          },
+          {
+            "scheme": "legistar:body-name",
+            "value": "oregonmetro:Council meeting"
+          }
+        ],
+        "ref": "3748",
+        "start": "2026-11-10T18:00:00.000Z",
+        "title": "Council meeting"
+      },
+      {
+        "bodies": [
+          {
+            "scheme": "legistar:body",
+            "value": "oregonmetro:185"
+          },
+          {
+            "scheme": "legistar:body-name",
+            "value": "oregonmetro:Council work session"
+          }
+        ],
+        "ref": "3753",
+        "start": "2026-11-19T18:00:00.000Z",
+        "status": "cancelled",
+        "title": "Council work session"
+      }
+    ],
+    "raw": [
+      {
+        "body": "[\n  {\n    \"EventId\": 3747,\n    \"EventGuid\": \"12B3A05E-3899-4471-BED5-D39003A5CB62\",\n    \"EventLastModifiedUtc\": \"2026-11-04T23:36:27.503\",\n    \"EventRowVersion\": \"AAAAAACKBiA=\",\n    \"EventBodyId\": 185,\n    \"EventBodyName\": \"Council work session\",\n    \"EventDate\": \"2026-11-05T00:00:00\",\n    \"EventTime\": \"10:00 AM\",\n    \"EventVideoStatus\": \"Public\",\n    \"EventAgendaStatusId\": 10,\n    \"EventAgendaStatusName\": \"Final\",\n    \"EventMinutesStatusId\": 9,\n    \"EventMinutesStatusName\": \"Draft\",\n    \"EventLocation\": \"Metro Regional Center, Council Chamber; https://zoom.us/j/615079992 (Webinar ID: 615079992) or 253-205-0468 (toll free), https://www.youtube.com/@OregonMetro/streams\",\n    \"EventAgendaFile\": \"https://oregonmetro.legistar1.com/oregonmetro/meetings/2026/11/3747_A_Council_work_session_26-11-05_Agenda.pdf\",\n    \"EventMinutesFile\": null,\n    \"EventAgendaLastPublishedUTC\": \"2026-11-04T23:36:27.387\",\n    \"EventMinutesLastPublishedUTC\": null,\n    \"EventComment\": \"This Council work session will immediately follow the Council Meeting\",\n    \"EventVideoPath\": null,\n    \"EventMedia\": null,\n    \"EventInSiteURL\": \"https://oregonmetro.legistar.com/MeetingDetail.aspx?LEGID=3747&GID=641&G=7309CF62-5730-456F-B280-2DEB3B0BE132\",\n    \"EventItems\": []\n  },\n  {\n    \"EventId\": 3748,\n    \"EventGuid\": \"35656408-B328-4B5A-AA46-3FE20C2B757B\",\n    \"EventLastModifiedUtc\": \"2026-11-20T21:53:51.603\",\n    \"EventRowVersion\": \"AAAAAACKiG0=\",\n    \"EventBodyId\": 138,\n    \"EventBodyName\": \"Council meeting\",\n    \"EventDate\": \"2026-11-10T00:00:00\",\n    \"EventTime\": \"10:00 AM\",\n    \"EventVideoStatus\": \"Public\",\n    \"EventAgendaStatusId\": 10,\n    \"EventAgendaStatusName\": \"Final\",\n    \"EventMinutesStatusId\": 10,\n    \"EventMinutesStatusName\": \"Final\",\n    \"EventLocation\": \"Metro Regional Center, Council chamber; https://zoom.us/j/615079992 (Webinar ID: 615079992) or 253-205-0468 (toll free), https://www.youtube.com/@OregonMetro/streams\",\n    \"EventAgendaFile\": \"https://oregonmetro.legistar1.com/oregonmetro/meetings/2026/11/3748_A_Council_meeting_26-11-10_Agenda.pdf\",\n    \"EventMinutesFile\": \"https://oregonmetro.legistar1.com/oregonmetro/meetings/2026/11/3748_M_Council_meeting_26-11-10_Minutes.pdf\",\n    \"EventAgendaLastPublishedUTC\": \"2026-11-05T00:34:04.413\",\n    \"EventMinutesLastPublishedUTC\": \"2026-11-20T21:53:51.523\",\n    \"EventComment\": null,\n    \"EventVideoPath\": null,\n    \"EventMedia\": null,\n    \"EventInSiteURL\": \"https://oregonmetro.legistar.com/MeetingDetail.aspx?LEGID=3748&GID=641&G=7309CF62-5730-456F-B280-2DEB3B0BE132\",\n    \"EventItems\": []\n  },\n  {\n    \"EventId\": 3753,\n    \"EventGuid\": \"AC3505DA-0FF8-4DDD-B698-2DF5C899D5FC\",\n    \"EventLastModifiedUtc\": \"2026-11-14T02:47:23.507\",\n    \"EventRowVersion\": \"AAAAAACKZy0=\",\n    \"EventBodyId\": 185,\n    \"EventBodyName\": \"Council work session\",\n    \"EventDate\": \"2026-11-19T00:00:00\",\n    \"EventTime\": \"10:00 AM\",\n    \"EventVideoStatus\": \"Public\",\n    \"EventAgendaStatusId\": 10,\n    \"EventAgendaStatusName\": \"Final\",\n    \"EventMinutesStatusId\": 9,\n    \"EventMinutesStatusName\": \"Draft\",\n    \"EventLocation\": \"CANCELED\",\n    \"EventAgendaFile\": \"https://oregonmetro.legistar1.com/oregonmetro/meetings/2026/11/3753_A_Council_work_session_26-11-19_Agenda.pdf\",\n    \"EventMinutesFile\": null,\n    \"EventAgendaLastPublishedUTC\": \"2026-11-14T02:47:23.417\",\n    \"EventMinutesLastPublishedUTC\": null,\n    \"EventComment\": \"CANCELED\",\n    \"EventVideoPath\": null,\n    \"EventMedia\": null,\n    \"EventInSiteURL\": \"https://oregonmetro.legistar.com/MeetingDetail.aspx?LEGID=3753&GID=641&G=7309CF62-5730-456F-B280-2DEB3B0BE132\",\n    \"EventItems\": []\n  }\n]\n",
+        "mediaType": "application/json; charset=utf-8",
+        "url": "https://webapi.legistar.com/v1/oregonmetro/events?$filter=EventDate%20ge%20datetime'2026-10-14'%20and%20EventDate%20lt%20datetime'2026-11-28'&$orderby=EventDate%2CEventId&$top=1000&$skip=0"
+      }
+    ]
+  },
+  "meetings": {
+    "3748": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:oregonmetro:event-item",
+                "value": "42114"
+              }
+            ],
+            "key": "42114",
+            "title": "This meeting will be held electronically and in person at the Metro Regional Center Council Chamber. You can join the meeting on your computer or other device by using this link: https://zoom.us/j/615079992 (Webinar ID: 615 079 992); https://www.youtube.com/@OregonMetro/streams"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:oregonmetro:event-item",
+                "value": "42120"
+              }
+            ],
+            "key": "42120",
+            "order": "1.",
+            "title": "Call to Order and Roll Call"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:oregonmetro:event-item",
+                "value": "42122"
+              }
+            ],
+            "key": "42122",
+            "order": "2.",
+            "title": "Public Communication"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:oregonmetro:event-item",
+                "value": "42123"
+              }
+            ],
+            "key": "42123",
+            "title": "Public comment may be submitted in writing. It will also be heard in person and by electronic communication (video conference or telephone). Written comments should be submitted electronically by emailing legislativecoordinator@oregonmetro.gov. Written comments received by 4:00 p.m. the day before the meeting will be provided to the council prior to the meeting. Those wishing to testify orally are encouraged to sign up in advance by either: (a) contacting the legislative coordinator by phone at 503-813-7591 and providing your name and the agenda item on which you wish to testify; or (b) registering by email by sending your name and the agenda item on which you wish to testify to legislativecoordinator@oregonmetro.gov. Those wishing to testify in person should fill out a blue card found in the back of the Council Chamber. Those requesting to comment virtually during the meeting can do so by using the “Raise Hand” feature in Zoom or emailing the legislative coordinator at legislativecoordinator@oregonmetro.gov. Individuals will have three minutes to testify unless otherwise stated at the meeting."
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:oregonmetro:event-item",
+                "value": "42129"
+              }
+            ],
+            "key": "42129",
+            "order": "3.",
+            "title": "Chief Operating Officer Communication"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:oregonmetro:event-item",
+                "value": "42417"
+              }
+            ],
+            "key": "42417",
+            "order": "3.1",
+            "title": "Regional Waste Advisory Committee Report"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:oregonmetro:event-item",
+                "value": "42130"
+              }
+            ],
+            "key": "42130",
+            "order": "4.",
+            "title": "Councilor Communication"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:oregonmetro:event-item",
+                "value": "42144"
+              }
+            ],
+            "key": "42144",
+            "order": "5.",
+            "title": "Resolutions"
+          },
+          {
+            "extras": {
+              "action": "adopted",
+              "matterFile": "RES 26-5653",
+              "matterStatus": "Passed",
+              "matterType": "Resolution",
+              "mover": "Ashton Simpson",
+              "result": "Pass",
+              "seconder": "Gerritt Rosenthal"
+            },
+            "identifiers": [
+              {
+                "scheme": "legistar:oregonmetro:event-item",
+                "value": "42124"
+              }
+            ],
+            "key": "42124",
+            "matter": {
+              "identifiers": [
+                {
+                  "scheme": "legistar:oregonmetro:matter",
+                  "value": "6944"
+                }
+              ]
+            },
+            "order": "5.1",
+            "title": "Resolution No. 26-5653 For the Purpose of Directing the Chief Operating Officer to Establish a Complimentary Parking Program for Active-Duty Military Personnel and Veterans at Metro-Operated Facilities"
+          },
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:oregonmetro:event-item",
+                "value": "42143"
+              }
+            ],
+            "key": "42143",
+            "order": "6.",
+            "title": "Adjourn to Work Session"
+          }
+        ],
+        "artifacts": [
+          {
+            "mediaType": "application/pdf",
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://oregonmetro.legistar1.com/oregonmetro/meetings/2026/11/3748_A_Council_meeting_26-11-10_Agenda.pdf"
+          },
+          {
+            "mediaType": "application/pdf",
+            "stage": "approved",
+            "title": "Minutes",
+            "type": "minutes",
+            "url": "https://oregonmetro.legistar1.com/oregonmetro/meetings/2026/11/3748_M_Council_meeting_26-11-10_Minutes.pdf"
+          },
+          {
+            "agendaItemKey": "42124",
+            "extras": {
+              "attachmentId": 14657
+            },
+            "mediaType": "application/pdf",
+            "title": "Staff Report",
+            "type": "attachment",
+            "url": "https://oregonmetro.legistar1.com/oregonmetro/attachments/26d029e7-5d2f-4f77-b747-d15b9e8e2696.pdf"
+          },
+          {
+            "agendaItemKey": "42124",
+            "extras": {
+              "attachmentId": 14658
+            },
+            "mediaType": "application/pdf",
+            "title": "Resolution No. 26-5653",
+            "type": "attachment",
+            "url": "https://oregonmetro.legistar1.com/oregonmetro/attachments/b6eaf288-9f34-49b4-8a3a-b86f5ae79875.pdf"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "legistar:body",
+            "value": "oregonmetro:138"
+          },
+          {
+            "scheme": "legistar:body-name",
+            "value": "oregonmetro:Council meeting"
+          }
+        ],
+        "closed": false,
+        "identifiers": [
+          {
+            "scheme": "legistar:oregonmetro:event",
+            "value": "3748"
+          }
+        ],
+        "location": "Metro Regional Center, Council chamber; https://zoom.us/j/615079992 (Webinar ID: 615079992) or 253-205-0468 (toll free), https://www.youtube.com/@OregonMetro/streams",
+        "ref": "3748",
+        "sourceUrl": "https://oregonmetro.legistar.com/MeetingDetail.aspx?LEGID=3748&GID=641&G=7309CF62-5730-456F-B280-2DEB3B0BE132",
+        "start": "2026-11-10T18:00:00.000Z",
+        "status": "held",
+        "timeZone": "America/Los_Angeles",
+        "title": "Council meeting"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"EventId\": 3748,\n  \"EventGuid\": \"35656408-B328-4B5A-AA46-3FE20C2B757B\",\n  \"EventLastModifiedUtc\": \"2026-11-20T21:53:51.603\",\n  \"EventRowVersion\": \"AAAAAACKiG0=\",\n  \"EventBodyId\": 138,\n  \"EventBodyName\": \"Council meeting\",\n  \"EventDate\": \"2026-11-10T00:00:00\",\n  \"EventTime\": \"10:00 AM\",\n  \"EventVideoStatus\": \"Public\",\n  \"EventAgendaStatusId\": 10,\n  \"EventAgendaStatusName\": \"Final\",\n  \"EventMinutesStatusId\": 10,\n  \"EventMinutesStatusName\": \"Final\",\n  \"EventLocation\": \"Metro Regional Center, Council chamber; https://zoom.us/j/615079992 (Webinar ID: 615079992) or 253-205-0468 (toll free), https://www.youtube.com/@OregonMetro/streams\",\n  \"EventAgendaFile\": \"https://oregonmetro.legistar1.com/oregonmetro/meetings/2026/11/3748_A_Council_meeting_26-11-10_Agenda.pdf\",\n  \"EventMinutesFile\": \"https://oregonmetro.legistar1.com/oregonmetro/meetings/2026/11/3748_M_Council_meeting_26-11-10_Minutes.pdf\",\n  \"EventAgendaLastPublishedUTC\": \"2026-11-05T00:34:04.413\",\n  \"EventMinutesLastPublishedUTC\": \"2026-11-20T21:53:51.523\",\n  \"EventComment\": null,\n  \"EventVideoPath\": null,\n  \"EventMedia\": null,\n  \"EventInSiteURL\": \"https://oregonmetro.legistar.com/MeetingDetail.aspx?LEGID=3748&GID=641&G=7309CF62-5730-456F-B280-2DEB3B0BE132\",\n  \"EventItems\": []\n}\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://webapi.legistar.com/v1/oregonmetro/events/3748"
+        },
+        {
+          "body": "[\n  {\n    \"EventItemId\": 42114,\n    \"EventItemGuid\": \"7C37BC3A-6C33-4BA7-9E91-F937FE014650\",\n    \"EventItemLastModifiedUtc\": \"2026-11-13T23:01:33.663\",\n    \"EventItemRowVersion\": \"AAAAAACKX/Y=\",\n    \"EventItemEventId\": 3748,\n    \"EventItemAgendaSequence\": 1,\n    \"EventItemMinutesSequence\": null,\n    \"EventItemAgendaNumber\": null,\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": null,\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"This meeting will be held electronically and in person at the Metro Regional Center Council Chamber. You can join the meeting on your computer or other device by using this link: https://zoom.us/j/615079992 (Webinar ID: 615 079 992); https://www.youtube.com/@OregonMetro/streams\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 42120,\n    \"EventItemGuid\": \"116837F1-BF76-40BE-9E11-383AE46511A2\",\n    \"EventItemLastModifiedUtc\": \"2026-11-20T21:41:56.483\",\n    \"EventItemRowVersion\": \"AAAAAACKiAU=\",\n    \"EventItemEventId\": 3748,\n    \"EventItemAgendaSequence\": 2,\n    \"EventItemMinutesSequence\": 1,\n    \"EventItemAgendaNumber\": \"1.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": null,\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 1,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Call to Order and Roll Call\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 42122,\n    \"EventItemGuid\": \"4AC5CE26-8777-4A39-95D0-439AEC6D316B\",\n    \"EventItemLastModifiedUtc\": \"2026-11-13T23:02:39.947\",\n    \"EventItemRowVersion\": \"AAAAAACKYFQ=\",\n    \"EventItemEventId\": 3748,\n    \"EventItemAgendaSequence\": 3,\n    \"EventItemMinutesSequence\": 2,\n    \"EventItemAgendaNumber\": \"2.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": null,\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Public Communication\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 42123,\n    \"EventItemGuid\": \"50B8E923-9A3F-4E74-B0F3-11296CAD8E9C\",\n    \"EventItemLastModifiedUtc\": \"2026-11-13T23:01:41.997\",\n    \"EventItemRowVersion\": \"AAAAAACKYA0=\",\n    \"EventItemEventId\": 3748,\n    \"EventItemAgendaSequence\": 4,\n    \"EventItemMinutesSequence\": null,\n    \"EventItemAgendaNumber\": null,\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": null,\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Public comment may be submitted in writing. It will also be heard in person and by electronic communication (video conference or telephone). Written comments should be submitted electronically by emailing legislativecoordinator@oregonmetro.gov. Written comments received by 4:00 p.m. the day before the meeting will be provided to the council prior to the meeting.\\r\\n\\r\\nThose wishing to testify orally are encouraged to sign up in advance by either: (a) contacting the legislative coordinator by phone at 503-813-7591 and providing your name and the agenda item on which you wish to testify; or (b) registering by email by sending your name and the agenda item on which you wish to testify to legislativecoordinator@oregonmetro.gov. Those wishing to testify in person should fill out a blue card found in the back of the Council Chamber. Those requesting to comment virtually during the meeting can do so by using the “Raise Hand” feature in Zoom or emailing the legislative coordinator at legislativecoordinator@oregonmetro.gov. Individuals will have three minutes to testify unless otherwise stated at the meeting.\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 42124,\n    \"EventItemGuid\": \"21059808-B598-427B-B439-A25C2D9F38CF\",\n    \"EventItemLastModifiedUtc\": \"2026-11-20T21:45:17.423\",\n    \"EventItemRowVersion\": \"AAAAAACKiCw=\",\n    \"EventItemEventId\": 3748,\n    \"EventItemAgendaSequence\": 9,\n    \"EventItemMinutesSequence\": 7,\n    \"EventItemAgendaNumber\": \"5.1\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": \"1\",\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": 363,\n    \"EventItemActionName\": \"adopted\",\n    \"EventItemActionText\": \"A motion was made by Councilor Simpson, seconded by Councilor Rosenthal, that this item be adopted. The motion passed by the following vote:\",\n    \"EventItemPassedFlag\": 1,\n    \"EventItemPassedFlagName\": \"Pass\",\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Resolution No. 26-5653 For the Purpose of Directing the Chief Operating Officer to Establish a Complimentary Parking Program for Active-Duty Military Personnel and Veterans at Metro-Operated Facilities\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": 433,\n    \"EventItemMover\": \"Ashton Simpson\",\n    \"EventItemSeconderId\": 405,\n    \"EventItemSeconder\": \"Gerritt Rosenthal\",\n    \"EventItemMatterId\": 6944,\n    \"EventItemMatterGuid\": \"4D91B21F-AFF1-4478-9CC6-DB1E72415D84\",\n    \"EventItemMatterFile\": \"RES 26-5653\",\n    \"EventItemMatterName\": \"Anne Buzzini\",\n    \"EventItemMatterType\": \"Resolution\",\n    \"EventItemMatterStatus\": \"Passed\",\n    \"EventItemMatterAttachments\": [\n      {\n        \"MatterAttachmentId\": 14657,\n        \"MatterAttachmentGuid\": \"DAA27A7D-D846-45E6-9AAB-953C8C5EC84A\",\n        \"MatterAttachmentLastModifiedUtc\": \"2026-11-04T01:15:22.313\",\n        \"MatterAttachmentRowVersion\": \"AAAAAACJ8H8=\",\n        \"MatterAttachmentName\": \"Staff Report\",\n        \"MatterAttachmentHyperlink\": \"https://oregonmetro.legistar1.com/oregonmetro/attachments/26d029e7-5d2f-4f77-b747-d15b9e8e2696.pdf\",\n        \"MatterAttachmentFileName\": \"26d029e7-5d2f-4f77-b747-d15b9e8e2696.pdf\",\n        \"MatterAttachmentMatterVersion\": \"0\",\n        \"MatterAttachmentIsHyperlink\": false,\n        \"MatterAttachmentBinary\": null,\n        \"MatterAttachmentIsSupportingDocument\": false,\n        \"MatterAttachmentShowOnInternetPage\": true,\n        \"MatterAttachmentIsMinuteOrder\": false,\n        \"MatterAttachmentIsBoardLetter\": false,\n        \"MatterAttachmentAgiloftId\": 0,\n        \"MatterAttachmentDescription\": null,\n        \"MatterAttachmentPrintWithReports\": false,\n        \"MatterAttachmentSort\": -2147483648\n      },\n      {\n        \"MatterAttachmentId\": 14658,\n        \"MatterAttachmentGuid\": \"1966C57A-8A97-4653-B684-2745857AD609\",\n        \"MatterAttachmentLastModifiedUtc\": \"2026-11-05T00:27:44.763\",\n        \"MatterAttachmentRowVersion\": \"AAAAAACKD+o=\",\n        \"MatterAttachmentName\": \"Resolution No. 26-5653\",\n        \"MatterAttachmentHyperlink\": \"https://oregonmetro.legistar1.com/oregonmetro/attachments/b6eaf288-9f34-49b4-8a3a-b86f5ae79875.pdf\",\n        \"MatterAttachmentFileName\": \"b6eaf288-9f34-49b4-8a3a-b86f5ae79875.pdf\",\n        \"MatterAttachmentMatterVersion\": \"0\",\n        \"MatterAttachmentIsHyperlink\": false,\n        \"MatterAttachmentBinary\": null,\n        \"MatterAttachmentIsSupportingDocument\": false,\n        \"MatterAttachmentShowOnInternetPage\": true,\n        \"MatterAttachmentIsMinuteOrder\": false,\n        \"MatterAttachmentIsBoardLetter\": false,\n        \"MatterAttachmentAgiloftId\": 0,\n        \"MatterAttachmentDescription\": null,\n        \"MatterAttachmentPrintWithReports\": false,\n        \"MatterAttachmentSort\": -2147483648\n      }\n    ]\n  },\n  {\n    \"EventItemId\": 42129,\n    \"EventItemGuid\": \"1E74F0EE-1F5F-4A9C-974D-E786C5903D6A\",\n    \"EventItemLastModifiedUtc\": \"2026-11-13T23:01:42\",\n    \"EventItemRowVersion\": \"AAAAAACKYHs=\",\n    \"EventItemEventId\": 3748,\n    \"EventItemAgendaSequence\": 5,\n    \"EventItemMinutesSequence\": 3,\n    \"EventItemAgendaNumber\": \"3.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": null,\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Chief Operating Officer Communication\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 42130,\n    \"EventItemGuid\": \"607DF0FD-5F04-4203-90C1-67FBFBF1BE09\",\n    \"EventItemLastModifiedUtc\": \"2026-11-13T23:04:20.34\",\n    \"EventItemRowVersion\": \"AAAAAACKYKo=\",\n    \"EventItemEventId\": 3748,\n    \"EventItemAgendaSequence\": 7,\n    \"EventItemMinutesSequence\": 5,\n    \"EventItemAgendaNumber\": \"4.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": null,\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Councilor Communication\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 42143,\n    \"EventItemGuid\": \"22D825DF-6B09-4D77-BFD9-99B7CD9A7215\",\n    \"EventItemLastModifiedUtc\": \"2026-11-13T23:14:48.397\",\n    \"EventItemRowVersion\": \"AAAAAACKYQU=\",\n    \"EventItemEventId\": 3748,\n    \"EventItemAgendaSequence\": 10,\n    \"EventItemMinutesSequence\": 8,\n    \"EventItemAgendaNumber\": \"6.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": null,\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Adjourn to Work Session\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 42144,\n    \"EventItemGuid\": \"C53CB5BD-0237-43B7-BC01-0C4D45AD1105\",\n    \"EventItemLastModifiedUtc\": \"2026-11-13T23:03:14.337\",\n    \"EventItemRowVersion\": \"AAAAAACKYHA=\",\n    \"EventItemEventId\": 3748,\n    \"EventItemAgendaSequence\": 8,\n    \"EventItemMinutesSequence\": 6,\n    \"EventItemAgendaNumber\": \"5.\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": null,\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Resolutions\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  },\n  {\n    \"EventItemId\": 42417,\n    \"EventItemGuid\": \"7E908C25-3442-438D-9AEB-49373DEE3D14\",\n    \"EventItemLastModifiedUtc\": \"2026-11-13T23:04:12.62\",\n    \"EventItemRowVersion\": \"AAAAAACKYKA=\",\n    \"EventItemEventId\": 3748,\n    \"EventItemAgendaSequence\": 6,\n    \"EventItemMinutesSequence\": 4,\n    \"EventItemAgendaNumber\": \"3.1\",\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": null,\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"Regional Waste Advisory Committee Report\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  }\n]\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://webapi.legistar.com/v1/oregonmetro/events/3748/eventitems?AgendaNote=1&MinutesNote=1&Attachments=1"
+        }
+      ]
+    },
+    "3753": {
+      "meeting": {
+        "agendaItems": [
+          {
+            "identifiers": [
+              {
+                "scheme": "legistar:oregonmetro:event-item",
+                "value": "42296"
+              }
+            ],
+            "key": "42296",
+            "title": "The Council Work Session for Thursday, November 19, 2026, is canceled."
+          }
+        ],
+        "artifacts": [
+          {
+            "mediaType": "application/pdf",
+            "title": "Agenda",
+            "type": "agenda",
+            "url": "https://oregonmetro.legistar1.com/oregonmetro/meetings/2026/11/3753_A_Council_work_session_26-11-19_Agenda.pdf"
+          }
+        ],
+        "bodies": [
+          {
+            "scheme": "legistar:body",
+            "value": "oregonmetro:185"
+          },
+          {
+            "scheme": "legistar:body-name",
+            "value": "oregonmetro:Council work session"
+          }
+        ],
+        "closed": false,
+        "extras": {
+          "comment": "CANCELED"
+        },
+        "identifiers": [
+          {
+            "scheme": "legistar:oregonmetro:event",
+            "value": "3753"
+          }
+        ],
+        "location": "CANCELED",
+        "ref": "3753",
+        "sourceUrl": "https://oregonmetro.legistar.com/MeetingDetail.aspx?LEGID=3753&GID=641&G=7309CF62-5730-456F-B280-2DEB3B0BE132",
+        "start": "2026-11-19T18:00:00.000Z",
+        "status": "cancelled",
+        "timeZone": "America/Los_Angeles",
+        "title": "Council work session"
+      },
+      "raw": [
+        {
+          "body": "{\n  \"EventId\": 3753,\n  \"EventGuid\": \"AC3505DA-0FF8-4DDD-B698-2DF5C899D5FC\",\n  \"EventLastModifiedUtc\": \"2026-11-14T02:47:23.507\",\n  \"EventRowVersion\": \"AAAAAACKZy0=\",\n  \"EventBodyId\": 185,\n  \"EventBodyName\": \"Council work session\",\n  \"EventDate\": \"2026-11-19T00:00:00\",\n  \"EventTime\": \"10:00 AM\",\n  \"EventVideoStatus\": \"Public\",\n  \"EventAgendaStatusId\": 10,\n  \"EventAgendaStatusName\": \"Final\",\n  \"EventMinutesStatusId\": 9,\n  \"EventMinutesStatusName\": \"Draft\",\n  \"EventLocation\": \"CANCELED\",\n  \"EventAgendaFile\": \"https://oregonmetro.legistar1.com/oregonmetro/meetings/2026/11/3753_A_Council_work_session_26-11-19_Agenda.pdf\",\n  \"EventMinutesFile\": null,\n  \"EventAgendaLastPublishedUTC\": \"2026-11-14T02:47:23.417\",\n  \"EventMinutesLastPublishedUTC\": null,\n  \"EventComment\": \"CANCELED\",\n  \"EventVideoPath\": null,\n  \"EventMedia\": null,\n  \"EventInSiteURL\": \"https://oregonmetro.legistar.com/MeetingDetail.aspx?LEGID=3753&GID=641&G=7309CF62-5730-456F-B280-2DEB3B0BE132\",\n  \"EventItems\": []\n}\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://webapi.legistar.com/v1/oregonmetro/events/3753"
+        },
+        {
+          "body": "[\n  {\n    \"EventItemId\": 42296,\n    \"EventItemGuid\": \"16CF2C60-6107-4414-A06E-34A279CC46C9\",\n    \"EventItemLastModifiedUtc\": \"2026-11-14T02:46:15.873\",\n    \"EventItemRowVersion\": \"AAAAAACKZx4=\",\n    \"EventItemEventId\": 3753,\n    \"EventItemAgendaSequence\": 1,\n    \"EventItemMinutesSequence\": 1,\n    \"EventItemAgendaNumber\": null,\n    \"EventItemVideo\": null,\n    \"EventItemVideoIndex\": null,\n    \"EventItemVersion\": null,\n    \"EventItemAgendaNote\": null,\n    \"EventItemMinutesNote\": null,\n    \"EventItemActionId\": null,\n    \"EventItemActionName\": null,\n    \"EventItemActionText\": null,\n    \"EventItemPassedFlag\": null,\n    \"EventItemPassedFlagName\": null,\n    \"EventItemRollCallFlag\": 0,\n    \"EventItemFlagExtra\": 0,\n    \"EventItemTitle\": \"The Council Work Session for Thursday, November 19, 2026, is canceled.\",\n    \"EventItemTally\": null,\n    \"EventItemAccelaRecordId\": null,\n    \"EventItemConsent\": 0,\n    \"EventItemMoverId\": null,\n    \"EventItemMover\": null,\n    \"EventItemSeconderId\": null,\n    \"EventItemSeconder\": null,\n    \"EventItemMatterId\": null,\n    \"EventItemMatterGuid\": null,\n    \"EventItemMatterFile\": null,\n    \"EventItemMatterName\": null,\n    \"EventItemMatterType\": null,\n    \"EventItemMatterStatus\": null,\n    \"EventItemMatterAttachments\": []\n  }\n]\n",
+          "mediaType": "application/json; charset=utf-8",
+          "url": "https://webapi.legistar.com/v1/oregonmetro/events/3753/eventitems?AgendaNote=1&MinutesNote=1&Attachments=1"
+        }
+      ]
+    }
+  }
+}

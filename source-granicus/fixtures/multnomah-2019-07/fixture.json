@@ -2,7 +2,8 @@
   "description": "Multnomah County, Board Meetings view. A regular meeting whose agenda heading says 09:39 a.m. but whose first item schedules 9:30 a.m.; some items link to the recording. The view page is cut to a few rows.",
   "config": {
     "baseUrl": "https://multnomah.granicus.com",
-    "viewId": 3
+    "viewId": 3,
+    "timeZone": "America/Los_Angeles"
   },
   "now": "2026-12-28T20:00:00Z",
   "range": {

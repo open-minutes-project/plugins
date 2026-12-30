@@ -48,7 +48,7 @@ const portalHost =
 /** The Diligent Community plugin. */
 export default definePlugin<DiligentConfig>({
   id: PLUGIN_ID,
-  version: "2.3.0",
+  version: "3.0.0",
   configSchema,
   tenant: tenantOf,
 

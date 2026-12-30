@@ -11,7 +11,7 @@ import {
   listMeetingsResult,
   type GetMeetingResult,
   type ListMeetingsResult,
-} from "./records.ts";
+} from "./results.ts";
 
 /** Plugin output, or settings, that failed validation. */
 export class ValidationError extends Error {

@@ -26,7 +26,7 @@ export const configSchema = z.strictObject({
     .refine((u) => !u.endsWith("/"), { message: "no trailing slash" })
     .default("https://webapi.legistar.com/v1"),
   /** Zone the client's local dates and times are in. */
-  timeZone: timeZone.default("America/Los_Angeles"),
+  timeZone,
 });
 
 /** Parsed settings. */

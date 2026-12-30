@@ -1,20 +1,26 @@
 {
   "description": "Synthetic responses in the Legistar Web API's shape, for a made-up client: a held council meeting with a vote, a consent item, a matter on the agenda twice and an executive session; a scheduled committee meeting; and a cancelled meeting.",
   "config": {
-    "client": "example"
+    "client": "example",
+    "timeZone": "America/Los_Angeles"
   },
   "invalidConfigs": [
     {},
     {
-      "client": "Example"
+      "client": "Example",
+      "timeZone": "America/Los_Angeles"
     },
     {
       "client": "example",
-      "apiBase": "https://webapi.legistar.com/v1/"
+      "apiBase": "https://webapi.legistar.com/v1/",
+      "timeZone": "America/Los_Angeles"
     },
     {
       "client": "example",
       "timeZone": "Mars/Olympus_Mons"
+    },
+    {
+      "client": "example"
     }
   ],
   "now": "2026-12-12T20:00:00Z",

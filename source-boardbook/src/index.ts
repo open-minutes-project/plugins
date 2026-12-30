@@ -11,7 +11,7 @@ import {
   definePlugin,
   fetchText,
   findCitationText,
-  zonedToUtc,
+  startAt,
   type AgendaItem,
   type Artifact,
   type MeetingListing,
@@ -31,7 +31,7 @@ import {
   type BoardBookConfig,
   type Ctx,
 } from "./config.ts";
-import { parseBodies, parseListing } from "./listing.ts";
+import { parseBodies, parseListing, type ListingRow } from "./listing.ts";
 import { findMinutes } from "./minutes.ts";
 import { parseAgenda, parseExtras } from "./pages.ts";
 import { formatRef, parseRef } from "./ref.ts";
@@ -43,7 +43,7 @@ interface AgendaResult {
   url: string;
   title: string;
   date: string;
-  start: string;
+  start: { start: string; startTimeUnknown?: true };
   /** The heading's words for the time, when more than a clock time. */
   timeNote?: string;
   closed: boolean;
@@ -129,7 +129,7 @@ async function readAgenda(ctx: Ctx, id: string): Promise<AgendaResult> {
     url: agendaUrl,
     title: page.title,
     date: page.date,
-    start: zonedToUtc(`${page.date}T${page.time}`, config.timeZone),
+    start: startAt(page.date, page.time, config.timeZone),
     ...(page.timeNote === undefined ? {} : { timeNote: page.timeNote }),
     closed,
     ...(closedAuthority === undefined ? {} : { closedAuthority }),
@@ -186,10 +186,27 @@ function statusOf(
   return proof.some((p) => p !== undefined) ? "held" : "scheduled";
 }
 
+/**
+ * The listing of one row.
+ *
+ * @param row The row.
+ * @param config Settings.
+ * @returns The listing.
+ */
+function listingOf(row: ListingRow, config: BoardBookConfig): MeetingListing {
+  return {
+    ref: formatRef(row),
+    title: row.title,
+    ...startAt(row.date, row.time, config.timeZone),
+    bodies: bodiesFor(config, row.unit),
+    ...(row.cancelled ? { status: "cancelled" } : {}),
+  };
+}
+
 /** The BoardBook plugin. */
 export default definePlugin<BoardBookConfig>({
   id: PLUGIN_ID,
-  version: "3.2.0",
+  version: "4.0.0",
   configSchema,
   tenant: tenantOf,
 
@@ -205,18 +222,7 @@ export default definePlugin<BoardBookConfig>({
     }
     const meetings = rows
       .filter((row) => row.date >= range.from && row.date <= range.to)
-      .map((row) => {
-        const listing: MeetingListing = {
-          ref: formatRef(row),
-          title: row.title,
-          start: zonedToUtc(`${row.date}T${row.time}`, config.timeZone),
-          bodies: bodiesFor(config, row.unit),
-        };
-        if (row.cancelled) {
-          listing.status = "cancelled";
-        }
-        return listing;
-      });
+      .map((row) => listingOf(row, config));
     ctx.log.info("listed meetings", {
       count: meetings.length,
       total: rows.length,
@@ -263,7 +269,7 @@ export default definePlugin<BoardBookConfig>({
         bodies: bodiesFor(config, unit),
         title: agenda.title,
         status: statusOf(cancelled, [minutes.artifact]),
-        start: agenda.start,
+        ...agenda.start,
         timeZone: config.timeZone,
         closed: agenda.closed,
         ...(agenda.closedAuthority === undefined

@@ -2,7 +2,7 @@
  * The plugin's settings, and the URLs and identifiers derived from them.
  */
 import {
-  httpUrl,
+  originUrl,
   recordScheme,
   timeZone,
   z,
@@ -18,11 +18,9 @@ export const portalHost = /^[a-z0-9-]+\.primegov\.com$/u;
 
 export const configSchema = z.strictObject({
   /** The portal's origin, e.g. `https://gresham.primegov.com`. */
-  baseUrl: httpUrl.refine((u) => !u.endsWith("/"), {
-    message: "no trailing slash",
-  }),
+  baseUrl: originUrl,
   /** Zone the portal's local times are in. */
-  timeZone: timeZone.default("America/Los_Angeles"),
+  timeZone,
 });
 
 /** Parsed settings. */

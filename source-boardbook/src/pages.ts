@@ -4,10 +4,10 @@
  * redesign fails loudly instead of importing nothing.
  */
 // cspell:ignore agendaitemid documentid
-import { z } from "@pma/source-sdk";
+import { tidyText, z } from "@pma/source-sdk";
 import { parse, type HTMLElement } from "node-html-parser";
 
-import { parseHeading, tidy, type MeetingHeading } from "./text.ts";
+import { parseHeading, type MeetingHeading } from "./text.ts";
 
 /** A file linked from an agenda item or the Extras page. */
 export interface BoardBookFile {
@@ -40,7 +40,7 @@ const fileSchema = z.object({
 
 const agendaPage = z.object({
   date: z.iso.date(),
-  time: z.string(),
+  time: z.string().optional(),
   timeNote: z.string().min(1).optional(),
   title: z.string().min(1),
   hasPacket: z.boolean(),
@@ -64,7 +64,7 @@ const agendaPage = z.object({
 function filesIn(el: HTMLElement): BoardBookFile[] {
   return el.querySelectorAll("a[data-documentid]").map((a) => ({
     id: a.attributes["data-documentid"] ?? "",
-    name: tidy(a.querySelector(".fileNameValue")?.text ?? a.text),
+    name: tidyText(a.querySelector(".fileNameValue")?.text ?? a.text),
   }));
 }
 
@@ -108,11 +108,11 @@ export function parseAgenda(html: string, meetingId: string): AgendaPage {
       )?.[1];
       const descriptionEl = tr.querySelector("div.Description");
       descriptionEl?.querySelector("strong")?.remove();
-      const description = tidy(descriptionEl?.text ?? "");
+      const description = tidyText(descriptionEl?.text ?? "");
       return {
         id: tr.attributes["data-agendaitemid"] ?? "",
         parentId: parent === undefined || parent === "0" ? null : parent,
-        text: tidy(tr.querySelector(".form-check")?.text ?? ""),
+        text: tidyText(tr.querySelector(".form-check")?.text ?? ""),
         description: description === "" ? null : description,
         files: filesIn(tr),
       };
@@ -123,7 +123,7 @@ export function parseAgenda(html: string, meetingId: string): AgendaPage {
   }
   const hasPacket = linksTo(root, "/Public/DownloadAgenda/", meetingId);
   return agendaPage.parse({
-    ...parseHeading(tidy(heading.text)),
+    ...parseHeading(tidyText(heading.text)),
     items,
     hasPacket,
   });
@@ -172,7 +172,7 @@ export function parseCustomMinutes(html: string): string {
  */
 export function hasGeneratedMinutes(html: string, meetingId: string): boolean {
   const root = parse(html);
-  const title = tidy(root.querySelector("title")?.text ?? "");
+  const title = tidyText(root.querySelector("title")?.text ?? "");
   if (!title.startsWith("Public Meeting Minutes")) {
     throw new Error(`not a minutes page: "${title}"`);
   }

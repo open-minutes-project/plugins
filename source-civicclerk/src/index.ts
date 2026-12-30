@@ -5,8 +5,10 @@
  * recording link. Refs are event IDs. See README.md.
  */
 import {
+  addDays,
   definePlugin,
   fetchJson,
+  localDate,
   type BodyListing,
   type DateRange,
   type PluginContext,
@@ -27,33 +29,6 @@ export { PLUGIN_ID } from "./config.ts";
 export type { CivicClerkConfig } from "./config.ts";
 
 const portalHost = /^([a-z0-9]+)\.(?:portal|api)\.civicclerk\.com$/iu;
-
-/**
- * The day after a `YYYY-MM-DD` date.
- *
- * @param date A date.
- * @returns The next date.
- */
-function nextDay(date: string): string {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + 1);
-  return d.toISOString().slice(0, 10);
-}
-
-/**
- * Today's date in the source's zone.
- *
- * @param ctx Plugin context.
- * @returns `YYYY-MM-DD`.
- */
-function today(ctx: PluginContext<CivicClerkConfig>): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: ctx.config.timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(ctx.now());
-}
 
 /**
  * The account's event categories, one per body.
@@ -81,16 +56,16 @@ async function listBodies(
 /** The CivicClerk plugin. */
 export default definePlugin<CivicClerkConfig>({
   id: PLUGIN_ID,
-  version: "1.0.0",
+  version: "2.0.0",
   configSchema,
   tenant: tenantOf,
 
   async listMeetings(ctx, range: DateRange) {
     // Times are local, so local dates compare directly.
-    const filter = `startDateTime ge ${range.from} and startDateTime lt ${nextDay(range.to)}`;
+    const filter = `startDateTime ge ${range.from} and startDateTime lt ${addDays(range.to, 1)}`;
     const { events, raw } = await queryEvents(ctx, filter);
     const { categories } = ctx.config;
-    const now = today(ctx);
+    const now = localDate(ctx.now().toISOString(), ctx.config.timeZone);
     const meetings = events
       .filter((e) => categories?.includes(e.eventCategoryId) ?? true)
       .filter((e) => {

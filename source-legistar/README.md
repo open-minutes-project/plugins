@@ -9,11 +9,11 @@ which needs no key for most clients.
 
 ## Settings
 
-| Setting    | Default                          | What                                       |
-| ---------- | -------------------------------- | ------------------------------------------ |
-| `client`   | (required)                       | The subdomain of `{client}.legistar.com`   |
-| `apiBase`  | `https://webapi.legistar.com/v1` | The Web API, without a trailing slash      |
-| `timeZone` | `America/Los_Angeles`            | Zone of the client's local dates and times |
+| Setting    | Default                          | What                                                             |
+| ---------- | -------------------------------- | ---------------------------------------------------------------- |
+| `client`   | (required)                       | The subdomain of `{client}.legistar.com`                         |
+| `apiBase`  | `https://webapi.legistar.com/v1` | The Web API, without a trailing slash                            |
+| `timeZone` | (required)                       | Zone of the client's dates and times, e.g. `America/Los_Angeles` |
 
 `detect` reads the client from a `{client}.legistar.com` page or a Web API URL.
 `listBodies` lists the client's active bodies from `GET /bodies`.
@@ -36,8 +36,8 @@ From those it returns:
   mapped by name before anyone has looked up the IDs. The host uses whichever
   the source maps.
 - **Times.** `EventDate` is the local date at midnight and `EventTime` the local
-  time as written (`2:00 PM`). An event with no readable time starts at local
-  midnight.
+  time as written (`2:00 PM`). An event with no readable time gets
+  `startTimeUnknown`.
 - **Status.** Legistar has no cancelled flag, so a meeting is `cancelled` when
   its comment, location or agenda status says "cancelled". It's `held` once it
   has minutes or a recording, otherwise `scheduled`. "Rescheduled" isn't read,
@@ -45,10 +45,12 @@ From those it returns:
 - **Agenda items** from event items with a title, in agenda order, with items
   only on the minutes last. Each has its `EventItemId` as an identifier, its
   agenda number as `order`, its agenda note as `description`, and its matter
-  (`legistar:{client}:matter` → `MatterId`) when it has one. Extras keep the
-  matter's file number, type and status, the action, the result (`Pass`/`Fail`),
-  the tally, the mover and seconder, and whether it was on the consent agenda.
-  An item titled "Executive Session …" is `closed`, with the statutes its title
+  (`legistar:{client}:matter` → `MatterId`) when it has one. The matter gets no
+  title, so the host uses the item's: clients use `EventItemMatterName` as they
+  like, and Metro puts a staff member's name there. Extras keep the matter's
+  file number, type and status, the action, the result (`Pass`/`Fail`), the
+  tally, the mover and seconder, and whether it was on the consent agenda. An
+  item titled "Executive Session …" is `closed`, with the statutes its title
   cites as `closedAuthority`.
 - **Artifacts:** the agenda (`EventAgendaFile`), the minutes
   (`EventMinutesFile`, `approved` when `EventMinutesStatusName` is `Final`,
@@ -68,7 +70,11 @@ From those it returns:
 
 ## Fixtures
 
-`fixtures/december-2026` is synthetic: responses in the Web API's shape for a
-made-up client, because the API couldn't be reached from where the plugin was
-written. Replace it with saved responses from a real client (the host keeps
-every run's raw payloads) once there are some.
+- `oregon-metro-november-2026`: real responses for Oregon Metro, taken from the
+  raw payloads the app keeps of its imports, since the API refuses most
+  networks. A held council meeting with a resolution, its vote and attachments,
+  and a cancelled work session. The list is cut to three events, and the minutes
+  notes, which the plugin doesn't read, are left out.
+- `december-2026`: synthetic responses for a made-up client, for what the real
+  ones don't show: a recording, a consent item, a matter on the agenda twice and
+  an executive session.

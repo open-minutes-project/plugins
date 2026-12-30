@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import type { Agenda } from "./agenda.ts";
 import { startOf } from "./meeting.ts";
-import { parseDate, parseTime, scheduledTime, sectionTime } from "./text.ts";
+import { parseDate, scheduledTime, sectionTime } from "./text.ts";
 import { parseDuration, type Clip } from "./view.ts";
 
 describe("dates and times", () => {
@@ -14,17 +14,6 @@ describe("dates and times", () => {
     ["Meeting of July 18, 2019", undefined],
   ])("parseDate %s → %s", (text, date) => {
     expect(parseDate(text)).toBe(date);
-  });
-
-  test.each([
-    ["09:39 a.m.", "09:39"],
-    ["12:05 PM", "12:05"],
-    ["12 a.m.", "00:00"],
-    ["1:30 p.m.", "13:30"],
-    ["13:30 p.m.", undefined],
-    ["Starts at 9:30 a.m.", undefined],
-  ])("parseTime %s → %s", (text, time) => {
-    expect(parseTime(text)).toBe(time);
   });
 
   test.each([

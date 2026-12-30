@@ -48,8 +48,10 @@ works and how to test it against saved fixtures.
 | `pnpm fix`       | Auto-fix lint and formatting          |
 | `pnpm typecheck` | TypeScript in every package           |
 | `pnpm test`      | Unit and fixture tests (Vitest)       |
+| `pnpm record`    | Save a fixture from a live site       |
 
-CI runs `pnpm check`, `pnpm typecheck` and `pnpm test` on every push.
+CI runs `pnpm check`, `pnpm typecheck` and `pnpm test` on every pull request and
+on `main`.
 
 ## How the app uses this repo
 

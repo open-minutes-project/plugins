@@ -116,6 +116,12 @@ export async function queryEvents(
     }
     url = next;
   }
+  if (url !== undefined) {
+    ctx.log.warn("stopped before the last page of events", {
+      pages: maxPages,
+      events: events.length,
+    });
+  }
   return { events, raw };
 }
 

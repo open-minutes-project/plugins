@@ -7,7 +7,7 @@
  */
 import {
   z,
-  zonedToUtc,
+  startAt,
   type DateRange,
   type GetMeetingResult,
   type ListMeetingsResult,
@@ -42,22 +42,21 @@ export const LIBRARY_REF = "library:";
 
 /**
  * UTC start of a library meeting. File names carry only a date, so the time
- * comes from the folder's settings, or is midnight when none is set.
+ * comes from the folder's settings, and is unknown when none is set.
  *
  * @param ctx Plugin context.
  * @param folder The folder's settings.
  * @param date Local date.
  * @param session The session.
- * @returns The UTC instant.
+ * @returns The start, marked when its time is unknown.
  */
 function libraryStart(
   ctx: PluginContext<DiligentConfig>,
   folder: LibraryFolderConfig,
   date: string,
   session: LibrarySession,
-): string {
-  const time = startTime(folder, session) ?? "00:00";
-  return zonedToUtc(`${date}T${time}`, ctx.config.timeZone);
+): { start: string; startTimeUnknown?: true } {
+  return startAt(date, startTime(folder, session), ctx.config.timeZone);
 }
 
 /**
@@ -97,7 +96,7 @@ export async function listLibraryMeetings(
         meetings.push({
           ref: `${LIBRARY_REF}${guid}:${key}`,
           title: meetingTitle(folder, files, s),
-          start: libraryStart(ctx, folder, date, s),
+          ...libraryStart(ctx, folder, date, s),
         });
       }
     }
@@ -227,7 +226,7 @@ export async function getLibraryMeeting(
       status: files.some((f) => f.parsed.kind === "minutes")
         ? "held"
         : "scheduled",
-      start: libraryStart(ctx, folder, date, session),
+      ...libraryStart(ctx, folder, date, session),
       timeZone,
       closed: false,
       sourceUrl: documentUrl(baseUrl, source.entry.guid),

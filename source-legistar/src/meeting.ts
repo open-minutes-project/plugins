@@ -4,7 +4,9 @@
  */
 import {
   findCitationText,
-  zonedToUtc,
+  readClockTime,
+  startAt,
+  tidyText,
   type AgendaItem,
   type Artifact,
   type MeetingStatus,
@@ -18,35 +20,18 @@ import type {
 import { scheme, type LegistarConfig } from "./config.ts";
 
 /**
- * Reads Legistar's `EventTime` as a 24-hour time.
- *
- * @param time e.g. `2:00 PM`, `9:30 a.m.`, or null.
- * @returns e.g. `14:00`, or undefined when there's no readable time.
- */
-export function parseTime(time: string | null | undefined): string | undefined {
-  const m = /^\s*(\d{1,2}):(\d{2})\s*([ap])\.?\s*m\.?\s*$/iu.exec(time ?? "");
-  if (m === null) {
-    return undefined;
-  }
-  const [, h, min, half] = m;
-  const hour = (Number(h) % 12) + (half!.toLowerCase() === "p" ? 12 : 0);
-  return `${String(hour).padStart(2, "0")}:${min}`;
-}
-
-/**
- * The event's start as a UTC instant. An event with no readable time starts
- * at local midnight; the date is what matters for listing.
+ * When an event starts. `EventTime` is as written, e.g. `2:00 PM`; without a
+ * readable one the start is marked as unknown.
  *
  * @param event The event.
  * @param timeZone The client's zone.
- * @returns ISO 8601 UTC instant.
+ * @returns The start, to spread into a meeting or listing.
  */
-export function startOf(event: LegistarEvent, timeZone: string): string {
-  const date = event.EventDate.slice(0, 10);
-  return zonedToUtc(
-    `${date}T${parseTime(event.EventTime) ?? "00:00"}`,
-    timeZone,
-  );
+export function startOf(
+  event: LegistarEvent,
+  timeZone: string,
+): ReturnType<typeof startAt> {
+  return startAt(dateOf(event), readClockTime(event.EventTime ?? ""), timeZone);
 }
 
 /**
@@ -194,7 +179,7 @@ export function toAgendaItem(
   config: LegistarConfig,
   item: LegistarEventItem,
 ): AgendaItem | undefined {
-  const title = item.EventItemTitle?.replaceAll(/\s+/gu, " ").trim();
+  const title = tidyText(item.EventItemTitle ?? "");
   if (!title) {
     return undefined;
   }
@@ -204,7 +189,6 @@ export function toAgendaItem(
   const authority = closed ? findCitationText(title) : undefined;
   const extras = itemExtras(item);
   const matterId = item.EventItemMatterId;
-  const matterName = item.EventItemMatterName?.trim();
   return {
     key: String(item.EventItemId),
     identifiers: [
@@ -218,11 +202,12 @@ export function toAgendaItem(
     ...(matterId === null || matterId === undefined
       ? {}
       : {
+          // No title: `EventItemMatterName` is whatever the client makes of it,
+          // and Metro puts the staff member's name there.
           matter: {
             identifiers: [
               { scheme: scheme(config, "matter"), value: String(matterId) },
             ],
-            ...(matterName ? { title: matterName } : {}),
           },
         }),
     ...(Object.keys(extras).length === 0 ? {} : { extras }),

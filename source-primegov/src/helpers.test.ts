@@ -7,7 +7,10 @@ import plugin from "./index.ts";
 import { isCancelled } from "./meeting.ts";
 import { formatRef, parseRef } from "./ref.ts";
 
-const config = configSchema.parse({ baseUrl: "https://gresham.primegov.com" });
+const config = configSchema.parse({
+  baseUrl: "https://gresham.primegov.com",
+  timeZone: "America/Los_Angeles",
+});
 
 describe("typeOf", () => {
   test.each([

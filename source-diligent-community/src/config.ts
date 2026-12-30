@@ -3,7 +3,7 @@
  * import paths.
  */
 import {
-  httpUrl,
+  originUrl,
   recordScheme,
   timeZone,
   z,
@@ -54,11 +54,9 @@ const libraryFolder = z.strictObject({
 /** Per-source settings an admin enters. */
 export const configSchema = z.strictObject({
   /** The portal's origin, e.g. `https://happyvalleyor.community.highbond.com`. */
-  baseUrl: httpUrl.refine((u) => !u.endsWith("/"), {
-    message: "no trailing slash",
-  }),
+  baseUrl: originUrl,
   /** Zone of the portal's local times. */
-  timeZone: timeZone.default("America/Los_Angeles"),
+  timeZone,
   /**
    * Portal meetings: the meeting type IDs (one per body) to list. Leave out
    * to list every type; the source's body mappings then decide which

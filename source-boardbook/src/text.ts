@@ -1,54 +1,21 @@
 /**
- * Text helpers shared by the page parsers.
+ * Reads the headings both of the page parsers meet.
  */
 
-const months = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-/**
- * Collapses whitespace (including non-breaking spaces) and trims.
- *
- * @param text Text from the page.
- * @returns The tidied text.
- */
-export function tidy(text: string): string {
-  return text.replaceAll(/[\s ​]+/gu, " ").trim();
-}
+import { clockTime, writtenDate } from "@pma/source-sdk";
 
 /** A meeting heading split into its parts. */
 export interface MeetingHeading {
   /** Local date, `YYYY-MM-DD`. */
   date: string;
-  /** Local time, `HH:MM` (24-hour); `00:00` when the heading gives none. */
-  time: string;
+  /** Local time, `HH:MM` (24-hour), when the heading gives one. */
+  time?: string | undefined;
   /**
    * The heading's words for the time when they're more than a clock time,
    * e.g. "Directly After Executive Session".
    */
   timeNote?: string | undefined;
   title: string;
-}
-
-/**
- * Zero-pads a number to two digits.
- *
- * @param n The number.
- * @returns E.g. `"07"`.
- */
-function pad(n: number | string): string {
-  return String(n).padStart(2, "0");
 }
 
 // The date, then the time as the district wrote it (usually "at 6:00 PM",
@@ -66,38 +33,35 @@ const clockPattern =
  * @param when The words, e.g. "at 6:00 PM" or "5:30 pm OR directly following".
  * @returns `HH:MM` (24-hour), or undefined when there's none.
  */
-function clockTime(when: string): string | undefined {
+function timeIn(when: string): string | undefined {
   const groups = clockPattern.exec(when)?.groups;
-  if (groups === undefined) {
-    return undefined;
-  }
-  let hour = Number(groups.hour) % 12;
-  if (groups.meridiem?.toLowerCase() === "p") {
-    hour += 12;
-  }
-  return `${pad(hour)}:${groups.minute ?? ""}`;
+  return groups === undefined
+    ? undefined
+    : clockTime(groups.hour ?? "", groups.minute, groups.meridiem ?? "");
 }
 
 /**
  * Splits BoardBook's meeting heading, e.g. "November 19, 2026 at 6:00 PM -
  * North Clackamas School Board". Headings whose time is free text keep those
- * words in `timeNote`; with no clock time at all the time is `00:00`.
+ * words in `timeNote`; with no clock time at all there's no `time`.
  *
  * @param text The heading text, already tidied.
  * @returns Its date, time and title.
  */
 export function parseHeading(text: string): MeetingHeading {
   const groups = headingPattern.exec(text)?.groups;
-  const month = months.indexOf(groups?.month ?? "") + 1;
-  if (groups === undefined || month === 0) {
+  const date =
+    groups &&
+    writtenDate(groups.month ?? "", groups.day ?? "", groups.year ?? "");
+  if (groups === undefined || date === undefined) {
     throw new Error(`unrecognized meeting heading "${text}"`);
   }
   const when = (groups.when ?? "").replace(/^at /iu, "");
-  const time = clockTime(when);
+  const time = timeIn(when);
   const plain = time !== undefined && clockPattern.exec(when)?.[0] === when;
   return {
-    date: `${groups.year}-${pad(month)}-${pad(groups.day ?? "")}`,
-    time: time ?? "00:00",
+    date,
+    ...(time === undefined ? {} : { time }),
     ...(when === "" || plain ? {} : { timeNote: when }),
     title: groups.title ?? "",
   };

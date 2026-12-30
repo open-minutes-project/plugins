@@ -1,15 +1,18 @@
 {
   "description": "Vancouver, WA: no recordings in CivicClerk, minutes, written testimony as an attachment, and an empty placeholder event beside the real one (skipped). Responses keep only the fields the plugin reads, copied from the live API on 2026-12-19.",
   "config": {
-    "tenant": "vancouverwa"
+    "tenant": "vancouverwa",
+    "timeZone": "America/Los_Angeles"
   },
   "invalidConfigs": [
     {},
     {
-      "tenant": "Oregon City"
+      "tenant": "Oregon City",
+      "timeZone": "America/Los_Angeles"
     },
     {
-      "tenant": "https://vancouverwa.portal.civicclerk.com"
+      "tenant": "https://vancouverwa.portal.civicclerk.com",
+      "timeZone": "America/Los_Angeles"
     },
     {
       "tenant": "vancouverwa",
@@ -17,7 +20,11 @@
     },
     {
       "tenant": "vancouverwa",
-      "categories": []
+      "categories": [],
+      "timeZone": "America/Los_Angeles"
+    },
+    {
+      "tenant": "vancouverwa"
     }
   ],
   "now": "2026-12-19T06:00:00Z",

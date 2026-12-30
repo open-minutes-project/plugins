@@ -1,7 +1,8 @@
 {
   "description": "Multnomah County Board of Commissioners, December 2026: the first two meetings on PrimeGov, each with minutes and a packet, read from the HTML packet. The HTML pages are cut to their agenda-item cells.",
   "config": {
-    "baseUrl": "https://multco.primegov.com"
+    "baseUrl": "https://multco.primegov.com",
+    "timeZone": "America/Los_Angeles"
   },
   "now": "2026-12-19T06:30:00Z",
   "range": {

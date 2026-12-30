@@ -1,3 +1,4 @@
+import { createMemoryLogger, type LogLine } from "@pma/source-sdk/testing";
 import { describe, expect, test } from "vitest";
 
 import plugin from "./index.ts";
@@ -84,5 +85,22 @@ describe("getMeeting", () => {
     await expect(plugin.getMeeting(ctx, "id eq 1")).rejects.toThrow(
       "not a CivicClerk event ref",
     );
+  });
+});
+
+test("listMeetings warns when it stops before the last page", async () => {
+  const base = "https://oregoncityor.api.civicclerk.com/v1";
+  const page = { value: [], "@odata.nextLink": `${base}/Events?page=again` };
+  const logs: LogLine[] = [];
+  const ctx = {
+    ...contextServing("", {}),
+    fetch: () => Promise.resolve(Response.json(page)),
+    log: createMemoryLogger(logs),
+  };
+  await plugin.listMeetings(ctx, { from: "2026-12-01", to: "2026-12-31" });
+  expect(logs[0]).toEqual({
+    level: "warn",
+    message: "stopped before the last page of events",
+    fields: { pages: 50, events: 0 },
   });
 });

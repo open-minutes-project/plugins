@@ -2,10 +2,9 @@
  * Small helpers over htmlparser2's DOM, for the HTML that Diligent Community
  * generates from Word documents (via Aspose).
  */
+import { tidyText } from "@pma/source-sdk";
 import { isTag, type ChildNode, type Element } from "domhandler";
 import { DomUtils } from "htmlparser2";
-
-const invisible = new RegExp("[\\u200B-\\u200D\\uFEFF]", "gu");
 
 /**
  * Text of a node with runs of whitespace (including non-breaking spaces)
@@ -15,10 +14,7 @@ const invisible = new RegExp("[\\u200B-\\u200D\\uFEFF]", "gu");
  * @returns Trimmed text.
  */
 export function text(node: ChildNode | ChildNode[]): string {
-  return DomUtils.textContent(node)
-    .replaceAll(invisible, "")
-    .replaceAll(/\s+/gu, " ")
-    .trim();
+  return tidyText(DomUtils.textContent(node));
 }
 
 /**

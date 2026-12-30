@@ -5,7 +5,7 @@
  * the items PrimeGov itself tracks (`td.agenda-item` with a `data-itemid`) are
  * read, with their attachments.
  */
-import { z } from "@pma/source-sdk";
+import { tidyText, z } from "@pma/source-sdk";
 import { parse, type HTMLElement } from "node-html-parser";
 
 const fileSchema = z.object({
@@ -28,16 +28,6 @@ export type ItemFile = z.infer<typeof fileSchema>;
 export type ItemEntry = z.infer<typeof entrySchema>;
 
 /**
- * Collapses whitespace (including non-breaking spaces) and trims.
- *
- * @param text Text from the page.
- * @returns The tidied text.
- */
-export function tidy(text: string): string {
-  return text.replaceAll(/[\s\u00A0\u200B]+/gu, " ").trim();
-}
-
-/**
  * The attachments listed under an item.
  *
  * @param cell The item's cell.
@@ -47,7 +37,7 @@ function filesOf(cell: HTMLElement): ItemFile[] {
   return cell
     .querySelectorAll(".item_contents a[href]")
     .map((a) => ({
-      title: tidy(a.text) || tidy(a.getAttribute("title") ?? ""),
+      title: tidyText(a.text) || tidyText(a.getAttribute("title") ?? ""),
       path: a.getAttribute("href") ?? "",
     }))
     .filter((f) => f.path.includes("historyattachment") && f.title !== "");
@@ -64,7 +54,7 @@ function readItem(cell: HTMLElement): ItemEntry {
   const lines = cell.childNodes
     .filter((n): n is HTMLElement => n instanceof Object && "tagName" in n)
     .filter((el) => el.tagName === "P")
-    .map((p) => tidy(p.text))
+    .map((p) => tidyText(p.text))
     .filter((t) => t !== "");
   const [title = "", ...rest] = lines;
   return {

@@ -2,11 +2,11 @@
  * Parser for BoardBook's organization page, `/Public/Organization/{org}`:
  * every meeting the organization has published, newest first.
  */
-import { z, type BodyListing } from "@pma/source-sdk";
+import { tidyText, z, type BodyListing } from "@pma/source-sdk";
 import { parse, type HTMLElement } from "node-html-parser";
 
 import { bodiesFor, type BoardBookConfig } from "./config.ts";
-import { parseHeading, tidy, type MeetingHeading } from "./text.ts";
+import { parseHeading, type MeetingHeading } from "./text.ts";
 
 /** One row of the organization's meeting listing. */
 export interface ListingRow extends MeetingHeading {
@@ -22,7 +22,10 @@ export interface ListingRow extends MeetingHeading {
 const listingRow = z.object({
   id: z.string().regex(/^\d+$/u),
   date: z.iso.date(),
-  time: z.string().regex(/^\d{2}:\d{2}$/u),
+  time: z
+    .string()
+    .regex(/^\d{2}:\d{2}$/u)
+    .optional(),
   timeNote: z.string().min(1).optional(),
   title: z.string().min(1),
   cancelled: z.boolean(),
@@ -80,7 +83,7 @@ export function parseListing(html: string): {
     for (const flag of headingCell.querySelectorAll(".meeting-is-cancelled")) {
       flag.remove();
     }
-    const typeText = tidy(cells[0]?.querySelectorAll("div")[1]?.text ?? "");
+    const typeText = tidyText(cells[0]?.querySelectorAll("div")[1]?.text ?? "");
     const meetingType = typeText.replace(/^Meeting Type:\s*/u, "");
     const classes = (tr.getAttribute("class") ?? "").split(/\s+/u);
     const unit = classes.includes("row-for-board")
@@ -89,12 +92,12 @@ export function parseListing(html: string): {
           .map((c) => /^row-for-unit-(\d+)$/u.exec(c)?.[1])
           .find((u) => u !== undefined) ?? null);
     const links = (cells[2]?.querySelectorAll("a") ?? []).map((a) =>
-      tidy(a.text),
+      tidyText(a.text),
     );
     rows.push(
       listingRow.parse({
         id,
-        ...parseHeading(tidy(headingCell.text)),
+        ...parseHeading(tidyText(headingCell.text)),
         cancelled,
         unit,
         meetingType: meetingType === "" ? null : meetingType,
@@ -118,11 +121,11 @@ export function parseBodies(
   config: BoardBookConfig,
 ): BodyListing[] {
   const root = parse(html);
-  const heading = tidy(root.querySelector("h1")?.text ?? "");
+  const heading = tidyText(root.querySelector("h1")?.text ?? "");
   const board = heading.replace(/\s+Public View$/u, "") || "Board";
   const units = root
     .querySelectorAll("#displayMeetingForUnit option")
-    .map((o) => ({ id: o.getAttribute("value") ?? "", name: tidy(o.text) }))
+    .map((o) => ({ id: o.getAttribute("value") ?? "", name: tidyText(o.text) }))
     .filter((u) => /^\d+$/u.test(u.id));
   return [
     { identifier: bodiesFor(config, null)[0]!, name: board },

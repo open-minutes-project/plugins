@@ -9,6 +9,7 @@
  * adds the "Council action", its notes, and the roll call.
  */
 import {
+  tidyText,
   findCitationText,
   type AgendaItem,
   type Artifact,
@@ -16,7 +17,6 @@ import {
 import type { HTMLElement } from "node-html-parser";
 
 import { compact, labelledFields, longText, votes } from "./fields.ts";
-import { squash } from "./html.ts";
 import { identifier } from "./paths.ts";
 
 /** The items of one session and what links from them. */
@@ -46,7 +46,7 @@ function extraLinks(
     ".field--name-field-agenda-item-additional a[href], .field--name-field-agenda-item-note a[href]";
   return el.querySelectorAll(selector).flatMap((a) => {
     const url = new URL(a.getAttribute("href") ?? "", pageUrl);
-    const title = squash(a.text);
+    const title = tidyText(a.text);
     return /^https?:$/u.test(url.protocol) &&
       !url.pathname.includes("testimony-registration") &&
       title !== ""
@@ -78,8 +78,8 @@ function itemDocument(
   if (heading === null || heading === undefined || link === null) {
     return undefined;
   }
-  const title = squash(link?.text ?? "");
-  const type = /\(([^()]+)\)\s*$/u.exec(squash(heading.text))?.[1];
+  const title = tidyText(link?.text ?? "");
+  const type = /\(([^()]+)\)\s*$/u.exec(tidyText(heading.text))?.[1];
   return {
     title,
     url: new URL(link?.getAttribute("href") ?? "", pageUrl).href,
@@ -158,7 +158,7 @@ function parseItem(
   pageUrl: string,
 ): ParsedItem {
   const key = (el.getAttribute("id") ?? "").replace(/^relation-/u, "");
-  const order = squash(el.querySelector("h4")?.text ?? "");
+  const order = tidyText(el.querySelector("h4")?.text ?? "");
   const doc = itemDocument(el, pageUrl);
   const note = longText(el, "field-agenda-item-note");
   const additional = longText(el, "field-agenda-item-additional");
@@ -174,7 +174,7 @@ function parseItem(
     .filter((t) => t !== undefined && t !== title)
     .join("\n");
   const closed = executivePattern.test(`${section ?? ""} ${title}`);
-  const authority = closed ? findCitationText(squash(el.text)) : undefined;
+  const authority = closed ? findCitationText(tidyText(el.text)) : undefined;
   const item: AgendaItem = {
     key,
     ...(order === "" ? {} : { order }),
@@ -219,7 +219,7 @@ export function parseItems(
     }
     const element = el as HTMLElement;
     if (element.rawTagName?.toLowerCase() === "h3") {
-      section = squash(element.text);
+      section = tidyText(element.text);
     } else if (element.classList?.contains("relation--type-agenda-item")) {
       const parsed = parseItem(element, section, pageUrl);
       result.agendaItems.push(parsed.item);
@@ -227,7 +227,7 @@ export function parseItems(
       result.acted ||= parsed.acted;
     }
   }
-  if (view && result.agendaItems.length === 0 && squash(view.text) !== "") {
+  if (view && result.agendaItems.length === 0 && tidyText(view.text) !== "") {
     throw new Error(`${pageUrl}: agenda layout changed: no items read`);
   }
   return result;

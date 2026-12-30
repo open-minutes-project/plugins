@@ -4,7 +4,7 @@
 import type { z } from "zod";
 
 import type { DateRange, ExternalIdentifier } from "./primitives.ts";
-import type { GetMeetingResult, ListMeetingsResult } from "./records.ts";
+import type { GetMeetingResult, ListMeetingsResult } from "./results.ts";
 
 /** The `fetch` the host provides: rate-limited, robots-aware, identified. */
 export type PluginFetch = (

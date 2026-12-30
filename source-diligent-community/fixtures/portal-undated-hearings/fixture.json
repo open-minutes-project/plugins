@@ -5,7 +5,8 @@
     "meetingTypes": [
       10,
       16
-    ]
+    ],
+    "timeZone": "America/Los_Angeles"
   },
   "now": "2026-12-28T20:00:00Z",
   "range": {

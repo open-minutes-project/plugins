@@ -80,8 +80,8 @@ or `7_15_2025 City Council - Regular Session Agenda Packet`:
   skipped silently. List files that aren't meeting records (such as
   `2025 Zoom Links.pdf`) under `ignore`.
 - File names carry no time, so each folder sets start times in `times`; a
-  meeting without one starts at local midnight and has
-  `extras.startTime: "unknown"`.
+  meeting without one has an unknown start time (`startTimeUnknown`, and
+  `extras.startTime: "unknown"`).
 
 The library has no agendas or recordings, so these meetings have no agenda items
 and are `held` only when their minutes are present.
@@ -95,12 +95,12 @@ the same body maps the same way from both paths.
 
 ## Settings
 
-| Key            | What                                                              |
-| -------------- | ----------------------------------------------------------------- |
-| `baseUrl`      | The portal's origin, without a trailing slash                     |
-| `timeZone`     | Zone of the portal's local times (default `America/Los_Angeles`)  |
-| `meetingTypes` | Portal meeting type IDs to list; leave out to list every type     |
-| `library`      | Document Library folders to import; leave out to skip the library |
+| Key            | What                                                                     |
+| -------------- | ------------------------------------------------------------------------ |
+| `baseUrl`      | The portal's origin, e.g. `https://happyvalleyor.community.highbond.com` |
+| `timeZone`     | Zone of the portal's local times, e.g. `America/Los_Angeles`             |
+| `meetingTypes` | Portal meeting type IDs to list; leave out to list every type            |
+| `library`      | Document Library folders to import; leave out to skip the library        |
 
 A source that sets only `library` reads only the library. Otherwise portal
 listings carry each meeting's type as its body, so the host skips types the

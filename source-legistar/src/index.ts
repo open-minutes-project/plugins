@@ -6,6 +6,7 @@
  * README.md alongside it.
  */
 import {
+  addDays,
   definePlugin,
   z,
   type AgendaItem,
@@ -51,18 +52,6 @@ export { PLUGIN_ID, type LegistarConfig } from "./config.ts";
 export const PAGE_SIZE = 1000;
 
 /**
- * The day after a `YYYY-MM-DD` date.
- *
- * @param date The date.
- * @returns The next date.
- */
-function nextDay(date: string): string {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + 1);
-  return d.toISOString().slice(0, 10);
-}
-
-/**
  * Lists events with local dates in a range, page by page.
  *
  * @param ctx Context.
@@ -75,7 +64,7 @@ async function listEvents(
   from: string,
   to: string,
 ): Promise<{ events: LegistarEvent[]; raw: RawPayload[] }> {
-  const filter = `EventDate ge datetime'${from}' and EventDate lt datetime'${nextDay(to)}'`;
+  const filter = `EventDate ge datetime'${from}' and EventDate lt datetime'${addDays(to, 1)}'`;
   const events: LegistarEvent[] = [];
   const raw: RawPayload[] = [];
   for (let skip = 0; ; skip += PAGE_SIZE) {
@@ -133,10 +122,28 @@ async function readItems(
   return { items, artifacts, raw };
 }
 
+/**
+ * The listing of one event.
+ *
+ * @param e The event.
+ * @param config Settings.
+ * @returns The listing.
+ */
+function listingOf(e: LegistarEvent, config: LegistarConfig): MeetingListing {
+  const status = listedStatus(e);
+  return {
+    ref: String(e.EventId),
+    title: e.EventBodyName,
+    ...startOf(e, config.timeZone),
+    bodies: bodyIdentifiers(config, e.EventBodyId, e.EventBodyName),
+    ...(status === undefined ? {} : { status }),
+  };
+}
+
 /** The Legistar plugin. */
 export default definePlugin<LegistarConfig>({
   id: PLUGIN_ID,
-  version: "1.0.0",
+  version: "2.0.0",
   configSchema,
   tenant: tenantOf,
 
@@ -145,19 +152,7 @@ export default definePlugin<LegistarConfig>({
     const { events, raw } = await listEvents(ctx, range.from, range.to);
     const meetings = events
       .filter((e) => dateOf(e) >= range.from && dateOf(e) <= range.to)
-      .map((e): MeetingListing => {
-        const listing: MeetingListing = {
-          ref: String(e.EventId),
-          title: e.EventBodyName,
-          start: startOf(e, config.timeZone),
-          bodies: bodyIdentifiers(config, e.EventBodyId, e.EventBodyName),
-        };
-        const status = listedStatus(e);
-        if (status !== undefined) {
-          listing.status = status;
-        }
-        return listing;
-      });
+      .map((e) => listingOf(e, config));
     ctx.log.info("listed meetings", { count: meetings.length });
     return { meetings, raw };
   },
@@ -199,7 +194,7 @@ export default definePlugin<LegistarConfig>({
         bodies: bodyIdentifiers(config, e.EventBodyId, e.EventBodyName),
         title: e.EventBodyName,
         status: statusOf(e),
-        start: startOf(e, config.timeZone),
+        ...startOf(e, config.timeZone),
         timeZone: config.timeZone,
         ...(location ? { location } : {}),
         closed,

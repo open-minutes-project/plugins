@@ -3,10 +3,11 @@
  * "Meeting materials" panel with HTML agenda and minutes sections, or the
  * older Drupal link fields.
  */
+import { tidyText } from "@pma/source-sdk";
 import type { Artifact, ArtifactType } from "@pma/source-sdk";
 import { parse, type HTMLElement, type Node } from "node-html-parser";
 
-import { isElement, ownText, squash } from "./html.ts";
+import { isElement, ownText } from "./html.ts";
 import {
   isDocument,
   parseYouTube,
@@ -39,8 +40,8 @@ export function sections(body: HTMLElement): {
   let current: Node[] = preamble;
   for (const node of body.childNodes) {
     if (isElement(node, "h2")) {
-      const id = node.getAttribute("id") ?? squash(node.text).toLowerCase();
-      const section: Section = { heading: squash(node.text), nodes: [] };
+      const id = node.getAttribute("id") ?? tidyText(node.text).toLowerCase();
+      const section: Section = { heading: tidyText(node.text), nodes: [] };
       byId.set(id, section);
       current = section.nodes;
     } else {
@@ -79,7 +80,7 @@ export function panelColumn(
     .find((col) =>
       col
         .querySelectorAll("strong")
-        .some((s) => squash(s.text).toLowerCase() === label.toLowerCase()),
+        .some((s) => tidyText(s.text).toLowerCase() === label.toLowerCase()),
     );
 }
 
@@ -120,12 +121,12 @@ export function location(body: HTMLElement): string | undefined {
   }
   const inPerson = body
     .querySelectorAll("p")
-    .find((p) => /^attend in person\b/iu.test(squash(p.text)));
+    .find((p) => /^attend in person\b/iu.test(tidyText(p.text)));
   if (inPerson !== undefined) {
     const lines = inPerson.innerHTML
       .split(/<br\s*\/?>/iu)
       .slice(1)
-      .map((line) => squash(parse(line).text).replace(/\s*\bmap$/u, ""))
+      .map((line) => tidyText(parse(line).text).replace(/\s*\bmap$/u, ""))
       .filter((line) => line !== "");
     return lines.length === 0 ? undefined : lines.join(", ");
   }
@@ -182,7 +183,7 @@ export function materialArtifacts(
   const artifacts: Artifact[] = [];
   for (const a of materials?.querySelectorAll("a[href]") ?? []) {
     const href = a.getAttribute("href") ?? "";
-    const label = squash(a.text);
+    const label = tidyText(a.text);
     if (href.startsWith("#")) {
       const id = href.slice(1);
       const artifact = sectionArtifact(pageUrl, id, byId.get(id), label);
@@ -228,7 +229,7 @@ export function fieldArtifacts(
         continue;
       }
       artifacts.push({
-        ...linkArtifact(kind, squash(a.text) || kind, url),
+        ...linkArtifact(kind, tidyText(a.text) || kind, url),
         ...(links.length > 1 ? { sequence: i } : {}),
       });
     }

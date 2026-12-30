@@ -7,7 +7,11 @@ import { clipArtifacts, startOf, statusOf, titleStatus } from "./meeting.ts";
 import { readClip, readView, viewTitle, type Clip } from "./view.ts";
 
 const SITE = "https://multnomah.granicus.com";
-const config = configSchema.parse({ baseUrl: SITE, viewId: 3 });
+const config = configSchema.parse({
+  baseUrl: SITE,
+  viewId: 3,
+  timeZone: "America/Los_Angeles",
+});
 
 const clip: Clip = {
   clipId: "2910",
@@ -184,7 +188,11 @@ describe("startOf", () => {
   });
 
   test("is local midnight, marked unknown, without a usable time", () => {
-    const unknown = { start: "2024-05-02T07:00:00.000Z", source: "unknown" };
+    const unknown = {
+      start: "2024-05-02T07:00:00.000Z",
+      startTimeUnknown: true,
+      source: "unknown",
+    };
     expect(startOf(clip, undefined, zone)).toEqual(unknown);
     expect(startOf(clip, { ...agenda, date: "2024-05-01" }, zone)).toEqual(
       unknown,
