@@ -149,7 +149,7 @@ async function listSessions(
 /** The City of Portland plugin. */
 export default definePlugin<PortlandGovConfig>({
   id: PLUGIN_ID,
-  version: "1.0.0",
+  version: "1.1.0",
   configSchema,
   // One city's own site: its paths are unique, so schemes need no tenant.
   tenant: (config) => new URL(config.baseUrl).host.toLowerCase(),

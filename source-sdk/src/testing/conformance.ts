@@ -17,7 +17,6 @@ import {
   parseConfig,
   parseGetMeetingResult,
   parseListMeetingsResult,
-  ValidationError,
 } from "../validate.ts";
 import {
   createMemoryCache,
@@ -25,6 +24,7 @@ import {
   stableJson,
   type LogLine,
 } from "./memory.ts";
+import { checkRobustness } from "./robustness.ts";
 
 /** One conformance case: settings, a moment in time, and saved responses. */
 export interface Fixture {
@@ -164,9 +164,6 @@ async function runOnce<Config>(
  * @returns A one-line (or, for validation errors, multi-line) message.
  */
 function describe(error: unknown): string {
-  if (error instanceof ValidationError) {
-    return error.message;
-  }
   return error instanceof Error ? error.message : String(error);
 }
 
@@ -218,6 +215,24 @@ function checkRun(fixture: Fixture, run: RunResult): string[] {
 }
 
 /**
+ * Checks that a plugin rejects the settings it should.
+ *
+ * @param plugin The plugin.
+ * @param fixture The case.
+ * @returns One message per bad settings it accepts.
+ */
+function checkInvalidConfigs<Config>(
+  plugin: SourcePlugin<Config>,
+  fixture: Fixture,
+): string[] {
+  return (fixture.invalidConfigs ?? []).flatMap((invalid, i) =>
+    plugin.configSchema.safeParse(invalid).success
+      ? [`configSchema accepted invalidConfigs[${i}]`]
+      : [],
+  );
+}
+
+/**
  * Runs a plugin against one fixture. Checks that:
  *
  * - its `id` and `version` are well formed;
@@ -225,7 +240,9 @@ function checkRun(fixture: Fixture, run: RunResult): string[] {
  * - `listMeetings` and `getMeeting` return valid records with raw payloads it
  *   actually fetched, through `ctx.fetch` only;
  * - listed meetings start inside the requested range;
- * - two runs in fresh contexts give identical output.
+ * - two runs in fresh contexts give identical output;
+ * - each call can be replayed from the raw payloads it returned;
+ * - each call throws or warns when a page it reads turns into an error page.
  *
  * @param plugin The plugin under test.
  * @param fixture Settings, time and saved responses.
@@ -250,11 +267,7 @@ export async function runConformance<Config>(
     failures.push(describe(error));
     return fail();
   }
-  for (const [i, invalid] of (fixture.invalidConfigs ?? []).entries()) {
-    if (plugin.configSchema.safeParse(invalid).success) {
-      failures.push(`configSchema accepted invalidConfigs[${i}]`);
-    }
-  }
+  failures.push(...checkInvalidConfigs(plugin, fixture));
 
   const first = await runOnce(plugin, config, fixture, failures);
   if (first === undefined) {
@@ -269,6 +282,9 @@ export async function runConformance<Config>(
   ) {
     failures.push("output differs between two identical runs");
   }
+
+  const input = { plugin, config, fixture, output: first.output };
+  failures.push(...(await checkRobustness(input, failures)));
 
   const requested = new Set(first.requested);
   return {

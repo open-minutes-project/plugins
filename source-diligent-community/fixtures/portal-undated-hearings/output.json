@@ -8,7 +8,7 @@
             "value": "10"
           }
         ],
-        "ref": "meeting:93",
+        "ref": "meeting:93:2027-01-09",
         "start": "2027-01-09T18:30:00.000Z",
         "title": "Board Special Meeting: Public Hearing"
       },
@@ -19,7 +19,7 @@
             "value": "10"
           }
         ],
-        "ref": "meeting:94",
+        "ref": "meeting:94:2027-01-09",
         "start": "2027-01-10T00:00:00.000Z",
         "title": "Board Special Meeting: Public Hearing"
       }
@@ -33,7 +33,7 @@
     ]
   },
   "meetings": {
-    "meeting:93": {
+    "meeting:93:2027-01-09": {
       "meeting": {
         "agendaItems": [
           {
@@ -146,7 +146,7 @@
           }
         ],
         "location": "Licton Springs K-8 School",
-        "ref": "meeting:93",
+        "ref": "meeting:93:2027-01-09",
         "sourceUrl": "https://seattlepublicschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Id=93",
         "start": "2027-01-09T18:30:00.000Z",
         "status": "scheduled",
@@ -166,7 +166,7 @@
         }
       ]
     },
-    "meeting:94": {
+    "meeting:94:2027-01-09": {
       "meeting": {
         "agendaItems": [
           {
@@ -279,7 +279,7 @@
           }
         ],
         "location": "Queen Anne Elementary School",
-        "ref": "meeting:94",
+        "ref": "meeting:94:2027-01-09",
         "sourceUrl": "https://seattlepublicschools.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Id=94",
         "start": "2027-01-10T00:00:00.000Z",
         "status": "scheduled",

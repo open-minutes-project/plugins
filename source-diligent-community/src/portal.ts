@@ -1,6 +1,7 @@
 /**
  * Portal meetings: the structured meetings the portal's own pages read from
- * `/Services/MeetingsService.svc`. Refs are `meeting:{Id}`.
+ * `/Services/MeetingsService.svc`. Refs are `meeting:{Id}`, with
+ * the date after it when the meeting's name has none.
  */
 import {
   fetchJson,
@@ -93,33 +94,49 @@ function cleanTitle(name: string): string {
 }
 
 /**
- * Cache key for the date of a meeting whose name has none.
+ * The ref of a listed meeting: its ID, plus its date when its name has none,
+ * since `meetingData` doesn't say it.
  *
- * @param id The portal's meeting ID.
- * @returns The key.
+ * @param m The listed meeting.
+ * @returns e.g. `meeting:320` or `meeting:93:2027-01-09`.
  */
-function dateKey(id: number): string {
-  return `meeting-date:${id}`;
+function formatRef(m: z.infer<typeof apiListing>[number]): string {
+  const ref = `${MEETING_REF}${m.Id}`;
+  return dateInName(m.Name) === undefined ? `${ref}:${m.MeetingDate}` : ref;
+}
+
+/**
+ * Reads a ref written by {@link formatRef}.
+ *
+ * @param ref The ref.
+ * @returns The meeting ID, and its date when the ref has one.
+ */
+function parseRef(ref: string): { id: string; date: string | undefined } {
+  const m = /^meeting:(\d+)(?::(\d{4}-\d{2}-\d{2}))?$/u.exec(ref);
+  if (m === null) {
+    throw new Error(`not a portal meeting ref: "${ref}"`);
+  }
+  return { id: m[1] ?? "", date: m[2] };
 }
 
 /**
  * Local start of a meeting from `meetingData`, which has a 12-hour `Time` but
  * no date except the one most names end with. For other names (such as
  * `Board Special Meeting: Public Hearing`) the date is the one the listing
- * gave, which `listPortalMeetings` keeps in the cache.
+ * gave, which the ref carries.
  *
- * @param ctx Plugin context.
  * @param data The parsed `meetingData` response.
+ * @param listed The ref's date, if it has one.
  * @returns Local `YYYY-MM-DDTHH:MM`.
  */
-async function localStart(
-  ctx: PluginContext<DiligentConfig>,
+function localStart(
   data: z.infer<typeof apiMeetingData>,
-): Promise<string> {
-  const date = dateInName(data.Name) ?? (await ctx.cache.get(dateKey(data.Id)));
+  listed: string | undefined,
+): string {
+  const date = dateInName(data.Name) ?? listed;
   if (date === undefined) {
     throw new Error(
-      `meeting ${data.Id}: no date in name "${data.Name}", and it hasn't been listed`,
+      `meeting ${data.Id}: no date in name "${data.Name}" or in its ref`,
     );
   }
   const [, hh = "", mm = "", meridiem = ""] =
@@ -178,14 +195,9 @@ export async function listPortalMeetings(
         m.MeetingDate <= range.to,
     )
     .toSorted((a, b) => a.MeetingDateTime.localeCompare(b.MeetingDateTime));
-  await Promise.all(
-    listed
-      .filter((m) => dateInName(m.Name) === undefined)
-      .map((m) => ctx.cache.put(dateKey(m.Id), m.MeetingDate)),
-  );
   const meetings = listed.map((m) => {
     const listing: MeetingListing = {
-      ref: `${MEETING_REF}${m.Id}`,
+      ref: formatRef(m),
       title: cleanTitle(m.Name),
       start: zonedToUtc(m.MeetingDateTime.replace(" ", "T"), timeZone),
       bodies: [meetingTypeBody(m.MeetingTypeId)],
@@ -204,7 +216,7 @@ export async function listPortalMeetings(
  * Zoom recording linked from the minutes.
  *
  * @param ctx Plugin context.
- * @param ref `meeting:{Id}`.
+ * @param ref `meeting:{Id}`, or `meeting:{Id}:{date}`.
  * @returns The meeting and the raw responses it came from.
  */
 export async function getPortalMeeting(
@@ -212,10 +224,7 @@ export async function getPortalMeeting(
   ref: string,
 ): Promise<GetMeetingResult> {
   const { baseUrl, timeZone } = ctx.config;
-  const id = ref.slice(MEETING_REF.length);
-  if (!/^\d+$/u.test(id)) {
-    throw new Error(`not a portal meeting ref: "${ref}"`);
-  }
+  const { id, date } = parseRef(ref);
   const api = `${baseUrl}/Services/MeetingsService.svc/meetings/${id}`;
   const meetingData = await fetchJson(ctx, `${api}/meetingData`);
   const data = apiMeetingData.parse(meetingData.data);
@@ -239,7 +248,7 @@ export async function getPortalMeeting(
       bodies: [meetingTypeBody(data.TypeId)],
       title: cleanTitle(data.Name),
       status,
-      start: zonedToUtc(await localStart(ctx, data), timeZone),
+      start: zonedToUtc(localStart(data, date), timeZone),
       timeZone,
       ...(location === "" ? {} : { location }),
       closed: closedBy !== undefined,

@@ -119,7 +119,8 @@ export function listingUrl(
  * @param html The page.
  * @param url The page's URL, for errors and relative links.
  * @returns Its rows, the committee filter, and whether there's another page.
- * @throws {Error} When the page has no committee filter: the markup changed.
+ * @throws {Error} When the page has no committee filter, or it's the first
+ *   page and lists nothing: the markup changed.
  */
 export function parseListing(html: string, url: string): ListingPage {
   const root = parse(html);
@@ -149,6 +150,10 @@ export function parseListing(html: string, url: string): ListingPage {
       lastDate: lastDay(title, path.date),
       cancelled: cancelledPattern.test(title),
     });
+  }
+  // Agendas go back years, so a first page always has some.
+  if (rows.length === 0 && !/[?&]page=/u.test(url)) {
+    throw new Error(`${url}: listing layout changed: no agendas found`);
   }
   // The pager's link reads "Next page ›" (its first part visually hidden).
   const hasNext = main

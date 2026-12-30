@@ -80,11 +80,16 @@ function readItem(cell: HTMLElement): ItemEntry {
  *
  * @param html The page.
  * @returns The items, in page order; items without a title are skipped.
+ * @throws {Error} When the page isn't a meeting document.
  */
 export function parseItems(html: string): ItemEntry[] {
   const root = parse(html);
-  const entries = root
-    .querySelectorAll("td.agenda-item[data-itemid]")
+  const cells = root.querySelectorAll("td.agenda-item[data-itemid]");
+  // The portal answers a missing document with an error page and status 200.
+  if (cells.length === 0 && root.querySelector("#MeetingContents") === null) {
+    throw new Error("not a meeting document: no #MeetingContents");
+  }
+  const entries = cells
     .map((cell) => readItem(cell))
     .filter((e) => e.title !== "");
   return z.array(entrySchema).parse(entries);

@@ -46,7 +46,7 @@ function yearsOf(from: string, to: string): number[] {
 /** The PrimeGov plugin. */
 export default definePlugin<PrimeGovConfig>({
   id: PLUGIN_ID,
-  version: "1.1.0",
+  version: "1.2.0",
   configSchema,
   tenant: tenantOf,
 

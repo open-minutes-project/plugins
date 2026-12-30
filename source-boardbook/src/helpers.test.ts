@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 import { splitItemText } from "./agenda.ts";
 import { bodiesFor, configSchema } from "./config.ts";
 import { parseBodies } from "./listing.ts";
-import { parseExtras } from "./pages.ts";
+import { parseAgenda, parseExtras } from "./pages.ts";
 import { formatRef, parseRef } from "./ref.ts";
 import { parseHeading } from "./text.ts";
 
@@ -142,5 +142,23 @@ describe("parseExtras", () => {
   test("rejects a different page type", () => {
     const html = '<input type="hidden" id="docType" value="Agenda" />';
     expect(() => parseExtras(html)).toThrow(/not an Extras page/u);
+  });
+});
+
+const page = (rows: string): string =>
+  `<div id="MeetingHeader">June 18, 2024 at 5:00 PM - Executive Session</div>
+  <table class="agenda-items-section">${rows}</table>`;
+
+describe("parseAgenda", () => {
+  const heading = "<tr><th>Agenda</th></tr>";
+
+  test("an agenda can be empty", () => {
+    const html = page(`${heading}<tr><td></td></tr>`);
+    expect(parseAgenda(html, "1").items).toEqual([]);
+  });
+
+  test("rows that can't be read are refused", () => {
+    const html = page(`${heading}<tr class="new"></tr><tr class="new"></tr>`);
+    expect(() => parseAgenda(html, "1")).toThrow("layout changed");
   });
 });

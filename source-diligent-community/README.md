@@ -28,8 +28,8 @@ The portal's own pages call a JSON API with no key:
   HTML rendering; 10 the minutes PDF before approval.
 
 `meetingData` has no date of its own. Most names end with one, but some don't
-(Seattle's `Board Special Meeting: Public Hearing`), so listing keeps the dates
-of those meetings in the source's cache for `getMeeting`.
+(Seattle's `Board Special Meeting: Public Hearing`), so those meetings' refs
+carry the date the listing gave: `meeting:93:2027-01-09`.
 
 From those it returns:
 

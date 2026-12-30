@@ -89,7 +89,14 @@ async function readItems(
   const items: AgendaItem[] = [];
   const files: Artifact[] = [];
   const seen = new Set<string>();
-  for (const entry of parseItems(text)) {
+  const entries = parseItems(text);
+  // A "NO MEETING" notice has no items, but one that mentions some should.
+  if (entries.length === 0 && text.includes("data-itemid")) {
+    ctx.log.warn("agenda items found, but none could be read", {
+      url: raw.url,
+    });
+  }
+  for (const entry of entries) {
     if (seen.has(entry.id)) {
       continue;
     }

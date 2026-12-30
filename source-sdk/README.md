@@ -181,7 +181,13 @@ for (const fixture of await loadFixtures(dir)) {
   fetched through `ctx.fetch` (the global `fetch` is disabled during the run);
 - `getMeeting` returns the `ref` it was asked for, and listed meetings start
   inside the range in their own time zone;
-- two runs in fresh contexts give identical output.
+- two runs in fresh contexts give identical output;
+- each call gives the same answer when replayed from the raw payloads it
+  returned, with an empty cache;
+- each call throws, or logs a warning, when a page it reads is replaced by an
+  error page with status 200. Look for something every real page has (a wrapper,
+  a heading) and throw without it: the host takes an empty answer at its word,
+  and removes the agenda items it had stored.
 
 The snapshot catches parser changes: review the diff in `output.json`, then
 accept it with `pnpm test -u`. When a site is redesigned, save new fixtures and
