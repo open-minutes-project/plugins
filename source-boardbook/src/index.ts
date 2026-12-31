@@ -1,11 +1,5 @@
 /**
- * BoardBook Premier source plugin. BoardBook (Sparq Data Solutions) hosts
- * agendas and minutes for many school districts at
- * `meetings.boardbook.org/Public/Organization/{org}`. It has no API or feed, so
- * this reads the server-rendered pages. Read README.md alongside it.
- *
- * BoardBook links recordings only to a channel, so recordings come from the
- * host's per-body recording channels, not from here.
+ * BoardBook Premier. See README.md for the pages and recording rules.
  */
 import {
   definePlugin,
@@ -34,6 +28,7 @@ import {
 import { parseBodies, parseListing } from "./listing.ts";
 import { findMinutes } from "./minutes.ts";
 import { parseAgenda, parseExtras } from "./pages.ts";
+import { reusedRecordings } from "./recordings.ts";
 import { formatRef, parseRef } from "./ref.ts";
 
 export { PLUGIN_ID, type BoardBookConfig } from "./config.ts";
@@ -189,7 +184,7 @@ function statusOf(
 /** The BoardBook plugin. */
 export default definePlugin<BoardBookConfig>({
   id: PLUGIN_ID,
-  version: "3.2.0",
+  version: "3.3.0",
   configSchema,
   tenant: tenantOf,
 
@@ -203,11 +198,23 @@ export default definePlugin<BoardBookConfig>({
     if (skipped > 0) {
       ctx.log.warn("listing rows without a meeting ID", { skipped });
     }
+    const reused = reusedRecordings(rows);
+    if (reused.size > 0) {
+      ctx.log.warn("Ignoring BoardBook recordings shared across dates", {
+        meetings: rows
+          .filter((r) => r.recording && reused.has(r.recording.url))
+          .map((r) => r.id),
+      });
+    }
     const meetings = rows
       .filter((row) => row.date >= range.from && row.date <= range.to)
       .map((row) => {
         const listing: MeetingListing = {
-          ref: formatRef(row),
+          ref: formatRef(
+            row.recording && reused.has(row.recording.url)
+              ? { ...row, recording: undefined }
+              : row,
+          ),
           title: row.title,
           start: zonedToUtc(`${row.date}T${row.time}`, config.timeZone),
           bodies: bodiesFor(config, row.unit),
@@ -243,15 +250,23 @@ export default definePlugin<BoardBookConfig>({
 
   async getMeeting(ctx, ref) {
     const { config } = ctx;
-    const { id, unit, cancelled } = parseRef(ref);
+    const { id, unit, cancelled, recording, draft } = parseRef(ref);
     const agenda = await readAgenda(ctx, id);
     const extras = await readExtras(ctx, id);
-    const minutes = await findMinutes(ctx, id);
+    const minutes = await findMinutes(ctx, id, draft);
 
+    const video: Artifact | undefined =
+      recording &&
+      (!recording.stream || minutes.artifact) &&
+      !cancelled &&
+      Date.parse(agenda.start) <= ctx.now().getTime()
+        ? { type: "video", title: "Video recording", url: recording.url }
+        : undefined;
     const [agendaArtifact, ...agendaRest] = agenda.artifacts;
     const artifacts: Artifact[] = [
       agendaArtifact,
       ...(minutes.artifact === undefined ? [] : [minutes.artifact]),
+      ...(video ? [video] : []),
       ...agendaRest,
       ...extras.artifacts,
     ];
@@ -262,7 +277,7 @@ export default definePlugin<BoardBookConfig>({
         identifiers: [{ scheme: scheme(config, "meeting"), value: id }],
         bodies: bodiesFor(config, unit),
         title: agenda.title,
-        status: statusOf(cancelled, [minutes.artifact]),
+        status: statusOf(cancelled, [minutes.artifact, video]),
         start: agenda.start,
         timeZone: config.timeZone,
         closed: agenda.closed,

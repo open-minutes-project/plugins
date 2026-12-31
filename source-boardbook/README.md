@@ -45,9 +45,9 @@ minutes", so the plugin never follows it to the 750 KB listing.
 ## Records
 
 - **Refs** are the meeting ID, plus what only the listing shows: the committee
-  (`544133?unit=4986`) and a cancellation (`…&cancelled`). The meeting's
-  identifier (`boardbook:meeting`) is always the bare ID, so a ref that gains
-  `&cancelled` still finds the same meeting.
+  (`544133?unit=4986`), a cancellation (`…&cancelled`), draft status and a
+  recording URL. The meeting's identifier (`boardbook:meeting`) is always the
+  bare ID, so a ref that gains `&cancelled` still finds the same meeting.
 - **Bodies** (`boardbook:body`) are the organization number for the board and
   `{org}:unit:{n}` for a committee; listings carry them too, so the host skips
   unmapped committees without reading their meetings. NCSD files budget
@@ -63,28 +63,50 @@ minutes", so the plugin never follows it to the 750 KB listing.
     carries a per-request token, so hashing it would always look changed).
   - `packet`: `/Public/DownloadAgenda/…`, one PDF of the agenda and attachments.
   - `minutes`: an uploaded file (`/Documents/DownloadPDF/{file}`) or the PDF
-    BoardBook generates (`/Public/DownloadMinutes/…`). Always
-    `stage: "approved"`: NCSD posts minutes on the meeting only after approving
-    them; drafts appear as attachments on the approving meeting's consent
-    agenda.
+    BoardBook generates (`/Public/DownloadMinutes/…`). Minutes labeled draft,
+    preliminary or unapproved in the meeting listing have `stage: "draft"`.
+    Other posted minutes default to approved. Drafts on a later consent agenda
+    stay attachments.
   - `attachment`: item attachments and Extras, as `/Documents/DownloadPDF/…`,
     which serves Word files converted to PDF too.
-- **Status** is `cancelled` from the listing, `held` once minutes exist, and
-  `scheduled` otherwise. The host's recordings step also marks a meeting `held`
-  when it finds the recording.
+- **Status** is `cancelled` from the listing, `held` once minutes or a recording
+  exist, and `scheduled` otherwise. The host's recordings step also marks a
+  meeting `held` when it finds the recording.
 - **Executive sessions** are their own meetings titled "… Executive Session".
   They're `closed`, with `closedAuthority` read from the agenda ("Convened under
   Oregon Laws ORS 192.660 (2)(f)"), the citing words as written.
 
 ### Recordings
 
-BoardBook links only to the district's channel, not to each video. The host
-matches uploads on a body's recording channel to its meetings (the app's
-`workers/ingest/src/recordings.ts`); NCSD's board has its channel set there.
+The listing can link to a single recording or a shared page. Version 3.3 carries
+a validated video URL in the meeting ref so imports need no extra request. The
+app still matches channel uploads for meetings without a video.
+
+- [Portland](https://meetings.boardbook.org/Public/Organization/915) uses “Video
+  Recording” for both individual videos and shared pages. Normalize YouTube
+  links to one watch URL per video ID, dropping tracking and start times. Skip
+  channels, playlists and placeholders. A same-day broadcast can cover several
+  meetings. Warn and skip links reused across dates, even outside the requested
+  range.
+- [Rio Vista](https://meetings.boardbook.org/Public/Organization/916) uses
+  “Recorded Meeting URL” for MP4 files.
+  [Goliad](https://meetings.boardbook.org/Public/Organization/2600) uses the
+  same label for Drive folders. Only the files count.
+- [Davis](https://meetings.boardbook.org/Public/Organization/914) publishes
+  “Live-streamed via YouTube” in meeting notes. Require a minutes artifact
+  (draft or approved) before linking that broadcast. A stream announcement alone
+  cannot establish that the meeting happened. Explicit recordings do not require
+  minutes.
+
+Cancelled meetings and meetings that have yet to start get no video. The plugin
+does not check playback or download video.
 
 ## Fixtures
 
-Recorded from the live site on 2026-12-12 with
+`portland-2026` contains trimmed public responses for meeting 782197, with one
+agenda item, the stream and recording links, and both minutes redirects.
+
+The North Clackamas fixtures were recorded from the live site on 2026-12-12 with
 [`scripts/record-fixture.ts`](scripts/record-fixture.ts), which runs the plugin
 against the network and saves every response:
 
