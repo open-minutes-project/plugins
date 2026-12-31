@@ -7,6 +7,15 @@ import { z } from "zod";
 export const httpUrl = z.url({ protocol: /^https?$/u });
 
 /**
+ * A site's origin, such as `https://city.example.gov`: no path and no trailing
+ * slash, so a plugin can add paths to it and use its host as the tenant.
+ */
+export const originUrl = httpUrl.refine(
+  (u) => URL.canParse(u) && new URL(u).origin === u,
+  { message: "must be an origin, without a path or trailing slash" },
+);
+
+/**
  * How a source refers to a record: a scheme and a value (ADR 0002). The host
  * stores these and uses them to find the record again on the next import, so
  * the value must stay the same for the same record across runs.

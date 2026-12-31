@@ -82,3 +82,32 @@ describe("responsesFromRaw", () => {
     expect(response.status).toBe(302);
   });
 });
+
+describe("fetchJson", () => {
+  test("names the URL and the page's first words when it isn't JSON", async () => {
+    const replay = createReplayFetch(
+      new Map([
+        [
+          "https://example.gov/api",
+          { mediaType: "text/html", body: "<h1>\n  Down for\n  repairs</h1>" },
+        ],
+      ]),
+    );
+    await expect(fetchJson(replay, "https://example.gov/api")).rejects.toThrow(
+      'GET https://example.gov/api didn\'t return JSON: "<h1> Down for repairs</h1>"',
+    );
+  });
+
+  test("passes request options on", async () => {
+    const seen: unknown[] = [];
+    const ctx = {
+      fetch: (_url: string | URL, init?: RequestInit) => {
+        seen.push(init);
+        return Promise.resolve(Response.json([]));
+      },
+    };
+    const init = { headers: { accept: "application/json" } };
+    await fetchJson(ctx, "https://example.gov/api", init);
+    expect(seen).toEqual([init]);
+  });
+});

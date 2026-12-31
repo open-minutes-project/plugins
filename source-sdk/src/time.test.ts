@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { localDate, zonedToUtc } from "./time.ts";
+import { isLocalMidnight, localDate, startAt, zonedToUtc } from "./time.ts";
 
 const LA = "America/Los_Angeles";
 
@@ -40,4 +40,24 @@ describe("localDate", () => {
     expect(localDate("2026-12-02T03:00:00Z", LA)).toBe("2026-12-01");
     expect(localDate("2026-12-02T03:00:00Z", "UTC")).toBe("2026-12-02");
   });
+});
+
+describe("startAt", () => {
+  test("a known time", () => {
+    expect(startAt("2026-12-03", "10:00", LA)).toEqual({
+      start: "2026-12-03T18:00:00.000Z",
+    });
+  });
+
+  test("an unknown time is local midnight, and says so", () => {
+    expect(startAt("2026-07-07", undefined, LA)).toEqual({
+      start: "2026-07-07T07:00:00.000Z",
+      startTimeUnknown: true,
+    });
+  });
+});
+
+test("isLocalMidnight", () => {
+  expect(isLocalMidnight("2026-12-03T08:00:00Z", LA)).toBe(true);
+  expect(isLocalMidnight("2026-12-03T00:00:00Z", LA)).toBe(false);
 });

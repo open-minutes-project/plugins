@@ -3,7 +3,7 @@
  */
 import type { AgendaItem, Artifact } from "@pma/source-sdk";
 
-import { fileUrl, scheme, type BoardBookConfig } from "./config.ts";
+import { fileUrl, scheme, url, type BoardBookConfig } from "./config.ts";
 import type { AgendaEntry } from "./pages.ts";
 
 /**
@@ -82,4 +82,42 @@ export function toAgendaItem(
     extras: { fileId: file.id },
   }));
   return { ...(item === undefined ? {} : { item }), artifacts };
+}
+
+/**
+ * The agenda itself and its packet.
+ *
+ * @param config Settings.
+ * @param id Meeting ID.
+ * @param agendaText The agenda's text.
+ * @param hasPacket Whether the page offers the packet.
+ * @returns The agenda artifact, then the packet's if there is one.
+ */
+export function agendaDocuments(
+  config: BoardBookConfig,
+  id: string,
+  agendaText: string,
+  hasPacket: boolean,
+): [Artifact, ...Artifact[]] {
+  const agenda: Artifact = {
+    type: "agenda",
+    title: "Agenda",
+    url: url(config, `/Public/Agenda/{org}?meeting=${id}`),
+    // The page carries a per-request token, so hash its text instead.
+    ...(agendaText === ""
+      ? {}
+      : { inline: { mediaType: "text/plain", text: agendaText } }),
+  };
+  if (!hasPacket) {
+    return [agenda];
+  }
+  return [
+    agenda,
+    {
+      type: "packet",
+      title: "Agenda packet",
+      url: url(config, `/Public/DownloadAgenda/{org}?meeting=${id}`),
+      mediaType: "application/pdf",
+    },
+  ];
 }

@@ -4,7 +4,7 @@
  */
 import {
   fetchText,
-  zonedToUtc,
+  startAt,
   type AgendaItem,
   type Artifact,
   type Meeting,
@@ -25,17 +25,6 @@ import type { Clip } from "./view.ts";
 
 /** Where a start time came from, kept in the meeting's extras. */
 export type StartSource = "scheduled" | "agenda-heading" | "unknown";
-
-/**
- * Local midnight on a date: the start of a meeting whose time isn't known.
- *
- * @param date `YYYY-MM-DD`.
- * @param timeZone The site's zone.
- * @returns UTC instant.
- */
-export function midnight(date: string, timeZone: string): string {
-  return zonedToUtc(`${date}T00:00`, timeZone);
-}
 
 /**
  * The time the agenda's heading gives. One before 6 a.m. isn't used: it can
@@ -84,23 +73,25 @@ function itemsTime(clip: Clip, agenda: Agenda): string | undefined {
  * @param clip The meeting's row. Its date always counts.
  * @param agenda Its agenda, if it has one.
  * @param timeZone The site's zone.
- * @returns The start and where it came from; local midnight when unknown.
+ * @returns The start and where it came from; marked when its time is unknown.
  */
 export function startOf(
   clip: Clip,
   agenda: Agenda | undefined,
   timeZone: string,
-): { start: string; source: StartSource } {
-  const at = (time: string): string =>
-    zonedToUtc(`${clip.date}T${time}`, timeZone);
+): ReturnType<typeof startAt> & { source: StartSource } {
   const scheduled = agenda && itemsTime(clip, agenda);
   if (scheduled !== undefined) {
-    return { start: at(scheduled), source: "scheduled" };
+    return {
+      ...startAt(clip.date, scheduled, timeZone),
+      source: "scheduled",
+    };
   }
   const heading = agenda && headingTime(clip, agenda);
-  return heading === undefined
-    ? { start: midnight(clip.date, timeZone), source: "unknown" }
-    : { start: at(heading), source: "agenda-heading" };
+  return {
+    ...startAt(clip.date, heading, timeZone),
+    source: heading === undefined ? "unknown" : "agenda-heading",
+  };
 }
 
 /**
@@ -232,7 +223,7 @@ export async function buildMeeting(
 ): Promise<{ meeting: Meeting; raw: RawPayload[] }> {
   const { config } = ctx;
   const { agenda, raw } = await readAgenda(ctx, clip);
-  const { start, source } = startOf(clip, agenda, config.timeZone);
+  const { source, ...start } = startOf(clip, agenda, config.timeZone);
   const files = (agenda?.files ?? []).map(({ title, url, itemKey }) => {
     const file: Artifact = { type: "attachment", title, url };
     if (itemKey !== undefined) {
@@ -247,7 +238,7 @@ export async function buildMeeting(
       bodies: [bodyOf(config)],
       title: clip.title,
       status: statusOf(clip),
-      start,
+      ...start,
       timeZone: config.timeZone,
       closed: /executive session/iu.test(clip.title),
       sourceUrl: clipUrl(config, "MediaPlayer", clip.clipId),

@@ -12,7 +12,7 @@
 import {
   definePlugin,
   fetchText,
-  httpUrl,
+  originUrl,
   timeZone,
   z,
   zonedToUtc,
@@ -34,9 +34,7 @@ const meetingPath =
 /** Per-source settings an admin enters. */
 const configSchema = z.strictObject({
   /** The county site, without a trailing slash. */
-  baseUrl: httpUrl
-    .refine((u) => !u.endsWith("/"), { message: "no trailing slash" })
-    .default("https://www.clackamas.us"),
+  baseUrl: originUrl.default("https://www.clackamas.us"),
   /** The listing to read, e.g. `/meetings/bcc/business`. */
   listing: z.string().regex(listingPath, {
     message: "a listing path such as /meetings/bcc/business",
@@ -98,7 +96,7 @@ function toListing(row: ListingRow, zone: string): MeetingListing {
 /** The Clackamas County plugin. */
 export default definePlugin<ClackamasCountyConfig>({
   id: PLUGIN_ID,
-  version: "1.1.0",
+  version: "1.2.0",
   configSchema,
   // One county's own site: its paths are unique, so schemes need no tenant.
   tenant: (config) => new URL(config.baseUrl).host.toLowerCase(),

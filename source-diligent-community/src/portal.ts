@@ -5,6 +5,10 @@
  */
 import {
   fetchJson,
+  readClockTime,
+  startAt,
+  tidyText,
+  writtenDate,
   z,
   zonedToUtc,
   type BodyListing,
@@ -45,31 +49,6 @@ const apiMeetingData = z.object({
   Location: z.string().nullable().optional(),
 });
 
-const months = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-
-/**
- * Two-digit zero padding.
- *
- * @param n A number under 100.
- * @returns e.g. `"06"`.
- */
-function pad(n: number): string {
-  return String(n).padStart(2, "0");
-}
-
 /**
  * The date a meeting's name ends with.
  *
@@ -79,8 +58,7 @@ function pad(n: number): string {
 function dateInName(name: string): string | undefined {
   const [, mon = "", day = "", year = ""] =
     / ([A-Z][a-z]{2}) (\d{2}) (\d{4})\s*$/u.exec(name) ?? [];
-  const month = months.indexOf(mon) + 1;
-  return month === 0 ? undefined : `${year}-${pad(month)}-${day}`;
+  return writtenDate(mon, day, year);
 }
 
 /**
@@ -90,7 +68,7 @@ function dateInName(name: string): string | undefined {
  * @returns The title to show.
  */
 function cleanTitle(name: string): string {
-  return name.replace(cancelledPrefix, "").replaceAll(/\s+/gu, " ").trim();
+  return tidyText(name.replace(cancelledPrefix, ""));
 }
 
 /**
@@ -127,22 +105,21 @@ function parseRef(ref: string): { id: string; date: string | undefined } {
  *
  * @param data The parsed `meetingData` response.
  * @param listed The ref's date, if it has one.
- * @returns Local `YYYY-MM-DDTHH:MM`.
+ * @param timeZone The portal's zone.
+ * @returns The start, to spread into the meeting.
  */
 function localStart(
   data: z.infer<typeof apiMeetingData>,
   listed: string | undefined,
-): string {
+  timeZone: string,
+): ReturnType<typeof startAt> {
   const date = dateInName(data.Name) ?? listed;
   if (date === undefined) {
     throw new Error(
       `meeting ${data.Id}: no date in name "${data.Name}" or in its ref`,
     );
   }
-  const [, hh = "", mm = "", meridiem = ""] =
-    /^(\d{1,2}):(\d{2}) ([AP])M$/u.exec(data.Time) ?? [];
-  const hour = (Number(hh) % 12) + (meridiem === "P" ? 12 : 0);
-  return `${date}T${pad(hour)}:${mm}`;
+  return startAt(date, readClockTime(data.Time), timeZone);
 }
 
 /**
@@ -248,7 +225,7 @@ export async function getPortalMeeting(
       bodies: [meetingTypeBody(data.TypeId)],
       title: cleanTitle(data.Name),
       status,
-      start: zonedToUtc(localStart(data, date), timeZone),
+      ...localStart(data, date, timeZone),
       timeZone,
       ...(location === "" ? {} : { location }),
       closed: closedBy !== undefined,

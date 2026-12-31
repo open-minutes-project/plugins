@@ -1,15 +1,18 @@
 {
   "description": "Oregon City: a commission meeting, a work session and a committee with YouTube recordings, and a cancelled committee meeting. Responses keep only the fields the plugin reads, copied from the live API on 2026-12-19.",
   "config": {
-    "tenant": "oregoncityor"
+    "tenant": "oregoncityor",
+    "timeZone": "America/Los_Angeles"
   },
   "invalidConfigs": [
     {},
     {
-      "tenant": "Oregon City"
+      "tenant": "Oregon City",
+      "timeZone": "America/Los_Angeles"
     },
     {
-      "tenant": "https://oregoncityor.portal.civicclerk.com"
+      "tenant": "https://oregoncityor.portal.civicclerk.com",
+      "timeZone": "America/Los_Angeles"
     },
     {
       "tenant": "oregoncityor",
@@ -17,7 +20,11 @@
     },
     {
       "tenant": "oregoncityor",
-      "categories": []
+      "categories": [],
+      "timeZone": "America/Los_Angeles"
+    },
+    {
+      "tenant": "oregoncityor"
     }
   ],
   "now": "2026-12-19T06:00:00Z",

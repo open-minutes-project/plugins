@@ -16,11 +16,11 @@ A complete plugin for a made-up JSON meetings API at
 
 Settings:
 
-| Key        | What                                            |
-| ---------- | ----------------------------------------------- |
-| `baseUrl`  | Where the API lives, without a trailing slash   |
-| `timeZone` | Zone of the API's local times (default Pacific) |
-| `bodies`   | Body codes to list; all if absent               |
+| Key        | What                                                      |
+| ---------- | --------------------------------------------------------- |
+| `baseUrl`  | Where the API lives, without a trailing slash             |
+| `timeZone` | Zone of the API's local times, e.g. `America/Los_Angeles` |
+| `bodies`   | Body codes to list; all if absent                         |
 
 `baseUrl` is a setting so the same plugin can read a static copy of the
 fixtures, e.g. to demonstrate an import end to end.

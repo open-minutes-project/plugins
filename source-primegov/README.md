@@ -13,10 +13,10 @@ the interface and the conformance kit.
 
 ## Settings
 
-| Key        | What                                                     |
-| ---------- | -------------------------------------------------------- |
-| `baseUrl`  | The portal's origin, e.g. `https://gresham.primegov.com` |
-| `timeZone` | Zone of the portal's local times (default Pacific)       |
+| Key        | What                                                         |
+| ---------- | ------------------------------------------------------------ |
+| `baseUrl`  | The portal's origin, e.g. `https://gresham.primegov.com`     |
+| `timeZone` | Zone of the portal's local times, e.g. `America/Los_Angeles` |
 
 Pasting a portal URL into the admin's "Add a government" flow fills in `baseUrl`
 (`detect`), and `listBodies` reads the portal's committees.

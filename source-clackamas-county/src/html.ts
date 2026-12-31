@@ -1,18 +1,8 @@
 /**
  * Small helpers over node-html-parser for reading the county's Drupal markup.
  */
+import { tidyText } from "@pma/source-sdk";
 import { HTMLElement, NodeType, type Node } from "node-html-parser";
-
-/**
- * Collapses runs of whitespace (including no-break spaces) to one space and
- * trims.
- *
- * @param text Text to tidy.
- * @returns The tidied text.
- */
-export function squash(text: string): string {
-  return text.replaceAll(/[\s ]+/gu, " ").trim();
-}
 
 /**
  * Whether a node is an element, optionally with the given tag name.
@@ -46,7 +36,7 @@ export function childElements(node: HTMLElement): HTMLElement[] {
  * @returns True for blank text nodes and comments.
  */
 function isBlank(node: Node): boolean {
-  return node.nodeType !== NodeType.ELEMENT_NODE && squash(node.text) === "";
+  return node.nodeType !== NodeType.ELEMENT_NODE && tidyText(node.text) === "";
 }
 
 /**
@@ -64,7 +54,7 @@ export function firstContent(node: HTMLElement): Node | undefined {
  * doesn't include its sub-items.
  *
  * @param node The element.
- * @returns Its squashed text without nested `ol`/`ul` content.
+ * @returns Its tidied text without nested `ol`/`ul` content.
  */
 export function ownText(node: HTMLElement): string {
   const parts: string[] = [];
@@ -86,7 +76,7 @@ export function ownText(node: HTMLElement): string {
   for (const c of node.childNodes) {
     visit(c);
   }
-  return squash(parts.join(""));
+  return tidyText(parts.join(""));
 }
 
 /**

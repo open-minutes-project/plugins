@@ -3,10 +3,10 @@
  * meeting, for the whole archive. The page can be 10 MB, mostly whitespace,
  * so rows are cut out of the text and only the ones asked for are parsed.
  */
-import { z } from "@pma/source-sdk";
+import { tidyText, z } from "@pma/source-sdk";
 import { parse, type HTMLElement } from "node-html-parser";
 
-import { parseDate, tidy } from "./text.ts";
+import { parseDate } from "./text.ts";
 
 /** A past meeting's row, not parsed yet. */
 export interface ArchiveRow {
@@ -71,7 +71,7 @@ function readRow(html: string): ArchiveRow {
   const date = parseDate(text);
   if (date === undefined) {
     throw new Error(
-      `view page layout changed: no date for clip ${clipId}: "${tidy(text)}"`,
+      `view page layout changed: no date for clip ${clipId}: "${tidyText(text)}"`,
     );
   }
   return { clipId, date, html };
@@ -118,7 +118,7 @@ export function readView(page: string): ViewPage {
  */
 export function viewTitle(page: string): string {
   const html = /<title>.*?<\/title>/isu.exec(page)?.[0] ?? "";
-  const title = tidy(parse(html).text);
+  const title = tidyText(parse(html).text);
   if (title === "") {
     throw new Error("view page layout changed: no title");
   }
@@ -132,7 +132,7 @@ export function viewTitle(page: string): string {
  * @returns Whole minutes, or undefined when it isn't a duration.
  */
 export function parseDuration(text: string): number | undefined {
-  const m = /^(\d+)h (\d+)m$/u.exec(tidy(text));
+  const m = /^(\d+)h (\d+)m$/u.exec(tidyText(text));
   return m ? Number(m[1]) * 60 + Number(m[2]) : undefined;
 }
 
@@ -174,8 +174,8 @@ function minutesOf(row: HTMLElement, baseUrl: string): MinutesDocument[] {
     const options = menu
       .querySelectorAll("option")
       .map((o) => ({
-        title: tidy(o.text) || "Minutes",
-        value: tidy(o.getAttribute("value") ?? ""),
+        title: tidyText(o.text) || "Minutes",
+        value: tidyText(o.getAttribute("value") ?? ""),
       }))
       // A prompt such as "Select a document" has no address.
       .filter((o) => o.value.includes("/"));
@@ -206,7 +206,7 @@ export function readClip(row: ArchiveRow, baseUrl: string): Clip {
   return clipSchema.parse({
     clipId: row.clipId,
     date: row.date,
-    title: tidy(cell("Name")),
+    title: tidyText(cell("Name")),
     durationMinutes: parseDuration(cell("Duration")),
     agendaUrl: link(tr, /\/AgendaViewer\.php\?/u, baseUrl),
     minutes: minutesOf(tr, baseUrl),

@@ -9,7 +9,7 @@ import {
   type SavedResponse,
 } from "../fetch.ts";
 import type { PluginContext, SourcePlugin } from "../plugin.ts";
-import type { RawPayload } from "../records.ts";
+import type { RawPayload } from "../results.ts";
 import type { ConformanceOutput, Fixture } from "./conformance.ts";
 import {
   createMemoryCache,

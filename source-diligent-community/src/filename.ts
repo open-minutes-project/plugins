@@ -4,6 +4,7 @@
  * `7_15_2025 City Council - Regular Session Agenda Packet.` into a meeting
  * date, session and document kind.
  */
+import { calendarDate, tidyText } from "@pma/source-sdk";
 
 /** Which session of a body's meeting day a file belongs to. */
 export type LibrarySession = "work" | "regular" | "special" | "meeting";
@@ -34,26 +35,6 @@ export const SESSION_LABELS: Record<LibrarySession, string> = {
 const datePrefix = /^(\d{1,2})[-_.](\d{1,2})[-_.](\d{4}|\d{2})\s+(.+)$/u;
 
 /**
- * Builds a `YYYY-MM-DD` date, rejecting impossible ones.
- *
- * @param year Four-digit year.
- * @param month 1–12.
- * @param day 1–31.
- * @returns The date, or undefined if it doesn't exist.
- */
-function isoDate(year: number, month: number, day: number): string | undefined {
-  const d = new Date(Date.UTC(year, month - 1, day));
-  if (
-    d.getUTCFullYear() !== year ||
-    d.getUTCMonth() !== month - 1 ||
-    d.getUTCDate() !== day
-  ) {
-    return undefined;
-  }
-  return d.toISOString().slice(0, 10);
-}
-
-/**
  * Parses a Document Library file title (without its extension).
  *
  * @param title The file's title as the library lists it.
@@ -62,17 +43,14 @@ function isoDate(year: number, month: number, day: number): string | undefined {
 export function parseLibraryFileName(
   title: string,
 ): ParsedFileName | undefined {
-  const label = title
-    .replaceAll(/\s+/gu, " ")
-    .trim()
-    .replace(/[\s.]+$/u, "");
+  const label = tidyText(title).replace(/[\s.]+$/u, "");
   const match = datePrefix.exec(label);
   if (match === null) {
     return undefined;
   }
   const [, m = "", d = "", y = "", rest = ""] = match;
   const year = y.length === 2 ? 2000 + Number(y) : Number(y);
-  const date = isoDate(year, Number(m), Number(d));
+  const date = calendarDate(year, Number(m), Number(d));
   if (date === undefined) {
     return undefined;
   }

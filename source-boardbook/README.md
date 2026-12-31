@@ -13,15 +13,16 @@ kit.
 
 ## Settings
 
-| Key            | What                                                             |
-| -------------- | ---------------------------------------------------------------- |
-| `organization` | BoardBook organization number, from `/Public/Organization/{org}` |
-| `baseUrl`      | BoardBook's host (default `https://meetings.boardbook.org`)      |
-| `timeZone`     | Zone of the organization's local times (default Pacific)         |
+| Key            | What                                                               |
+| -------------- | ------------------------------------------------------------------ |
+| `organization` | BoardBook organization number, from `/Public/Organization/{org}`   |
+| `baseUrl`      | BoardBook's host (default `https://meetings.boardbook.org`)        |
+| `timeZone`     | Zone of the organization's local times, e.g. `America/Los_Angeles` |
 
-NCSD's source is `{ "organization": 1564 }`. Pasting an organization page's URL
-into the admin's "Add a government" flow fills it in (`detect`), and
-`listBodies` reads the board and committees from the same page.
+NCSD's source is `{ "organization": 1564, "timeZone": "America/Los_Angeles" }`.
+Pasting an organization page's URL into the admin's "Add a government" flow
+fills it in (`detect`), and `listBodies` reads the board and committees from the
+same page.
 
 Version 3 dropped `bodyRules` and `youtube`: routing meetings by title and
 matching recordings on a YouTube channel are host features for every plugin (the
@@ -107,12 +108,7 @@ does not check playback or download video.
 agenda item, the stream and recording links, and both minutes redirects.
 
 The North Clackamas fixtures were recorded from the live site on 2026-12-12 with
-[`scripts/record-fixture.ts`](scripts/record-fixture.ts), which runs the plugin
-against the network and saves every response:
-
-```sh
-node source-boardbook/scripts/record-fixture.ts source-boardbook/fixtures/<case>
-```
+[the SDK's recorder](../source-sdk/README.md#recording-a-fixture).
 
 The listing in each fixture was then trimmed to the rows of the years it covers.
 
@@ -126,10 +122,9 @@ The listing in each fixture was then trimmed to the rows of the years it covers.
 
 - Some districts write the time as words, e.g. "June 23, 2026 Directly After
   Executive Session - …". The plugin uses any clock time in those words, else
-  midnight, and keeps the words in the meeting's `extras.timeNote`.
+  marks the start time unknown, and keeps the words in the meeting's
+  `extras.timeNote`.
 
 - The agenda page doesn't show the meeting's location, so meetings have none.
-- A stored raw payload set holds only the 200 responses. Replaying it for a
-  meeting whose minutes check redirected needs those redirects saved too.
 - BoardBook's nightly maintenance window is midnight to 5 a.m. Central: schedule
   imports outside it.

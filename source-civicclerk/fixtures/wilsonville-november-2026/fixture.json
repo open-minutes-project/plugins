@@ -1,15 +1,18 @@
 {
   "description": "Wilsonville: a council meeting with a YouTube live link and minutes, and a committee meeting. Responses keep only the fields the plugin reads, copied from the live API on 2026-12-19.",
   "config": {
-    "tenant": "wilsonvilleor"
+    "tenant": "wilsonvilleor",
+    "timeZone": "America/Los_Angeles"
   },
   "invalidConfigs": [
     {},
     {
-      "tenant": "Oregon City"
+      "tenant": "Oregon City",
+      "timeZone": "America/Los_Angeles"
     },
     {
-      "tenant": "https://wilsonvilleor.portal.civicclerk.com"
+      "tenant": "https://wilsonvilleor.portal.civicclerk.com",
+      "timeZone": "America/Los_Angeles"
     },
     {
       "tenant": "wilsonvilleor",
@@ -17,7 +20,11 @@
     },
     {
       "tenant": "wilsonvilleor",
-      "categories": []
+      "categories": [],
+      "timeZone": "America/Los_Angeles"
+    },
+    {
+      "tenant": "wilsonvilleor"
     }
   ],
   "now": "2026-12-19T06:00:00Z",

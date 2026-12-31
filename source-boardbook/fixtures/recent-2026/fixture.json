@@ -1,16 +1,22 @@
 {
   "description": "NCSD, mid-October to December 2026: regular meetings with and without minutes, two executive sessions, and a budget committee meeting the board files under itself",
   "config": {
-    "organization": 1564
+    "organization": 1564,
+    "timeZone": "America/Los_Angeles"
   },
   "invalidConfigs": [
     {},
     {
-      "organization": "1564"
+      "organization": "1564",
+      "timeZone": "America/Los_Angeles"
     },
     {
       "organization": 1564,
-      "baseUrl": "https://meetings.boardbook.org/"
+      "baseUrl": "https://meetings.boardbook.org/",
+      "timeZone": "America/Los_Angeles"
+    },
+    {
+      "organization": 1564
     }
   ],
   "now": "2026-12-12T20:00:00Z",

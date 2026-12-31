@@ -1,6 +1,5 @@
+import { tidyText } from "@pma/source-sdk";
 import type { HTMLElement } from "node-html-parser";
-
-import { tidy } from "./text.ts";
 
 /** A stream announcement requires separate evidence the meeting happened. */
 export interface Recording {
@@ -49,13 +48,13 @@ export function recordingUrl(href: string): string | undefined {
  */
 export function findRecording(cells: HTMLElement[]): Recording | undefined {
   for (const a of cells[1]?.querySelectorAll("a[href]") ?? []) {
-    if (/^(?:video recording|recorded meeting url)$/iu.test(tidy(a.text))) {
+    if (/^(?:video recording|recorded meeting url)$/iu.test(tidyText(a.text))) {
       const url = recordingUrl(a.getAttribute("href") ?? "");
       if (url) return { url, stream: false };
     }
   }
   for (const note of cells[0]?.querySelectorAll(".checkForUrls") ?? []) {
-    if (!/live[- ]streamed via youtube/iu.test(tidy(note.text))) continue;
+    if (!/live[- ]streamed via youtube/iu.test(tidyText(note.text))) continue;
     for (const a of note.querySelectorAll("a[href]")) {
       const url = recordingUrl(a.getAttribute("href") ?? "");
       if (url?.startsWith("https://www.youtube.com/watch?"))

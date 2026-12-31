@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { artifact, getMeetingResult, type Meeting } from "./records.ts";
+import { artifact, type Meeting } from "./records.ts";
+import { getMeetingResult } from "./results.ts";
 import { parseGetMeetingResult, ValidationError } from "./validate.ts";
 
 const meeting: Meeting = {
@@ -70,6 +71,19 @@ describe("meeting", () => {
     expect(
       issues({ ...meeting, start: "2026-12-01T19:00:00-08:00" }),
     ).toHaveLength(1);
+  });
+});
+
+describe("a start whose time is unknown", () => {
+  test("is local midnight", () => {
+    const start = "2026-12-01T08:00:00Z";
+    expect(issues({ ...meeting, start, startTimeUnknown: true })).toEqual([]);
+  });
+
+  test("can't be another time", () => {
+    expect(issues({ ...meeting, startTimeUnknown: true })).toEqual([
+      "meeting.start: start must be local midnight when its time is unknown",
+    ]);
   });
 });
 

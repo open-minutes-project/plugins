@@ -16,11 +16,12 @@
  * nest under the most recent one.
  */
 // cspell:ignore IVXLC
+import { tidyText } from "@pma/source-sdk";
 import type { AgendaItem, Artifact } from "@pma/source-sdk";
 import type { HTMLElement, Node } from "node-html-parser";
 
 import { bodyId, matchJointBody } from "./bodies.ts";
-import { childElements, isElement, squash } from "./html.ts";
+import { childElements, isElement } from "./html.ts";
 import { listMarker, nextLetter } from "./numbering.ts";
 import {
   addDocuments,
@@ -185,7 +186,7 @@ function visitTable(walk: Walk, table: HTMLElement): void {
     if (timeCell === undefined || topic === undefined) {
       continue;
     }
-    const time = squash(timeCell.text);
+    const time = tidyText(timeCell.text);
     if (time !== "") {
       walk.rowTime = time;
     }

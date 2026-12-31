@@ -6,24 +6,34 @@ conformance kit to test them. Background and terms are in the Open Minutes app's
 
 - `@pma/source-sdk`: the interface, record schemas, and helpers. Runs on
   Workers.
-- `@pma/source-sdk/testing`: the conformance suite and fixture loader. Uses Node
-  APIs, so import it from tests only.
+- `@pma/source-sdk/testing`: the conformance suite, fixture loader and recorder.
+  Uses Node APIs, so import it from tests only.
+- `@pma/source-sdk/testing/vitest`: `testFixtures`, the test every plugin runs.
 
 [`source-example`](../source-example) is a complete plugin to copy.
 
 ## How a plugin works
 
-A plugin is an object with an `id`, a `version`, a `configSchema`, and two
-methods. The host calls them; the plugin never stores anything or reaches the
-network itself.
+A plugin is an object with an `id`, a `version`, a `configSchema`, a `tenant`,
+and two methods. `detect` and `listBodies` are optional, and let an admin set up
+a government from its URL. The host calls them; the plugin never stores anything
+or reaches the network itself.
 
 ```ts
-import { definePlugin, fetchJson, z } from "@pma/source-sdk";
+import {
+  definePlugin,
+  fetchJson,
+  originUrl,
+  timeZone,
+  z,
+} from "@pma/source-sdk";
 
 export default definePlugin({
   id: "my-platform", // kebab-case, stable forever
   version: "1.0.0", // semver; bump when output changes
-  configSchema: z.strictObject({ baseUrl: z.url() }),
+  configSchema: z.strictObject({ baseUrl: originUrl, timeZone }),
+  // Which government a source reads, from its settings.
+  tenant: (config) => new URL(config.baseUrl).host,
   async listMeetings(ctx, range) {
     // → { meetings: [{ ref, title?, start?, status? }], raw: [...] }
   },
@@ -35,7 +45,9 @@ export default definePlugin({
 
 - **`configSchema`** validates one source's settings (a base URL, a platform's
   organization ID, which bodies to read). The admin enters them; the host parses
-  them before every run and passes the result as `ctx.config`.
+  them before every run and passes the result as `ctx.config`. Use `originUrl`
+  for a site's address, and require `timeZone` unless the plugin serves one
+  government: a default would be silently wrong elsewhere.
 - **`listMeetings(ctx, range)`** returns every meeting whose local start date is
   in `range` (inclusive `YYYY-MM-DD` dates). Handle pagination inside. Each
   listing has a `ref`.
@@ -61,8 +73,23 @@ one plugin reads a source two ways (Happy Valley's portal meetings as
 | `cache`  | Small string key-value store scoped to the source, for state between runs (e.g. last page number). Not for records.                                           |
 | `now()`  | The current time. Use it instead of `Date.now()` so tests are repeatable.                                                                                     |
 
-`fetchText(ctx, url)` and `fetchJson(ctx, url)` wrap `ctx.fetch`, throw
-`HttpError` on non-2xx, and return the raw payload alongside the body.
+`fetchText(ctx, url, init?)` and `fetchJson(ctx, url, init?)` wrap `ctx.fetch`,
+throw `HttpError` on non-2xx, and return the raw payload alongside the body.
+
+### Reading text, dates and times
+
+Use these rather than writing another month table. Each returns undefined for
+what it can't read, so the plugin decides whether that's an error.
+
+| Helper                          | What                                                                    |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `tidyText(text)`                | One line: whitespace collapsed, invisible characters dropped            |
+| `writtenDate(month, day, year)` | `YYYY-MM-DD` from a written date; months may be cut short               |
+| `calendarDate(y, m, d)`         | `YYYY-MM-DD` from numbers                                               |
+| `readClockTime(text)`           | `HH:mm` from text such as `2:00 PM` or `9:30 a.m.`                      |
+| `clockTime(hour, minute, half)` | The same from its parts                                                 |
+| `addDays(date, n)`              | A date some days away                                                   |
+| `startAt(date, time, zone)`     | A meeting's `start`, marked `startTimeUnknown` when `time` is undefined |
 
 ### Records
 
@@ -81,7 +108,9 @@ that doesn't match. The rules that matter most:
   them to bodies in the app.
 - **Times** are UTC instants (`...Z`) plus the meeting's IANA `timeZone`. Use
   `zonedToUtc("2026-12-03T19:00", "America/Los_Angeles")` when the source gives
-  local times.
+  local times. When it gives a date but no time, spread
+  `startAt(date, undefined, timeZone)`: it sets `startTimeUnknown`, so the host
+  shows the date alone instead of midnight.
 - **Status** is `scheduled`, `held`, `cancelled` or `rescheduled`. Never mark a
   meeting `held` because its date has passed; only when the source says so or an
   artifact (minutes, a recording) proves it.
@@ -122,6 +151,7 @@ fixtures/<case>/
   fixture.json      settings, time, range, and URL → file map
   responses/…       saved response bodies
   output.json       snapshot of the plugin's output (written by the test)
+  problems.json     snapshot of its warnings and errors, when it logs any
 ```
 
 `fixture.json`:
@@ -129,8 +159,11 @@ fixtures/<case>/
 ```json
 {
   "description": "What this case covers",
-  "config": { "baseUrl": "https://meetings.example.gov" },
-  "invalidConfigs": [{ "baseUrl": "ftp://nope" }],
+  "config": {
+    "baseUrl": "https://meetings.example.gov",
+    "timeZone": "America/Los_Angeles"
+  },
+  "invalidConfigs": [{ "baseUrl": "https://meetings.example.gov" }],
   "now": "2026-12-12T20:00:00Z",
   "range": { "from": "2026-12-01", "to": "2026-12-31" },
   "refs": ["101"],
@@ -146,34 +179,31 @@ fixtures/<case>/
 `refs` is optional and defaults to every listed meeting. Response URLs must
 match exactly what the plugin requests; an unknown URL fails with its name.
 
-The test:
+### Recording a fixture
+
+Write a `fixture.json` without `responses`, then let the recorder run the plugin
+against the live site and save what it reads, with the app's own polite `fetch`:
+
+```sh
+pnpm record source-<plugin>/fixtures/<case>
+pnpm test -u
+```
+
+It replaces the fixture's earlier responses. Read what it saved before
+committing: this repository is public, so trim anything that isn't a public
+meeting record, such as meeting passcodes.
+
+### The test
 
 ```ts
-import { join } from "node:path";
-
-import {
-  loadFixtures,
-  runConformance,
-  stableJson,
-} from "@pma/source-sdk/testing";
-import { expect, test } from "vitest";
+import { testFixtures } from "@pma/source-sdk/testing/vitest";
 
 import plugin from "./index.ts";
 
-const dir = join(import.meta.dirname, "..", "fixtures");
-
-for (const fixture of await loadFixtures(dir)) {
-  test(fixture.name, async () => {
-    const report = await runConformance(plugin, fixture);
-    expect(report.failures).toEqual([]);
-    await expect(stableJson(report.output)).toMatchFileSnapshot(
-      join(dir, fixture.name, "output.json"),
-    );
-  });
-}
+testFixtures(plugin, new URL("../fixtures/", import.meta.url));
 ```
 
-`runConformance` checks that:
+It runs `runConformance` on every fixture, which checks that:
 
 - `id` is kebab-case and `version` is semver;
 - `configSchema` accepts `config` and rejects every `invalidConfigs` entry;
@@ -232,6 +262,9 @@ const fetch = createPoliteFetch({ store: responseCache });
   to twice, waiting `Retry-After` (and holding the whole host) or backing off 2
   s, 4 s. A `Retry-After` over a minute isn't waited out: the response is
   returned as is.
+- **Gives up** on a site that hasn't started to answer after 60 seconds, and
+  tries again as after a network error. Reading the body isn't limited, so large
+  documents still download.
 - **Caches** when given a `store` (the same `get`/`put` shape as the plugin
   cache, e.g. KV): textual 200 responses with an `ETag`, `Last-Modified` or
   `max-age`, up to 1 MB, unless marked `no-store`. Fresh entries skip the

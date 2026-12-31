@@ -1,23 +1,29 @@
 import { describe, expect, test } from "vitest";
 
 import { detectClient } from "./config.ts";
-import { parseTime } from "./meeting.ts";
+import { startOf } from "./meeting.ts";
 
-describe("parseTime", () => {
-  test.each([
-    ["2:00 PM", "14:00"],
-    ["9:30 a.m.", "09:30"],
-    ["12:00 PM", "12:00"],
-    ["12:15 am", "00:15"],
-    [" 7:05pm ", "19:05"],
-  ])("%s → %s", (input, expected) => {
-    expect(parseTime(input)).toBe(expected);
+describe("startOf", () => {
+  const event = {
+    EventId: 1,
+    EventBodyId: 2,
+    EventBodyName: "Council",
+    EventDate: "2026-12-04T00:00:00",
+  };
+
+  test("reads the time as written", () => {
+    expect(startOf({ ...event, EventTime: "2:00 PM" }, "UTC")).toEqual({
+      start: "2026-12-04T14:00:00.000Z",
+    });
   });
 
   test.each([null, undefined, "", "TBD", "14:00"])(
-    "%s → undefined",
-    (input) => {
-      expect(parseTime(input)).toBeUndefined();
+    "%s is an unknown time",
+    (time) => {
+      expect(startOf({ ...event, EventTime: time }, "UTC")).toEqual({
+        start: "2026-12-04T00:00:00.000Z",
+        startTimeUnknown: true,
+      });
     },
   );
 });

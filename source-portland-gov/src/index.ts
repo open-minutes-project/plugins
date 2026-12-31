@@ -9,7 +9,7 @@
 import {
   definePlugin,
   fetchText,
-  httpUrl,
+  originUrl,
   localDate,
   timeZone,
   z,
@@ -35,9 +35,7 @@ export { PLUGIN_ID } from "./paths.ts";
 /** Per-source settings an admin enters. */
 const configSchema = z.strictObject({
   /** The city's site, without a trailing slash. */
-  baseUrl: httpUrl
-    .refine((u) => !u.endsWith("/"), { message: "no trailing slash" })
-    .default("https://www.portland.gov"),
+  baseUrl: originUrl.default("https://www.portland.gov"),
   /** Zone of the city's local times. */
   timeZone: timeZone.default("America/Los_Angeles"),
   /** Most listing pages to read in one call, as a guard against loops. */
@@ -149,7 +147,7 @@ async function listSessions(
 /** The City of Portland plugin. */
 export default definePlugin<PortlandGovConfig>({
   id: PLUGIN_ID,
-  version: "1.1.0",
+  version: "1.2.0",
   configSchema,
   // One city's own site: its paths are unique, so schemes need no tenant.
   tenant: (config) => new URL(config.baseUrl).host.toLowerCase(),

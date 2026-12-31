@@ -13,11 +13,11 @@ conformance kit.
 
 ## Settings
 
-| Key        | What                                                       |
-| ---------- | ---------------------------------------------------------- |
-| `baseUrl`  | The site's origin, e.g. `https://multnomah.granicus.com`   |
-| `viewId`   | The view to read: `N` in `ViewPublisher.php?view_id=N`     |
-| `timeZone` | Zone of the site's local dates and times (default Pacific) |
+| Key        | What                                                                 |
+| ---------- | -------------------------------------------------------------------- |
+| `baseUrl`  | The site's origin, e.g. `https://multnomah.granicus.com`             |
+| `viewId`   | The view to read: `N` in `ViewPublisher.php?view_id=N`               |
+| `timeZone` | Zone of the site's local dates and times, e.g. `America/Los_Angeles` |
 
 Pasting a view page's URL into the admin's "Add a government" flow fills in
 `baseUrl` and `viewId` (`detect`).
@@ -60,9 +60,9 @@ agenda feed often differ from the meeting's.
   - `agenda-heading`: the time at the top of the agenda. It can be when the
     recording started, a few minutes after the scheduled time.
   - `unknown`: no agenda, no time on it, or only a heading time before 6 a.m.,
-    which can be wrong by 12 hours. The start is local midnight.
+    which can be wrong by 12 hours. The meeting gets `startTimeUnknown`.
 
-  `listMeetings` always gives local midnight.
+  The view page has no times, so `listMeetings` marks every one unknown.
 
 - **Agenda items** are the agenda's numbered rows, and its bold, underlined
   lines, which have no number of their own (`order`). Attachments belong to the

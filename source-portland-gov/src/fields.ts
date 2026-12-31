@@ -1,10 +1,11 @@
 /**
  * Reads the Drupal fields of an agenda item.
  */
+import { tidyText } from "@pma/source-sdk";
 import type { Extras } from "@pma/source-sdk";
 import type { HTMLElement } from "node-html-parser";
 
-import { blockText, squash } from "./html.ts";
+import { blockText } from "./html.ts";
 
 /** One extras value. */
 export type JsonValue = Extras[string];
@@ -20,18 +21,18 @@ export function labelledFields(
 ): Record<string, string | string[]> {
   const fields: Record<string, string | string[]> = {};
   for (const field of el.querySelectorAll(".field--label-inline")) {
-    const label = squash(field.querySelector(".field__label")?.text ?? "");
+    const label = tidyText(field.querySelector(".field__label")?.text ?? "");
     if (label === "") {
       continue;
     }
     const items = field.querySelector(".field__items");
     if (items === null) {
-      const text = squash(field.text);
-      fields[label] = squash(text.slice(text.indexOf(label) + label.length));
+      const text = tidyText(field.text);
+      fields[label] = tidyText(text.slice(text.indexOf(label) + label.length));
     } else {
       fields[label] = items
         .querySelectorAll(".field__item")
-        .map((i) => squash(i.text));
+        .map((i) => tidyText(i.text));
     }
   }
   return fields;
@@ -50,9 +51,9 @@ export function votes(el: HTMLElement): Record<string, string[]> | undefined {
   }
   const result: Record<string, string[]> = {};
   for (const strong of field.querySelectorAll("li > strong")) {
-    const vote = squash(strong.text).replace(/\s*\(\d+\):?$/u, "");
+    const vote = tidyText(strong.text).replace(/\s*\(\d+\):?$/u, "");
     const names = (strong.parentNode?.querySelectorAll("ul li") ?? []).map(
-      (li) => squash(li.text),
+      (li) => tidyText(li.text),
     );
     result[vote] = names;
   }

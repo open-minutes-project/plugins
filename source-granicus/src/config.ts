@@ -2,7 +2,7 @@
  * The plugin's settings, and the URLs and identifiers derived from them.
  */
 import {
-  httpUrl,
+  originUrl,
   recordScheme,
   timeZone,
   z,
@@ -18,13 +18,11 @@ const siteHost = /^[a-z0-9-]+\.granicus\.com$/u;
 
 export const configSchema = z.strictObject({
   /** The site's origin, e.g. `https://multnomah.granicus.com`. */
-  baseUrl: httpUrl.refine((u) => URL.canParse(u) && new URL(u).origin === u, {
-    message: "must be an origin, without a path or trailing slash",
-  }),
+  baseUrl: originUrl,
   /** The view to read: `N` in `ViewPublisher.php?view_id=N`. */
   viewId: z.int().positive(),
   /** Zone the site's dates and times are in. */
-  timeZone: timeZone.default("America/Los_Angeles"),
+  timeZone,
 });
 
 /** Parsed settings. */

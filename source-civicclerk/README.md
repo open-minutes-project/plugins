@@ -45,7 +45,7 @@ for when they are.
 | Key          | What                                                             |
 | ------------ | ---------------------------------------------------------------- |
 | `tenant`     | The portal host's first label, e.g. `oregoncityor`               |
-| `timeZone`   | Zone of the portal's local times (default `America/Los_Angeles`) |
+| `timeZone`   | Zone of the portal's local times, e.g. `America/Los_Angeles`     |
 | `categories` | Event category IDs to list; all if absent (body mappings decide) |
 
 `detect` reads the tenant from a portal or API URL.

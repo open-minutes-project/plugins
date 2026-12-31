@@ -11,7 +11,7 @@ import {
   type SourcePlugin,
 } from "../plugin.ts";
 import type { DateRange } from "../primitives.ts";
-import type { GetMeetingResult, ListMeetingsResult } from "../records.ts";
+import type { GetMeetingResult, ListMeetingsResult } from "../results.ts";
 import { localDate } from "../time.ts";
 import {
   parseConfig,

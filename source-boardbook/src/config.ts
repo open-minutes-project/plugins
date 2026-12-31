@@ -2,7 +2,7 @@
  * The plugin's settings, and the URLs and body codes derived from them.
  */
 import {
-  httpUrl,
+  originUrl,
   recordScheme,
   timeZone,
   z,
@@ -18,12 +18,10 @@ export const PLUGIN_ID = "boardbook";
 export const configSchema = z.strictObject({
   /** BoardBook organization number, from `/Public/Organization/{org}`. */
   organization: z.int().positive(),
-  /** BoardBook's host, without a trailing slash. */
-  baseUrl: httpUrl
-    .refine((u) => !u.endsWith("/"), { message: "no trailing slash" })
-    .default("https://meetings.boardbook.org"),
+  /** BoardBook's origin. */
+  baseUrl: originUrl.default("https://meetings.boardbook.org"),
   /** Zone the organization's local times are in. */
-  timeZone: timeZone.default("America/Los_Angeles"),
+  timeZone,
 });
 
 /** Parsed settings. */

@@ -5,7 +5,7 @@ import {
   definePlugin,
   fetchText,
   findCitationText,
-  zonedToUtc,
+  startAt,
   type AgendaItem,
   type Artifact,
   type MeetingListing,
@@ -13,7 +13,7 @@ import {
   type RawPayload,
 } from "@pma/source-sdk";
 
-import { toAgendaItem } from "./agenda.ts";
+import { agendaDocuments, toAgendaItem } from "./agenda.ts";
 import {
   bodiesFor,
   configSchema,
@@ -25,7 +25,7 @@ import {
   type BoardBookConfig,
   type Ctx,
 } from "./config.ts";
-import { parseBodies, parseListing } from "./listing.ts";
+import { parseBodies, parseListing, type ListingRow } from "./listing.ts";
 import { findMinutes } from "./minutes.ts";
 import { parseAgenda, parseExtras } from "./pages.ts";
 import { reusedRecordings } from "./recordings.ts";
@@ -38,7 +38,7 @@ interface AgendaResult {
   url: string;
   title: string;
   date: string;
-  start: string;
+  start: { start: string; startTimeUnknown?: true };
   /** The heading's words for the time, when more than a clock time. */
   timeNote?: string;
   closed: boolean;
@@ -47,44 +47,6 @@ interface AgendaResult {
   /** The agenda first, then the packet and item attachments. */
   artifacts: [Artifact, ...Artifact[]];
   raw: RawPayload;
-}
-
-/**
- * The agenda itself and its packet.
- *
- * @param config Settings.
- * @param id Meeting ID.
- * @param agendaText The agenda's text.
- * @param hasPacket Whether the page offers the packet.
- * @returns The agenda artifact, then the packet's if there is one.
- */
-function agendaDocuments(
-  config: BoardBookConfig,
-  id: string,
-  agendaText: string,
-  hasPacket: boolean,
-): [Artifact, ...Artifact[]] {
-  const agenda: Artifact = {
-    type: "agenda",
-    title: "Agenda",
-    url: url(config, `/Public/Agenda/{org}?meeting=${id}`),
-    // The page carries a per-request token, so hash its text instead.
-    ...(agendaText === ""
-      ? {}
-      : { inline: { mediaType: "text/plain", text: agendaText } }),
-  };
-  if (!hasPacket) {
-    return [agenda];
-  }
-  return [
-    agenda,
-    {
-      type: "packet",
-      title: "Agenda packet",
-      url: url(config, `/Public/DownloadAgenda/{org}?meeting=${id}`),
-      mediaType: "application/pdf",
-    },
-  ];
 }
 
 /**
@@ -124,7 +86,7 @@ async function readAgenda(ctx: Ctx, id: string): Promise<AgendaResult> {
     url: agendaUrl,
     title: page.title,
     date: page.date,
-    start: zonedToUtc(`${page.date}T${page.time}`, config.timeZone),
+    start: startAt(page.date, page.time, config.timeZone),
     ...(page.timeNote === undefined ? {} : { timeNote: page.timeNote }),
     closed,
     ...(closedAuthority === undefined ? {} : { closedAuthority }),
@@ -181,10 +143,27 @@ function statusOf(
   return proof.some((p) => p !== undefined) ? "held" : "scheduled";
 }
 
+/**
+ * The listing of one row.
+ *
+ * @param row The row.
+ * @param config Settings.
+ * @returns The listing.
+ */
+function listingOf(row: ListingRow, config: BoardBookConfig): MeetingListing {
+  return {
+    ref: formatRef(row),
+    title: row.title,
+    ...startAt(row.date, row.time, config.timeZone),
+    bodies: bodiesFor(config, row.unit),
+    ...(row.cancelled ? { status: "cancelled" } : {}),
+  };
+}
+
 /** The BoardBook plugin. */
 export default definePlugin<BoardBookConfig>({
   id: PLUGIN_ID,
-  version: "3.3.0",
+  version: "4.0.0",
   configSchema,
   tenant: tenantOf,
 
@@ -208,22 +187,14 @@ export default definePlugin<BoardBookConfig>({
     }
     const meetings = rows
       .filter((row) => row.date >= range.from && row.date <= range.to)
-      .map((row) => {
-        const listing: MeetingListing = {
-          ref: formatRef(
-            row.recording && reused.has(row.recording.url)
-              ? { ...row, recording: undefined }
-              : row,
-          ),
-          title: row.title,
-          start: zonedToUtc(`${row.date}T${row.time}`, config.timeZone),
-          bodies: bodiesFor(config, row.unit),
-        };
-        if (row.cancelled) {
-          listing.status = "cancelled";
-        }
-        return listing;
-      });
+      .map((row) =>
+        listingOf(
+          row.recording && reused.has(row.recording.url)
+            ? { ...row, recording: undefined }
+            : row,
+          config,
+        ),
+      );
     ctx.log.info("listed meetings", {
       count: meetings.length,
       total: rows.length,
@@ -259,7 +230,7 @@ export default definePlugin<BoardBookConfig>({
       recording &&
       (!recording.stream || minutes.artifact) &&
       !cancelled &&
-      Date.parse(agenda.start) <= ctx.now().getTime()
+      Date.parse(agenda.start.start) <= ctx.now().getTime()
         ? { type: "video", title: "Video recording", url: recording.url }
         : undefined;
     const [agendaArtifact, ...agendaRest] = agenda.artifacts;
@@ -278,7 +249,7 @@ export default definePlugin<BoardBookConfig>({
         bodies: bodiesFor(config, unit),
         title: agenda.title,
         status: statusOf(cancelled, [minutes.artifact, video]),
-        start: agenda.start,
+        ...agenda.start,
         timeZone: config.timeZone,
         closed: agenda.closed,
         ...(agenda.closedAuthority === undefined

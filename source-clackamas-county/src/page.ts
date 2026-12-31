@@ -14,12 +14,13 @@
  *   (`.field--name-field-ccts-{agenda,minutes,packet,video,audio}`), and from
  *   about 2013 the body text is the agenda.
  */
+import { tidyText } from "@pma/source-sdk";
 import type { Artifact, Meeting, MeetingStatus } from "@pma/source-sdk";
 import { parse, type HTMLElement, type Node } from "node-html-parser";
 
 import { parseAgenda } from "./agenda.ts";
 import { bodyId, jointBodiesInTitle } from "./bodies.ts";
-import { isElement, squash } from "./html.ts";
+import { isElement } from "./html.ts";
 import {
   fieldArtifacts,
   location,
@@ -141,7 +142,7 @@ function toStatus(
  */
 function closedAuthority(text: string): string | undefined {
   const found = new Set(
-    [...squash(text).matchAll(authorityPattern)].map((m) => squash(m[0])),
+    [...tidyText(text).matchAll(authorityPattern)].map((m) => tidyText(m[0])),
   );
   return found.size === 0 ? undefined : [...found].join("; ");
 }
@@ -184,7 +185,7 @@ export function parsePage(input: PageInput): ParsedPage {
   if (Number.isNaN(start.getTime())) {
     throw new PageFormatError(input.url, `unreadable start time "${time}"`);
   }
-  const title = squash(h1.text);
+  const title = tidyText(h1.text);
   const bodyField = article.querySelector(".field--name-body");
   const content: BodyContent =
     bodyField === null

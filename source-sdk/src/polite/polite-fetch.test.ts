@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { createPoliteFetch, defaultUserAgent } from "./polite-fetch.ts";
+import { defaultUserAgent } from "./options.ts";
+import { createPoliteFetch } from "./polite-fetch.ts";
 import { RobotsDisallowedError } from "./robots.ts";
 import { reply, testNetwork } from "./test-network.ts";
 

@@ -89,3 +89,37 @@ export function localDate(instant: string, timeZone: string): string {
     day: "2-digit",
   }).format(new Date(instant));
 }
+
+/**
+ * The start of a meeting on a local date, marked when its time isn't known.
+ *
+ * @param date `YYYY-MM-DD`.
+ * @param time `HH:mm`, or undefined when the source gives none.
+ * @param timeZone IANA zone name.
+ * @returns The fields to spread into a meeting or listing: the start, which is
+ *   local midnight when the time is unknown, and `startTimeUnknown` then.
+ */
+export function startAt(
+  date: string,
+  time: string | undefined,
+  timeZone: string,
+): { start: string; startTimeUnknown?: true } {
+  return time === undefined
+    ? { start: zonedToUtc(`${date}T00:00`, timeZone), startTimeUnknown: true }
+    : { start: zonedToUtc(`${date}T${time}`, timeZone) };
+}
+
+/**
+ * Whether an instant is the start of its local date.
+ *
+ * @param instant An ISO 8601 instant.
+ * @param timeZone IANA zone name.
+ * @returns True at local midnight.
+ */
+export function isLocalMidnight(instant: string, timeZone: string): boolean {
+  const midnight = zonedToUtc(
+    `${localDate(instant, timeZone)}T00:00`,
+    timeZone,
+  );
+  return Date.parse(midnight) === Date.parse(instant);
+}

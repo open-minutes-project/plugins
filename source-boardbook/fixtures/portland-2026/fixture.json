@@ -1,7 +1,8 @@
 {
   "description": "Portland board meeting with a recording and no written minutes",
   "config": {
-    "organization": 915
+    "organization": 915,
+    "timeZone": "America/Los_Angeles"
   },
   "now": "2026-12-30T20:00:00Z",
   "range": {

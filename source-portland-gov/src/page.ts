@@ -8,10 +8,11 @@
  * "Session status" ("Adjourned"), the members in attendance and the clerk's
  * notes. Its agenda items follow (see `items.ts`).
  */
+import { tidyText } from "@pma/source-sdk";
 import type { Artifact, Meeting, MeetingStatus } from "@pma/source-sdk";
 import { parse, type HTMLElement } from "node-html-parser";
 
-import { blockText, fieldItems, fieldText, squash } from "./html.ts";
+import { blockText, fieldItems, fieldText } from "./html.ts";
 import { parseItems } from "./items.ts";
 import { cancelledPattern } from "./listing.ts";
 import { bodyId, COUNCIL, identifier, type AgendaPath } from "./paths.ts";
@@ -62,7 +63,7 @@ function bodyName(root: HTMLElement, path: AgendaPath, title: string): string {
       ? title
           .replace(/^[A-Za-z]+ \d{1,2}(?:-[A-Za-z ]*\d{1,2})?, \d{4}\s*/u, "")
           .replace(/\s*agenda\b.*$/iu, "")
-      : squash(crumb.text);
+      : tidyText(crumb.text);
   return name.replace(termPattern, "");
 }
 
@@ -79,7 +80,7 @@ function minutesLinks(notes: HTMLElement, url: string): Artifact[] {
     .filter((a) => /\bminutes\b/iu.test(a.text))
     .map((a) => ({
       type: "minutes",
-      title: squash(a.text),
+      title: tidyText(a.text),
       url: new URL(a.getAttribute("href") ?? "", url).href,
     }));
 }
@@ -99,13 +100,13 @@ export function parsePage(
   path: AgendaPath,
 ): AgendaPage {
   const root = parse(html);
-  const title = squash(root.querySelector("h1")?.text ?? "");
+  const title = tidyText(root.querySelector("h1")?.text ?? "");
   if (title === "") {
     throw new Error(`${url}: no page title`);
   }
   const notes = root.querySelector(".field--name-field-council-agenda-notes");
   const place = notes?.querySelector("p strong") ?? null;
-  const location = place === null ? "" : squash(place.text);
+  const location = place === null ? "" : tidyText(place.text);
   const sessions = root
     .querySelectorAll(".relation--type-council-session")
     .flatMap((el): SessionBlock[] => {
@@ -144,7 +145,7 @@ function video(el: HTMLElement): Artifact | undefined {
   if (frame === null || frame === undefined || id === undefined) {
     return undefined;
   }
-  const label = squash(frame.getAttribute("title") ?? "").replace(
+  const label = tidyText(frame.getAttribute("title") ?? "").replace(
     /^YouTube \|\s*/u,
     "",
   );

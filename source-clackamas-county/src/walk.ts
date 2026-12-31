@@ -2,11 +2,12 @@
  * State and helpers shared by the agenda walk: adding items and the documents
  * they link, and reading headings and item text.
  */
+import { tidyText } from "@pma/source-sdk";
 import type { AgendaItem, Artifact } from "@pma/source-sdk";
 import type { HTMLElement } from "node-html-parser";
 
 import { bodyId } from "./bodies.ts";
-import { firstContent, isElement, ownLinks, ownText, squash } from "./html.ts";
+import { firstContent, isElement, ownLinks, ownText } from "./html.ts";
 import { isDocument, resolveHref } from "./links.ts";
 
 /**
@@ -27,7 +28,7 @@ export function leadingHeading(el: HTMLElement): string | undefined {
   ) {
     return undefined;
   }
-  const text = squash(first.text);
+  const text = tidyText(first.text);
   return text === "" ? undefined : text;
 }
 
@@ -42,7 +43,7 @@ export function isStruck(el: HTMLElement): boolean {
   const struck = el
     .querySelectorAll("s, del, strike")
     .filter((s) => s.closest("li") === el)
-    .map((s) => squash(s.text))
+    .map((s) => tidyText(s.text))
     .join(" ");
   const own = ownText(el).replaceAll(/[\s.]/gu, "");
   return struck !== "" && struck.replaceAll(/[\s.]/gu, "") === own;
@@ -107,7 +108,7 @@ export function addDocuments(
       continue;
     }
     walk.seenArtifacts.add(dedupKey);
-    const label = squash(a.text);
+    const label = tidyText(a.text);
     walk.artifacts.push({
       type: "attachment",
       title: label === "" ? fallbackTitle : label,
@@ -140,7 +141,7 @@ export function itemText(
       ? resolveHref(lead.getAttribute("href") ?? "", pageUrl)
       : undefined;
   if (lead !== undefined && leadUrl !== undefined && isDocument(leadUrl)) {
-    const title = squash(lead.text);
+    const title = tidyText(lead.text);
     if (title !== "" && text.startsWith(title)) {
       const rest = text
         .slice(title.length)

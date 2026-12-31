@@ -95,8 +95,6 @@ API and a separate plugin.
 
 ## Refreshing fixtures
 
-Each fixture's `responses/` are pages saved from the live site with the app's
-User-Agent, one request a second. To add a case, save the listing and meeting
-pages the plugin requests under `responses/`, list them in `fixture.json`, and
-run `pnpm test -u` to write `output.json`; review the snapshot before
-committing.
+Record them again with
+[the SDK's recorder](../source-sdk/README.md#recording-a-fixture), then review
+the change in `output.json`.

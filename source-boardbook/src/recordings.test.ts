@@ -31,7 +31,10 @@ function row(link: string, day = 15, notes = "", minutes = ""): string {
  */
 function host(rows: string, minutes = false): Ctx {
   return {
-    config: configSchema.parse({ organization: 915 }),
+    config: configSchema.parse({
+      organization: 915,
+      timeZone: "America/Los_Angeles",
+    }),
     cache: createMemoryCache(),
     log: createMemoryLogger([]),
     now: () => new Date("2026-12-20T00:00Z"),

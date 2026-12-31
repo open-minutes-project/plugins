@@ -1,19 +1,25 @@
 {
   "description": "A month with a joint session, a cancellation, a reschedule and an executive session.",
   "config": {
-    "baseUrl": "https://meetings.example.gov"
+    "baseUrl": "https://meetings.example.gov",
+    "timeZone": "America/Los_Angeles"
   },
   "invalidConfigs": [
     {},
     {
-      "baseUrl": "ftp://meetings.example.gov"
+      "baseUrl": "ftp://meetings.example.gov",
+      "timeZone": "America/Los_Angeles"
     },
     {
-      "baseUrl": "https://meetings.example.gov/"
+      "baseUrl": "https://meetings.example.gov/",
+      "timeZone": "America/Los_Angeles"
     },
     {
       "baseUrl": "https://meetings.example.gov",
       "timeZone": "Mars/Olympus_Mons"
+    },
+    {
+      "baseUrl": "https://meetings.example.gov"
     }
   ],
   "now": "2026-12-12T20:00:00Z",

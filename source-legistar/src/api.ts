@@ -3,7 +3,7 @@
  * way it fetches them. Objects are loose: Legistar adds fields over time, and
  * only the ones read here must keep their shape.
  */
-import { HttpError, z, type RawPayload } from "@pma/source-sdk";
+import { fetchJson, z, type RawPayload } from "@pma/source-sdk";
 
 import type { Ctx } from "./config.ts";
 
@@ -82,15 +82,8 @@ export async function getJson<T>(
   url: string,
   schema: z.ZodType<T>,
 ): Promise<{ data: T; raw: RawPayload }> {
-  const response = await ctx.fetch(url, {
+  const { data, raw } = await fetchJson(ctx, url, {
     headers: { accept: "application/json" },
   });
-  if (!response.ok) {
-    throw new HttpError(url, response.status);
-  }
-  const body = await response.text();
-  const mediaType =
-    response.headers.get("content-type") ?? "application/octet-stream";
-  const data = schema.parse(JSON.parse(body));
-  return { data, raw: { url, mediaType, body } };
+  return { data: schema.parse(data), raw };
 }

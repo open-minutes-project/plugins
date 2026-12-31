@@ -7,9 +7,10 @@
  * has a sidebar of other meeting types, so only links under the listing's own
  * path count.
  */
+import { tidyText, readClockTime, writtenDate } from "@pma/source-sdk";
 import { parse } from "node-html-parser";
 
-import { childElements, squash } from "./html.ts";
+import { childElements } from "./html.ts";
 
 /** One row of a listing. */
 export interface ListingRow {
@@ -29,21 +30,6 @@ export interface ListingPage {
   hasNext: boolean;
 }
 
-const months = [
-  "january",
-  "february",
-  "march",
-  "april",
-  "may",
-  "june",
-  "july",
-  "august",
-  "september",
-  "october",
-  "november",
-  "december",
-];
-
 /**
  * Reads a day heading such as "Thursday, December 3, 2026".
  *
@@ -52,31 +38,7 @@ const months = [
  */
 function parseDayHeading(text: string): string | undefined {
   const m = /([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/u.exec(text);
-  if (m === null) {
-    return undefined;
-  }
-  const [, monthName = "", day = "", year = ""] = m;
-  const month = months.indexOf(monthName.toLowerCase()) + 1;
-  if (month === 0) {
-    return undefined;
-  }
-  return `${year}-${String(month).padStart(2, "0")}-${day.padStart(2, "0")}`;
-}
-
-/**
- * Reads a row time such as "10:00 am" or "6:45 pm".
- *
- * @param text The cell text.
- * @returns `HH:mm`, or undefined.
- */
-function parseTime(text: string): string | undefined {
-  const m = /^(\d{1,2}):(\d{2})\s*([ap])\.?m\.?$/iu.exec(squash(text));
-  if (m === null) {
-    return undefined;
-  }
-  const [, h = "", min = "", meridiem = ""] = m;
-  const hour = (Number(h) % 12) + (meridiem.toLowerCase() === "p" ? 12 : 0);
-  return `${String(hour).padStart(2, "0")}:${min}`;
+  return m === null ? undefined : writtenDate(m[1]!, m[2]!, m[3]!);
 }
 
 /** Thrown when a listing page has no meetings to read: the markup changed. */
@@ -130,7 +92,7 @@ export function parseListing(
     ? []
     : childElements(content)) {
     if (el.rawTagName.toLowerCase() === "h3") {
-      date = parseDayHeading(squash(el.text));
+      date = parseDayHeading(tidyText(el.text));
       continue;
     }
     if (!el.classList.contains("views-row") || date === undefined) {
@@ -147,10 +109,11 @@ export function parseListing(
     }
     seen.add(path);
     const cells = childElements(el);
-    const time = cells.length > 0 ? parseTime(cells[0]?.text ?? "") : undefined;
+    const time =
+      cells.length > 0 ? readClockTime(cells[0]?.text ?? "") : undefined;
     rows.push({
       path,
-      title: squash(link.text),
+      title: tidyText(link.text),
       date,
       ...(time === undefined ? {} : { time }),
     });

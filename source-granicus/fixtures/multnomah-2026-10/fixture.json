@@ -2,19 +2,27 @@
   "description": "Multnomah County, Board Meetings view. A recent regular meeting: the start time is in the agenda's first item, no point in the recording is linked from an item, and an upcoming meeting without an ID is on the page. The view page is cut to a few rows.",
   "config": {
     "baseUrl": "https://multnomah.granicus.com",
-    "viewId": 3
+    "viewId": 3,
+    "timeZone": "America/Los_Angeles"
   },
   "invalidConfigs": [
     {
-      "baseUrl": "https://multnomah.granicus.com"
+      "baseUrl": "https://multnomah.granicus.com",
+      "timeZone": "America/Los_Angeles"
     },
     {
       "baseUrl": "https://multnomah.granicus.com/",
-      "viewId": 3
+      "viewId": 3,
+      "timeZone": "America/Los_Angeles"
     },
     {
       "baseUrl": "https://multnomah.granicus.com",
-      "viewId": 0
+      "viewId": 0,
+      "timeZone": "America/Los_Angeles"
+    },
+    {
+      "baseUrl": "https://multnomah.granicus.com",
+      "viewId": 3
     }
   ],
   "now": "2026-12-28T20:00:00Z",

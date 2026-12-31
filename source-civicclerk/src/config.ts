@@ -22,7 +22,7 @@ export const configSchema = z.strictObject({
     message: "use the portal host's first label, e.g. oregoncityor",
   }),
   /** Zone of the portal's local times. */
-  timeZone: timeZone.default("America/Los_Angeles"),
+  timeZone,
   /**
    * Event category IDs (one per body) to list. Leave out to list every
    * category; the source's body mappings then decide which are imported.

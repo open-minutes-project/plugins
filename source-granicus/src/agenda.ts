@@ -4,10 +4,10 @@
  * text when they have no number. What belongs to an item (sub-items and
  * attachments) is in the `blockquote` after it.
  */
-import { z } from "@pma/source-sdk";
+import { readClockTime, tidyText, z } from "@pma/source-sdk";
 import { HTMLElement, parse, TextNode } from "node-html-parser";
 
-import { parseDate, parseTime, tidy } from "./text.ts";
+import { parseDate } from "./text.ts";
 
 const itemSchema = z.object({
   /** Unique within the agenda. */
@@ -71,7 +71,7 @@ export function orderOf(
   label: string,
   parent: AgendaEntry | undefined,
 ): string | undefined {
-  const own = tidy(label).replace(/\.$/u, "");
+  const own = tidyText(label).replace(/\.$/u, "");
   if (own === "") {
     return undefined;
   }
@@ -87,7 +87,7 @@ export function orderOf(
  * @param found Where it's noted.
  */
 function leaveUnread(text: string, found: Found): void {
-  const rest = tidy(text);
+  const rest = tidyText(text);
   if (rest !== "") {
     found.unread.push(rest);
   }
@@ -112,7 +112,7 @@ function addItem(
   const metaId = /^agenda(\d+)$/u.exec(name)?.[1];
   const item: AgendaEntry = {
     key: metaId ?? `item-${found.items.length + 1}`,
-    title: tidy(cell.text),
+    title: tidyText(cell.text),
   };
   if (metaId !== undefined) {
     item.metaId = metaId;
@@ -143,13 +143,13 @@ function readItem(
 ): AgendaEntry | undefined {
   const label = table.querySelector("td.numberspace");
   const cell = label?.nextElementSibling;
-  if (!label || !cell || tidy(cell.text) === "") {
+  if (!label || !cell || tidyText(cell.text) === "") {
     leaveUnread(table.text, found);
     return undefined;
   }
-  const rest = tidy(table.text)
-    .replace(tidy(label.text), "")
-    .replace(tidy(cell.text), "");
+  const rest = tidyText(table.text)
+    .replace(tidyText(label.text), "")
+    .replace(tidyText(cell.text), "");
   leaveUnread(rest, found);
   return addItem(cell, orderOf(label.text, parent), parent, found);
 }
@@ -169,10 +169,10 @@ function readBlock(
   found: Found,
 ): AgendaEntry | undefined {
   const links = block.querySelectorAll('a[name^="document"]');
-  const text = tidy(block.text);
+  const text = tidyText(block.text);
   if (links.length === 0) {
     const bold = block.querySelector("strong u, b u, u strong, u b");
-    if (text !== "" && bold && tidy(bold.text) === text) {
+    if (text !== "" && bold && tidyText(bold.text) === text) {
       return addItem(block, undefined, parent, found);
     }
     leaveUnread(text, found);
@@ -180,9 +180,9 @@ function readBlock(
   }
   let rest = text;
   for (const a of links) {
-    rest = rest.replace(tidy(a.text), "");
+    rest = rest.replace(tidyText(a.text), "");
     found.files.push({
-      title: tidy(a.text) || "Attachment",
+      title: tidyText(a.text) || "Attachment",
       url: new URL(a.getAttribute("href") ?? "", found.baseUrl).href,
       ...(parent === undefined ? {} : { itemKey: parent.key }),
     });
@@ -245,7 +245,7 @@ export function parseAgenda(html: string, baseUrl: string): Agenda {
   }
   return agendaSchema.parse({
     date: lines.map((l) => parseDate(l)).find((d) => d !== undefined),
-    time: lines.map((l) => parseTime(l)).find((t) => t !== undefined),
+    time: lines.map((l) => readClockTime(l)).find((t) => t !== undefined),
     items: found.items,
     files: found.files,
     unread: found.unread,

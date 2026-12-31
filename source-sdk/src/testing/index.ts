@@ -5,3 +5,4 @@
 export * from "./conformance.ts";
 export * from "./fixtures.ts";
 export * from "./memory.ts";
+export * from "./record.ts";

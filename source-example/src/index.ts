@@ -32,7 +32,7 @@ const configSchema = z.strictObject({
     message: "no trailing slash",
   }),
   /** Zone the API's local times are in. */
-  timeZone: timeZone.default("America/Los_Angeles"),
+  timeZone,
   /** Only list meetings of these body codes. All bodies if absent. */
   bodies: z.array(z.string().min(1)).min(1).optional(),
 });
@@ -190,7 +190,7 @@ function toStatus(m: z.infer<typeof apiMeeting>): MeetingStatus {
 /** The example plugin. */
 export default definePlugin<ExampleConfig>({
   id: PLUGIN_ID,
-  version: "1.0.0",
+  version: "2.0.0",
   configSchema,
   // The API's host. Many governments could run this API, so record schemes
   // carry it (`recordScheme`); body codes are mapped per source and don't.
