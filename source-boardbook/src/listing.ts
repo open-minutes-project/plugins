@@ -6,6 +6,7 @@ import { tidyText, z, type BodyListing } from "@pma/source-sdk";
 import { parse, type HTMLElement } from "node-html-parser";
 
 import { bodiesFor, type BoardBookConfig } from "./config.ts";
+import { findRecording, type Recording } from "./recordings.ts";
 import { parseHeading, type MeetingHeading } from "./text.ts";
 
 /** One row of the organization's meeting listing. */
@@ -17,6 +18,8 @@ export interface ListingRow extends MeetingHeading {
   meetingType: string | null;
   /** Link labels in the row's Details column, e.g. "Agenda", "Minutes". */
   links: string[];
+  recording?: Recording | undefined;
+  draft?: boolean | undefined;
 }
 
 const listingRow = z.object({
@@ -32,6 +35,8 @@ const listingRow = z.object({
   unit: z.string().regex(/^\d+$/u).nullable(),
   meetingType: z.string().min(1).nullable(),
   links: z.array(z.string()),
+  recording: z.object({ url: z.url(), stream: z.boolean() }).optional(),
+  draft: z.boolean(),
 });
 
 /**
@@ -48,6 +53,20 @@ function meetingIdIn(el: HTMLElement): string | undefined {
     }
   }
   return undefined;
+}
+
+/**
+ * Reads the committee from a row's classes.
+ * @param tr Listing row.
+ * @returns Committee number, or null for the board.
+ */
+function unitOf(tr: HTMLElement): string | null {
+  const classes = (tr.getAttribute("class") ?? "").split(/\s+/u);
+  return classes.includes("row-for-board")
+    ? null
+    : (classes
+        .map((c) => /^row-for-unit-(\d+)$/u.exec(c)?.[1])
+        .find((u) => u !== undefined) ?? null);
 }
 
 /**
@@ -85,12 +104,6 @@ export function parseListing(html: string): {
     }
     const typeText = tidyText(cells[0]?.querySelectorAll("div")[1]?.text ?? "");
     const meetingType = typeText.replace(/^Meeting Type:\s*/u, "");
-    const classes = (tr.getAttribute("class") ?? "").split(/\s+/u);
-    const unit = classes.includes("row-for-board")
-      ? null
-      : (classes
-          .map((c) => /^row-for-unit-(\d+)$/u.exec(c)?.[1])
-          .find((u) => u !== undefined) ?? null);
     const links = (cells[2]?.querySelectorAll("a") ?? []).map((a) =>
       tidyText(a.text),
     );
@@ -99,9 +112,15 @@ export function parseListing(html: string): {
         id,
         ...parseHeading(tidyText(headingCell.text)),
         cancelled,
-        unit,
+        unit: unitOf(tr),
         meetingType: meetingType === "" ? null : meetingType,
         links,
+        recording: findRecording(cells),
+        draft: links.some(
+          (label) =>
+            /\bminutes\b/iu.test(label) &&
+            /\b(?:draft|unapproved|preliminary)\b/iu.test(label),
+        ),
       }),
     );
   }

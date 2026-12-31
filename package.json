@@ -15,9 +15,9 @@
     "typecheck": "pnpm -r --parallel typecheck"
   },
   "devDependencies": {
-    "cspell": "^10.7.0",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "vitest": "^5.1.2"
+    "cspell": "10.7.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "vitest": "5.1.2"
   }
 }

@@ -1,0 +1,39 @@
+{
+  "description": "Portland board meeting with a recording and no written minutes",
+  "config": {
+    "organization": 915,
+    "timeZone": "America/Los_Angeles"
+  },
+  "now": "2026-12-30T20:00:00Z",
+  "range": {
+    "from": "2026-12-15",
+    "to": "2026-12-15"
+  },
+  "responses": {
+    "https://meetings.boardbook.org/Public/Organization/915": {
+      "file": "responses/organization.html",
+      "mediaType": "text/html; charset=utf-8",
+      "status": 200
+    },
+    "https://meetings.boardbook.org/Public/Agenda/915?meeting=782197": {
+      "file": "responses/agenda.html",
+      "mediaType": "text/html; charset=utf-8",
+      "status": 200
+    },
+    "https://meetings.boardbook.org/Meeting/Supplementals/915?meeting=782197": {
+      "file": "responses/extras.html",
+      "mediaType": "text/html; charset=utf-8",
+      "status": 200
+    },
+    "https://meetings.boardbook.org/Documents/CustomMinutesForMeeting/915?meeting=782197": {
+      "file": "responses/redirect.txt",
+      "mediaType": "text/plain",
+      "status": 302
+    },
+    "https://meetings.boardbook.org/Public/Minutes/915?meeting=782197": {
+      "file": "responses/redirect.txt",
+      "mediaType": "text/plain",
+      "status": 302
+    }
+  }
+}
