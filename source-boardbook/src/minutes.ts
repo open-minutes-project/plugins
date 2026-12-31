@@ -36,20 +36,19 @@ async function fetchUnlessRedirected(
 }
 
 /**
- * The minutes artifact. Minutes appear on a BoardBook meeting once the board
- * approves them; drafts are attached to the approving meeting's consent agenda
- * instead.
- *
+ * The minutes artifact. Only the meeting's own minutes count. Drafts for
+ * prior meetings on a consent agenda remain attachments.
+ * @param draft Whether the listing labels these minutes as a draft.
  * @param href The PDF's URL.
  * @returns The artifact.
  */
-function minutes(href: string): Artifact {
+function minutes(draft: boolean, href: string): Artifact {
   return {
     type: "minutes",
     title: "Minutes",
     url: href,
     mediaType: "application/pdf",
-    stage: "approved",
+    stage: draft ? "draft" : "approved",
   };
 }
 
@@ -60,11 +59,13 @@ function minutes(href: string): Artifact {
  *
  * @param ctx Context.
  * @param id Meeting ID.
+ * @param draft Whether the listing labels the minutes as a draft.
  * @returns The minutes artifact (if any) and raw payloads read.
  */
 export async function findMinutes(
   ctx: Ctx,
   id: string,
+  draft = false,
 ): Promise<{ artifact?: Artifact; raw: RawPayload[] }> {
   const { config } = ctx;
   const custom = await fetchUnlessRedirected(
@@ -74,7 +75,10 @@ export async function findMinutes(
   if (custom.text !== undefined) {
     const fileId = parseCustomMinutes(custom.text);
     return {
-      artifact: minutes(fileUrl(config, { id: fileId, name: "Minutes" })),
+      artifact: minutes(
+        draft,
+        fileUrl(config, { id: fileId, name: "Minutes" }),
+      ),
       raw: [custom.raw],
     };
   }
@@ -92,6 +96,7 @@ export async function findMinutes(
   }
   return {
     artifact: minutes(
+      draft,
       url(config, `/Public/DownloadMinutes/{org}?meeting=${id}`),
     ),
     raw,
